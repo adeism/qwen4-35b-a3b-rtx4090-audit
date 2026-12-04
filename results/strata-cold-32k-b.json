@@ -1,0 +1,13 @@
+{
+  "label": "strata-cold-32k-b",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24451,
+  "completion_tokens": 368,
+  "ttft_s": 3.976,
+  "total_s": 5.571,
+  "prefill_tok_s": 6148.9,
+  "decode_tok_s": 230.1,
+  "chunks": 369,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem wearing the costume of a scheduling problem. A prompt of forty thousand tokens does not merely take longer to process; it occupies a KV cache footprint that can dwarf the weights themselves, and once that footprint is committed the scheduler has effectively handed a large fraction of its most scarce resource to on",
+  "needle_ok": false
+}

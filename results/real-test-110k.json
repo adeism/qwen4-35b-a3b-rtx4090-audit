@@ -1,0 +1,39 @@
+{
+  "kind": "real-test",
+  "prompt_tokens": 110056,
+  "max_tokens": 1600,
+  "prefill_tok_s": 7082.7380219318,
+  "decode_tok_s": 145.0094442048277,
+  "predicted_n": 79,
+  "prompt_ms": 15557.684,
+  "wall_s": 16.15,
+  "reasoning_chars": 82,
+  "answer_chars": 51,
+  "finish_reason": "stop",
+  "needles": [
+    {
+      "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+      "expected": "ap-southeast-3",
+      "ok": true
+    },
+    {
+      "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+      "expected": "47",
+      "ok": true
+    },
+    {
+      "question": "Who signed off on the rollback of the billing pipeline?",
+      "expected": "Rahmawati",
+      "ok": true
+    },
+    {
+      "question": "What checksum was recorded for the compaction job?",
+      "expected": "0x9F3A-B71C",
+      "ok": true
+    }
+  ],
+  "needles_ok": 4,
+  "needles_total": 4,
+  "answer": "1: ap-southeast-3\n2: 47\n3: Rahmawati\n4: 0x9F3A-B71C",
+  "reasoning_head": "The four notes:\n1. ap-southeast-3\n2. 47 retry attempts\n3. Rahmawati\n4. 0x9F3A-B71C"
+}

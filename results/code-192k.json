@@ -1,0 +1,17 @@
+{
+  "label": "code-192k",
+  "nonce": "1796428003-092c83ce",
+  "target_tokens": 184000,
+  "prompt_tokens": 183608,
+  "n_predict_requested": 32,
+  "prompt_n": 183608,
+  "prompt_ms": 101837.237,
+  "prefill_tok_s": 1802.9554356428584,
+  "predicted_n": 32,
+  "predicted_ms": 590.021,
+  "decode_tok_s": 52.54050279566321,
+  "wall_s": 102.512,
+  "stop_type": "limit",
+  "tokens_cached": 183639,
+  "model": "qwen4-35b-a3b"
+}

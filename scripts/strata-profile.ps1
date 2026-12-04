@@ -1,0 +1,107 @@
+<#
+  strata-profile.ps1 - build (and optionally run) a Strata profile for
+  Qwen4-35B-A3B on this machine.
+
+  Dry-run by default: prints the exact command and exits. Add -Run to apply and
+  start. Refuses to start if the port is already listening.
+
+  Only flags that exist in `strata install --help` (terminal 0.2.27) are used:
+    --family qwen4-35b-a3b  --model  --gguf-dir  --context  --kv  --ple
+    --effort  --thinking  --mtp  --port  --vram-reserve-mib  --parallel
+    --vision  --yes  --no-start
+
+  Note: --expert-skip is Ling-only and is deliberately NOT used here.
+#>
+param(
+    [Parameter(Mandatory = $true)]
+    [ValidateSet('speed', 'balanced', 'quality')][string]$Preset,
+    [int]$Port = 18099,
+    [switch]$NoStart,
+    [switch]$Run
+)
+
+$ErrorActionPreference = 'Stop'
+
+$Strata = 'C:\Users\MSI\AppData\Local\Strata\terminal\current\bin\strata.cmd'
+$Snap = 'C:\Users\MSI\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c'
+$GgufDirs = @{
+    'UD-Q4_K_XL' = Join-Path $Snap 'UD-Q4_K_XL'
+    'UD-IQ4_XS'  = Join-Path $Snap 'UD-IQ4_XS'
+}
+
+# Measured on this box (Strata 0.2.27 / q4-lite 0.1.74, cold prefix,
+# decode from two-point differencing, MTP off):
+#   UD-Q4_K_XL : 24.451 tok -> 6.150 prefill / 188,3 decode ; 91.282 -> 6.657 / 141,5
+#   UD-IQ4_XS  : 24.446 tok -> 5.786 prefill / 228,4 decode
+$Profiles = @{
+    speed = @{
+        Model   = 'UD-IQ4_XS';  Context = 131072; KV = 'int8'
+        Ple     = 'q4';         Effort  = 'off';  Mtp = 'on'
+        Reserve = 512;          Parallel = 2
+        Why     = 'quant terkecil yang utuh di VRAM + thinking off + MTP'
+    }
+    balanced = @{
+        Model   = 'UD-IQ4_XS';  Context = 262144; KV = 'int8'
+        Ple     = 'q4';         Effort  = 'high'; Mtp = 'on'
+        Reserve = 1024;         Parallel = 1
+        Why     = '256K sesuai budget reasoning Qwen + thinking default'
+    }
+    quality = @{
+        Model   = 'UD-Q4_K_XL'; Context = 131072; KV = 'int8'
+        Ple     = 'q4';         Effort  = 'xhigh'; Mtp = 'on'
+        Reserve = 1024;         Parallel = 1
+        Why     = 'quant Q4_K_XL (KLD 0,0375) + effort maksimum'
+    }
+}
+
+$p = $Profiles[$Preset]
+$args = @(
+    'install',
+    '--family', 'qwen4-35b-a3b',
+    '--model', $p.Model,
+    '--gguf-dir', $GgufDirs[$p.Model],
+    '--context', "$($p.Context)",
+    '--kv', $p.KV,
+    '--ple', $p.Ple,
+    '--effort', $p.Effort,
+    '--mtp', $p.Mtp,
+    '--parallel', "$($p.Parallel)",
+    '--vram-reserve-mib', "$($p.Reserve)",
+    '--vision', 'no',
+    '--port', "$Port",
+    '--yes'
+)
+if ($NoStart) { $args += '--no-start' }
+
+$freeMiB = [int](& nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | Select-Object -First 1)
+$inUse = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+
+Write-Host ''
+Write-Host "Strata preset : $Preset" -ForegroundColor Cyan
+Write-Host "Model         : $($p.Model)"
+Write-Host "Context       : $('{0:N0}' -f $p.Context) tokens   KV: $($p.KV)   PLE: $($p.Ple)"
+Write-Host "Effort        : $($p.Effort)   MTP: $($p.Mtp)   parallel: $($p.Parallel)"
+Write-Host "Port          : $Port"
+Write-Host "Free VRAM now : $('{0:N0}' -f $freeMiB) MiB"
+Write-Host "Rationale     : $($p.Why)"
+Write-Host ''
+
+if ($inUse) {
+    if ($Run) {
+        Write-Host "Port $Port already in use (pid $($inUse[0].OwningProcess)). Refusing." -ForegroundColor Red
+        exit 1
+    }
+    Write-Host "Port $Port in use (pid $($inUse[0].OwningProcess)) - fine for a dry run." -ForegroundColor Yellow
+}
+if ($freeMiB -lt 8000) { Write-Host "Only $freeMiB MiB free - stop the other server first." -ForegroundColor Yellow }
+
+Write-Host '--- command ---' -ForegroundColor Yellow
+Write-Host ("`"{0}`" {1}" -f $Strata, ($args -join ' '))
+Write-Host ''
+
+if (-not $Run) {
+    Write-Host 'DRY RUN: nothing started. Re-run with -Run.' -ForegroundColor Yellow
+    exit 0
+}
+
+& $Strata @args

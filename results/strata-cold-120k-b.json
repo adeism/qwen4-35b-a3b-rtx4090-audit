@@ -1,0 +1,13 @@
+{
+  "label": "strata-cold-120k-b",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 91282,
+  "completion_tokens": 368,
+  "ttft_s": 13.712,
+  "total_s": 15.565,
+  "prefill_tok_s": 6657.2,
+  "decode_tok_s": 198.0,
+  "chunks": 369,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache whose footprint grows linearly with sequence length and with the number of layers and heads, and on a single device that cache competes directly with the weights for the same pool of HBM. The first practical conseque",
+  "needle_ok": false
+}

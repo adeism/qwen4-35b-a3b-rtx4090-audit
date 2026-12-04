@@ -1,0 +1,13 @@
+{
+  "label": "strata-32k",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24420,
+  "completion_tokens": 62,
+  "ttft_s": 3.682,
+  "total_s": 3.803,
+  "prefill_tok_s": 6632.6,
+  "decode_tok_s": 503.2,
+  "chunks": 63,
+  "answer": "The Helios ingestion service is deployed in region **ap-southeast-3** (chosen for data-residency reasons).",
+  "needle_ok": true
+}

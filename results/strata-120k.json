@@ -1,0 +1,13 @@
+{
+  "label": "strata-120k",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 91251,
+  "completion_tokens": 51,
+  "ttft_s": 13.193,
+  "total_s": 13.265,
+  "prefill_tok_s": 6916.8,
+  "decode_tok_s": 693.3,
+  "chunks": 52,
+  "answer": "ap-southeast-3 (chosen for data-residency rules).",
+  "needle_ok": true
+}

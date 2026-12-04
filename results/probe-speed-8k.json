@@ -1,0 +1,22 @@
+﻿{
+    "label":  "probe-speed-8k",
+    "nonce":  "1796423084-2ec5d43a",
+    "target_tokens":  8000,
+    "prompt_tokens":  7964,
+    "n_predict_requested":  96,
+    "prompt_n":  7964,
+    "prompt_ms":  3648.603,
+    "prefill_tok_s":  2182.7532345941718,
+    "predicted_n":  96,
+    "predicted_ms":  540.569,
+    "decode_tok_s":  175.74074724965732,
+    "wall_s":  4.205,
+    "stop_type":  "limit",
+    "tokens_cached":  8059,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  23850,
+    "peak_llama_vram_mib":  23426.3,
+    "peak_proc_ws_mib":  15071.1,
+    "ram_total_mib":  130831.2,
+    "ram_used_peak_mib":  61054.2
+}

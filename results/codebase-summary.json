@@ -1,0 +1,12 @@
+﻿{
+    "name":  "qual-256k",
+    "quant":  "q4kxl",
+    "kv":  "q8_0",
+    "ctx_alloc":  262144,
+    "fill":  248000,
+    "prompt_n":  248041,
+    "prefill":  1754.4,
+    "decode":  61.3,
+    "vram":  23167,
+    "ok":  true
+}

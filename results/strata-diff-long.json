@@ -1,0 +1,13 @@
+{
+  "label": "strata-diff-long",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24445,
+  "completion_tokens": 368,
+  "ttft_s": 0.525,
+  "total_s": 2.181,
+  "prefill_tok_s": 46527.9,
+  "decode_tok_s": 221.7,
+  "chunks": 369,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. A prompt of forty thousand tokens does not arrive as a unit of work you can simply queue and dispatch; it arrives as a prefill phase that must touch every input token before the first output token exists, followed by a decode phase that generates one token at a time while holding the entire ",
+  "needle_ok": false
+}

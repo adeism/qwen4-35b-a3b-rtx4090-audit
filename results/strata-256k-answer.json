@@ -1,0 +1,13 @@
+{
+  "label": "strata-256k-answer",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233810,
+  "completion_tokens": 51,
+  "ttft_s": 37.357,
+  "total_s": 37.454,
+  "prefill_tok_s": 6258.8,
+  "decode_tok_s": 517.0,
+  "chunks": 52,
+  "answer": "The Helios ingestion service is deployed in region **ap-southeast-3**, chosen because of data-residency rules.",
+  "needle_ok": true
+}

@@ -1,0 +1,17 @@
+{
+  "label": "code-96k",
+  "nonce": "1796427647-07585c8d",
+  "target_tokens": 88000,
+  "prompt_tokens": 88231,
+  "n_predict_requested": 128,
+  "prompt_n": 88231,
+  "prompt_ms": 11943.615,
+  "prefill_tok_s": 7387.2943828145835,
+  "predicted_n": 128,
+  "predicted_ms": 929.543,
+  "decode_tok_s": 136.62627764396052,
+  "wall_s": 12.95,
+  "stop_type": "limit",
+  "tokens_cached": 88358,
+  "model": "qwen4-35b-a3b"
+}

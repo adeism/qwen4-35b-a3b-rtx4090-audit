@@ -1,0 +1,27 @@
+# --- secrets ---------------------------------------------------------------
+api-key.txt
+*.key
+.env
+.env.*
+
+# --- machine-specific / large artifacts ------------------------------------
+# These never belong in the repo: they are per-machine, huge, or both.
+strata-mtp/
+slots/
+logs/
+*.gguf
+*.bin
+*.safetensors
+*.log
+
+# The Strata installer is a downloaded third-party artifact; link to it instead
+# (https://github.com/Niko1221/Strata/releases/latest/download/install.ps1).
+strata-install.ps1
+
+# --- transient -------------------------------------------------------------
+__pycache__/
+*.pyc
+*.tmp
+*.err
+Thumbs.db
+desktop.ini

@@ -1,0 +1,17 @@
+{
+  "label": "code-128k",
+  "nonce": "1796427678-151f8260",
+  "target_tokens": 120000,
+  "prompt_tokens": 120042,
+  "n_predict_requested": 128,
+  "prompt_n": 120042,
+  "prompt_ms": 16904.009,
+  "prefill_tok_s": 7101.392338350034,
+  "predicted_n": 128,
+  "predicted_ms": 1007.094,
+  "decode_tok_s": 126.10540823398809,
+  "wall_s": 17.968,
+  "stop_type": "limit",
+  "tokens_cached": 120169,
+  "model": "qwen4-35b-a3b"
+}

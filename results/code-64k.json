@@ -1,0 +1,17 @@
+{
+  "label": "code-64k",
+  "nonce": "1796427621-34590802",
+  "target_tokens": 56000,
+  "prompt_tokens": 56164,
+  "n_predict_requested": 128,
+  "prompt_n": 56164,
+  "prompt_ms": 7450.97,
+  "prefill_tok_s": 7537.810513262032,
+  "predicted_n": 128,
+  "predicted_ms": 627.081,
+  "decode_tok_s": 202.52567052741193,
+  "wall_s": 8.126,
+  "stop_type": "limit",
+  "tokens_cached": 56291,
+  "model": "qwen4-35b-a3b"
+}

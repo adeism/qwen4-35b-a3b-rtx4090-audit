@@ -1,0 +1,17 @@
+{
+  "label": "qual-256k",
+  "nonce": "1796428236-09a509f6",
+  "target_tokens": 248000,
+  "prompt_tokens": 248041,
+  "n_predict_requested": 128,
+  "prompt_n": 248041,
+  "prompt_ms": 141383.74,
+  "prefill_tok_s": 1754.3813736996913,
+  "predicted_n": 128,
+  "predicted_ms": 2073.205,
+  "decode_tok_s": 61.257810973830374,
+  "wall_s": 143.598,
+  "stop_type": "limit",
+  "tokens_cached": 248168,
+  "model": "qwen4-35b-a3b"
+}

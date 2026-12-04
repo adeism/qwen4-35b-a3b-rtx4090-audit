@@ -1,0 +1,18 @@
+{
+  "test": "derived-order",
+  "prompt_tokens": 85717,
+  "prefill_tok_s": 7596.5826359954,
+  "decode_tok_s": 165.2336580961542,
+  "predicted_n": 225,
+  "wall_s": 13.32,
+  "all_present": true,
+  "correct_order": true,
+  "positions": [
+    3,
+    21,
+    27,
+    40
+  ],
+  "reasoning_chars": 636,
+  "answer": "N: ap-southeast-3\nN: 47\nN: Rahmawati\nN: 0x9F3A-B71C"
+}

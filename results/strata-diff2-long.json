@@ -1,0 +1,13 @@
+{
+  "label": "strata-diff2-long",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24446,
+  "completion_tokens": 368,
+  "ttft_s": 1.894,
+  "total_s": 3.448,
+  "prefill_tok_s": 12905.3,
+  "decode_tok_s": 236.3,
+  "chunks": 368,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of thirty thousand tokens does not merely take a long time to process; it reserves a KV cache footprint that can dwarf the weights themselves, and on a single device there is no second card to spill onto. The practical consequence is that admission control matters more than",
+  "needle_ok": false
+}

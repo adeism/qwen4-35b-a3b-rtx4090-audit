@@ -1,0 +1,13 @@
+{
+  "label": "strata-256k-b",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233814,
+  "completion_tokens": 368,
+  "ttft_s": 37.411,
+  "total_s": 38.889,
+  "prefill_tok_s": 6249.9,
+  "decode_tok_s": 248.4,
+  "chunks": 368,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory problem before it is a compute problem. A prompt of thirty thousand tokens does not merely take a long time to process; it produces a key-value cache that can dwarf the weights themselves, and on a single device there is nowhere for that cache to spill. The first decision is therefore admission control: how many requests may be resi",
+  "needle_ok": false
+}

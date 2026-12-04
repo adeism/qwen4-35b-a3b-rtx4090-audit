@@ -1,0 +1,22 @@
+﻿{
+    "label":  "B-iq4xs-mtp-ngram-128k-120k",
+    "nonce":  "1796421472-20057b91",
+    "target_tokens":  120000,
+    "prompt_tokens":  120042,
+    "n_predict_requested":  192,
+    "prompt_n":  120042,
+    "prompt_ms":  22961.797,
+    "prefill_tok_s":  5227.90093475698,
+    "predicted_n":  192,
+    "predicted_ms":  1881.802,
+    "decode_tok_s":  101.49845732972969,
+    "wall_s":  24.93,
+    "stop_type":  "limit",
+    "tokens_cached":  120233,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  23478,
+    "peak_llama_vram_mib":  22429.5,
+    "peak_proc_ws_mib":  14812.5,
+    "ram_total_mib":  130831.2,
+    "ram_used_peak_mib":  61776.6
+}

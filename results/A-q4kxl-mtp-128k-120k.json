@@ -1,0 +1,22 @@
+﻿{
+    "label":  "A-q4kxl-mtp-128k-120k",
+    "nonce":  "1796421552-29e96a69",
+    "target_tokens":  120000,
+    "prompt_tokens":  120042,
+    "n_predict_requested":  192,
+    "prompt_n":  120042,
+    "prompt_ms":  115880.55,
+    "prefill_tok_s":  1035.9115485730779,
+    "predicted_n":  192,
+    "predicted_ms":  2477.581,
+    "decode_tok_s":  77.09132415852397,
+    "wall_s":  118.443,
+    "stop_type":  "limit",
+    "tokens_cached":  120233,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  23432,
+    "peak_llama_vram_mib":  22425,
+    "peak_proc_ws_mib":  34862,
+    "ram_total_mib":  130831.2,
+    "ram_used_peak_mib":  80887.9
+}

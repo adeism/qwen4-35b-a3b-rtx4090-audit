@@ -1,0 +1,13 @@
+{
+  "label": "strata-iq4-24k-a",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24445,
+  "completion_tokens": 48,
+  "ttft_s": null,
+  "total_s": 3.567,
+  "prefill_tok_s": null,
+  "decode_tok_s": null,
+  "chunks": 51,
+  "answer": "",
+  "needle_ok": false
+}

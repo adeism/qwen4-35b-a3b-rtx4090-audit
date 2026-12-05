@@ -26,20 +26,28 @@ mencetak perintah lalu keluar. Tambahkan `-Run` untuk menjalankan.
 | **balanced** | `strata-balanced.ps1` | UD-IQ4_XS | 262.144 | int8 | high | on | 1 |
 | **quality** | `strata-quality.ps1` | UD-Q4_K_XL | 131.072 | int8 | xhigh | on | 1 |
 
-### Hasil terukur (Strata q4-lite 0.1.74, MTP **off**, prefix dingin)
+### Hasil terukur (Strata q4-lite 0.1.74)
 
-| Model | Prompt | Prefill tok/s | Decode tok/s | VRAM terpakai |
-|---|---|---|---|---|
-| UD-IQ4_XS | 24.446 | 5.786 | **228,4** | 21.219 MiB |
-| UD-Q4_K_XL | 24.451 | 6.150 | 188,3 | 22.689 MiB |
-| UD-Q4_K_XL | 91.282 | 6.657 | 141,5 | 22.689 MiB |
-| **UD-IQ4_XS** | **233.814** | **6.250** | **110,3** | 21.099 MiB |
+Metode tervalidasi silang ke log engine (`answering: ... tok/s`).
 
-Baris 256K terverifikasi: retrieval `ap-southeast-3` benar dari 233.810 token,
-VRAM sisa 3.040 MiB. Jadi `strata-balanced.ps1` (256K) **terbukti jalan**.
+| Build | Ctx | KV | MTP | Prompt | Prefill | Decode | VRAM |
+|---|---|---|---|---|---|---|---|
+| UD-IQ4_XS | 131.072 | int8 | off | 119.928 | 7.176 | 241,3 | 22.023 |
+| **UD-IQ4_XS** | **131.072** | **int8** | **on** | 119.928 | 7.176 | **250,4** | 22.036 |
+| UD-IQ4_XS | 131.072 | fp16 | on | 119.927 | 5.717 | 230,7 | 22.075 |
+| UD-Q4_K_XL | 131.072 | int8 | on | 119.927 | 6.597 | 209,4 | 22.099 |
+| UD-IQ4_XS | 262.144 | int8 | off | 233.815 | 6.744 | 209,0 | 22.098 |
+| UD-IQ4_XS | 262.144 | int8 | on | 233.815 | 6.762 | 212,2 | 22.116 |
+| **UD-IQ4_XS** | **262.144** | **q4_0** | **on** | 233.815 | 6.287 | **242,3** | 22.131 |
 
-MTP di preset di atas **belum saya ukur** (butuh build `mtp-rt` ~0,9 GB sekali).
-Strata mengklaim ~1,2–1,3×; angka di tabel adalah batas bawah.
+Tiga hal yang bertentangan dengan dugaan:
+
+- **MTP cuma +3,8% di 128K dan +1,5% di 256K.** Expert cache sudah 99,8-99,9%
+  hit, jadi forward pass bukan bottleneck lagi.
+- **KV fp16 lebih lambat daripada int8**, bukan lebih baik untuk VRAM.
+- **q4_0 KV di 256K justru tercepat** (+14% dari int8) karena KV lebih kecil
+  menyisakan ruang expert lebih banyak. Ini tukar presisi V demi kecepatan.
+
 
 ---
 

@@ -1,29 +1,27 @@
 # ============================================================================
-#  run-balanced.ps1 - profil SEIMBANG (256K, single stream)
+#  run-balanced.ps1 - titik seimbang, 256K, engine llama.cpp
 #
-#  Titik tengah: tetap IQ4_XS dengan semua bobot di VRAM (kualitas &
-#  kecepatan terjaga), tetapi konteks dinaikkan ke 256K - yang sesuai dengan
-#  saran Qwen untuk budget reasoning (maks 262.144 token).
+#  RIWAYAT: versi pertama profil ini memakai UD-IQ4_XS dan GAGAL. Pada 256K,
+#  IQ4_XS harus resident penuh (19,2 GB) + KV 3,4 GB + compute, sehingga sisa
+#  VRAM hanya ~456 MiB dan prefill runtuh ke 277-320 tok/s.
 #
-#  Anggaran VRAM terukur pada 256K, IQ4_XS, q8_0 KV, -ngl 99, MTP:
-#      CUDA0 model buffer     19.221,94 MiB   <-- semua bobot di GPU
-#      CUDA_Host model buffer    333,44 MiB   <-- praktis nol spill
-#      main KV (q8_0)           2.720,00 MiB
-#      indexer KV                 680,00 MiB
-#      RS (SSM state)              68,13 MiB
-#      draft KV (MTP)             640,00 MiB
-#      compute                    ~1.590 MiB
-#      total terpakai           ~23.683 MiB dari 24.563 MiB
+#  Versi ini memakai UD-Q4_K_XL dengan expert di host RAM:
 #
-#  Catatan penting: profil ini WAJIB memakai -ngl 99.
-#  Tanpa itu, --fit memangkas n-gpu-layers per-layer dan hasilnya buruk:
-#  terukur hanya 2.054 MiB bobot di GPU dengan 17.501 MiB expert di host.
+#      --cpu-moe                 expert -> pinned host RAM (CUDA_Host)
+#      --moe-cache-mib 11000     cache expert di VRAM (WAJIB eksplisit!)
 #
-#  PERINGATAN hasil uji 240K: dengan ubatch 1024 sisa VRAM hanya ~456 MiB dan
-#  prefill RUNTUH ke ~320 tok/s (bukan bertahap - langsung jatuh dari awal).
-#  Karena itu profil ini memakai ubatch 512 dan checkpoint 4 untuk memberi
-#  ruang compute. Kalau masih di bawah 1.000 tok/s prefill, turunkan ke
-#  -Profile 128k; 256K di 24 GB memang di tepi.
+#  Kenapa eksplisit: dengan --cpu-moe, '--moe-cache-mib auto' mengalokasikan
+#  cache NOL. Terukur: hanya 7.096 MiB terpakai, 13.902 MiB VRAM menganggur,
+#  decode 54,7 tok/s. Setelah eksplisit, cache jadi 11.995 MiB (57% expert
+#  resident) dan decode 128K naik 43,4 -> 89,1 tok/s.
+#
+#  Terukur di mesin ini (248.041 token terisi):
+#      prefill 1.754 tok/s | decode 61,3 tok/s | VRAM 23.167 MiB
+#
+#  Catatan: prefill Q4_K_XL hanya ~1.750 tok/s karena expert lewat PCIe.
+#  Kalau prefill lebih penting daripada kualitas Q4_K_XL, pakai Strata:
+#      .\strata-balanced.ps1
+#  yang mengukur 6.250 tok/s prefill / 110,3 tok/s decode pada 233.814 token.
 #
 #  Dry run default. Tambahkan -Run untuk benar-benar menyalakan server.
 # ============================================================================
@@ -31,12 +29,13 @@ $ErrorActionPreference = 'Stop'
 
 & (Join-Path $PSScriptRoot 'scripts\launch-profile.ps1') `
     -Profile 256k `
-    -Quant iq4xs `
+    -Quant q4kxl `
     -KV q8_0 `
-    -Ubatch 512 `
-    -CtxCheckpoints 4 `
+    -Ubatch 2048 `
+    -CtxCheckpoints 8 `
     -CacheRamMiB 24576 `
-    -Ngl 99 `
+    -CpuMoe `
+    -MoeCacheMiB 11000 `
     -SpecType draft-mtp `
     -SpecDraftNMax 2 `
     -Port 18936 `

@@ -318,54 +318,66 @@ lewat `mtp_fetch → mtp_pack → mtp_rt`. Saya sempat mengunduh file 1,914 MB i
 (hash `397B01D2…` cocok dengan tabel, jadi asli), tetapi file itu **tidak
 terpakai** dan bisa dihapus dari `qwen4-a3b-bench\strata-mtp\`.
 
-Hasil benchmark Strata akan ditambahkan setelah servernya berjalan.
+### Hasil Strata - matriks terukur
 
-### Hasil Strata — UD-Q4_K_XL, 131.072 konteks, KV int8, MTP off
+Semua angka di bawah memakai metode yang **divalidasi silang ke log engine**
+(`answering: ... tok/s`), bukan hanya saling percaya antar-skrip. Dua kesalahan
+metodologi sebelumnya saya buang:
 
-Metodologi: prefill dari time-to-first-token (nonce di **depan** dokumen agar
-prefix cache tidak menolong), decode dari **selisih dua panjang output** pada
-prompt yang sama. Cara naif (membagi stream begitu saja) memberi 693 tok/s —
-itu artefak buffering, bukan kecepatan nyata, dan saya buang.
+- decode dari selisih dua panjang output tercemar variasi prefill yang
+  besarnya sebanding dengan durasi decode itu sendiri;
+- "token pertama" dihitung dari `content`, padahal dengan thinking aktif token
+  pertama adalah `reasoning_content`, sehingga yang terukur justru akhir fase
+  berpikir.
 
-| Prompt | Prefill tok/s | Decode tok/s | Needle |
-|---|---|---|---|
-| 24.451 | 6.150 | **188,3** | benar |
-| 91.282 | 6.657 | **141,5** | benar |
+Metode yang dipakai: prefill = `prompt_tokens / waktu token pertama (jenis apa
+pun)`; decode = `(completion_tokens - 1) / (total - waktu token pertama)`.
 
-Model UD-IQ4_XS (262.144 konteks, KV int8, MTP off):
+| Build | Ctx | KV | MTP | Prompt | Prefill | Decode | VRAM |
+|---|---|---|---|---|---|---|---|
+| UD-IQ4_XS | 131.072 | int8 | off | 119.928 | 7.176 | 241,3 | 22.023 |
+| **UD-IQ4_XS** | **131.072** | **int8** | **on** | 119.928 | 7.176 | **250,4** | 22.036 |
+| UD-IQ4_XS | 131.072 | fp16 | on | 119.927 | 5.717 | 230,7 | 22.075 |
+| UD-Q4_K_XL | 131.072 | int8 | on | 119.927 | 6.597 | 209,4 | 22.099 |
+| UD-IQ4_XS | 262.144 | int8 | off | 233.815 | 6.744 | 209,0 | 22.098 |
+| UD-IQ4_XS | 262.144 | int8 | on | 233.815 | 6.762 | 212,2 | 22.116 |
+| **UD-IQ4_XS** | **262.144** | **q4_0** | **on** | 233.815 | 6.287 | **242,3** | 22.131 |
 
-| Prompt | Prefill tok/s | Decode tok/s | Needle |
-|---|---|---|---|
-| 24.446 | 5.786 | **228,4** | benar |
-| **233.814** | **6.250** | **110,3** | **benar** |
+Empat hal yang bertentangan dengan dugaan awal:
 
-Artinya **256K di Strata berhasil**: 233.814 token terisi, VRAM 21.099 MiB
-(sisa 3.040), dan retrieval `ap-southeast-3` benar dari 233.810 token.
-Ini 3,6× lebih cepat di prefill dan 1,8× di decode dibanding llama.cpp
-Q4_K_XL pada 248K.
+1. **MTP hanya +3,8% di 128K dan +1,5% di 256K**, jauh dari klaim ~1,3x.
+   Expert cache Strata sudah 99,8-99,9% hit, jadi forward pass bukan lagi
+   bottleneck yang bisa ditolong drafter.
+2. **KV fp16 lebih lambat daripada int8** (5.717 vs 7.176 prefill; 230,7 vs
+   250,4 decode). Cache yang lebih besar mengambil ruang expert cache dan
+   bandwidth.
+3. **q4_0 KV di 256K justru konfigurasi tercepat** (242,3 tok/s, +14% dari
+   int8), karena KV lebih kecil menyisakan lebih banyak ruang expert.
+4. **Q4_K_XL tetap layak di 128K** (6.597 / 209,4) karena expert cache menyerap
+   spill, berbeda jauh dari load mmap biasa yang runtuh.
 
+Run config yang benar-benar dipakai engine terlihat di
+`%LOCALAPPDATA%\Strata\procs\<pid>.json`, dan mengonfirmasi MTP memakai
+`--spec 3 --spec-min-p 0.5` (bukan 2 seperti anjuran Unsloth untuk llama.cpp).
 
-Bandingkan dengan llama.cpp pada **quant yang sama**:
+### Strata vs llama.cpp, per quant
 
-| Engine | Quant | Prompt | Prefill | Decode |
-|---|---|---|---|---|
-| llama.cpp b12966 | Q4_K_XL | 32.000 | 2.395 | 95,8 |
-| llama.cpp b12966 | Q4_K_XL | 120.036 | 2.235 | 86,6 |
-| **Strata q4-lite** | **Q4_K_XL** | 24.451 | **6.150** | **188,3** |
-| **Strata q4-lite** | **Q4_K_XL** | 91.282 | **6.657** | **141,5** |
+| Quant | Engine | Prompt | Prefill | Decode | Rasio prefill/decode |
+|---|---|---|---|---|---|
+| UD-IQ4_XS | llama.cpp b12966 (MTP) | 110.056 | 7.083 | 145,0 | - |
+| UD-IQ4_XS | **Strata** (MTP) | 119.928 | **7.176** | **250,4** | **1,01x / 1,73x** |
+| UD-Q4_K_XL | llama.cpp b12966 | 120.036 | 2.235 | 86,6 | - |
+| UD-Q4_K_XL | **Strata** (MTP) | 119.927 | **6.597** | **209,4** | **2,95x / 2,42x** |
 
-Strata ≈ **2,7× prefill** dan **1,6–2,0× decode** pada quant yang identik.
-Jadi klaim komunitas bahwa Strata jauh lebih cepat untuk Qwen4 di 24 GB
-**terkonfirmasi arahnya**, meski angka 225 tok/s di RTX 3090 tetap saya anggap
-klaim yang belum saya reproduksi di kartu ini.
+Kesimpulan yang lebih jujur daripada sebelumnya: pada **IQ4_XS prefill-nya
+setara** (7.176 vs 7.083) dan Strata menang di decode (1,7x). Keunggulan besar
+Strata muncul pada **Q4_K_XL**, di mana llama.cpp harus men-stream ~20 GB expert
+lewat PCIe sementara Strata menahan 99,9% di cache.
 
 **Kenapa Strata lebih cepat.** Telemetri server Strata sendiri menjawabnya:
-`expert cache 99.2–99.6% hit` pada setiap run. llama.cpp dengan
-`--moe-cache-mib auto` hanya mendapat sebagian kecil expert resident, sisanya
-dibaca lewat PCIe tiap token. Strata menyimpan expert aktif di cache dengan
-hit-rate ~99,5%, jadi decode berjalan dari VRAM, bukan dari host.
-Angka decode yang dilaporkan server Strata sendiri: 163,8–203,8 tok/s —
-konsisten dengan hasil selisih saya.
+`expert cache 99,8-99,9% hit` pada setiap run, sementara llama.cpp dengan
+`--moe-cache-mib auto` hanya menahan sebagian expert dan membaca sisanya lewat
+PCIe tiap token.
 
 **Jebakan yang ditemukan.** Dengan `max_tokens` kecil, Qwen4 bisa menghabiskan
 seluruh kuota untuk *thinking* dan tidak sempat menjawab:

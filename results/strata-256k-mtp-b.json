@@ -1,0 +1,13 @@
+{
+  "label": "strata-256k-mtp-b",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "ttft_s": 36.269,
+  "total_s": 37.577,
+  "prefill_tok_s": 6446.6,
+  "decode_tok_s": 280.6,
+  "chunks": 368,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem wearing a scheduling costume. The compute is rarely the binding constraint; the KV cache is. A prompt of thirty thousand tokens reserves space for every layer's keys and values at every position, and that reservation grows linearly with context length while the actual forward pass finishes in seconds. So the sched",
+  "needle_ok": false
+}

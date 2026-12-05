@@ -1,0 +1,12 @@
+﻿{
+    "name":  "s256-iq4-q4_0-mtpon",
+    "model":  "UD-IQ4_XS",
+    "ctx":  262144,
+    "kv":  "q4_0",
+    "mtp":  "on",
+    "prompt_tokens":  233815,
+    "prefill":  6286.7,
+    "decode":  242.3,
+    "vram":  22131,
+    "ok":  true
+}

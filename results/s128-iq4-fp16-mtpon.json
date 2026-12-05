@@ -1,0 +1,15 @@
+{
+  "label": "s128-iq4-fp16-mtpon",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 20.976,
+  "t_first_content_s": 21.322,
+  "total_s": 22.566,
+  "prefill_tok_s": 5717.4,
+  "decode_tok_s": 230.7,
+  "reasoning_chars": 408,
+  "answer_chars": 1481,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache whose footprint grows linearly with sequence length and with the number of layers and attention heads, and on a single device that cache competes directly with the weights, the activations, and any scratch space the "
+}

@@ -1,0 +1,15 @@
+{
+  "label": "s256-iq4-int8-mtpoff",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233815,
+  "completion_tokens": 368,
+  "t_first_token_s": 34.668,
+  "t_first_content_s": 35.036,
+  "total_s": 36.424,
+  "prefill_tok_s": 6744.4,
+  "decode_tok_s": 209.0,
+  "reasoning_chars": 372,
+  "answer_chars": 1489,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of thirty-two thousand tokens does not merely take longer to process; it materializes a key-value cache whose footprint can dwarf the model weights themselves, and that cache has to persist for the entire duration of generation. The first consequence is that concurrency col"
+}

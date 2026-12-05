@@ -1,0 +1,15 @@
+{
+  "label": "s128-q4kxl-int8-mtpon",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 18.179,
+  "t_first_content_s": 18.728,
+  "total_s": 19.931,
+  "prefill_tok_s": 6597.0,
+  "decode_tok_s": 209.4,
+  "reasoning_chars": 521,
+  "answer_chars": 1279,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache that can rival the model weights themselves in footprint, so the first constraint is not throughput but whether the cache fits at all. Once you accept that a single request may occupy most of the available KV budget,"
+}

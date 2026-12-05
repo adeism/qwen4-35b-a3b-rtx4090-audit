@@ -17,7 +17,7 @@ Yang tidak bisa saya buktikan, saya tandai eksplisit sebagai belum diuji.
 | 128K stabil tanpa OOM | **Lulus** — 120.042 token terisi, `truncated=0`, 4/4 uji retrieval benar |
 | 256K | **Lulus dengan penempatan yang benar** — 248.041 token (llama.cpp), 233.814 token (Strata, benar saat diuji) |
 | 512K | **Tidak disarankan** — di luar desain Qwen (reasoning ≤262K + jawaban ≤131K) |
-| Tercepat yang terukur | **prefill 7.538 tok/s**, **decode 228 tok/s** (Strata, IQ4_XS) |
+| Tercepat yang terukur | **prefill 7.538 tok/s**, **decode 250,4 tok/s** (Strata, IQ4_XS) |
 
 **Temuan terpenting:** di 24 GB, untuk ≤128K quant yang benar adalah
 **UD-IQ4_XS** (19,2 GB bobot penuh di VRAM). Untuk ≥192K, **Q4_K_XL dengan
@@ -115,17 +115,29 @@ Prefill praktis **datar** — indexer sparse + 30 layer recurrent.
 
 ### Strata — `strata-q4-lite` 0.1.74
 
-Prefill dari time-to-first-token, decode dari **selisih dua panjang output**
-(metode naif memberi 693 tok/s — itu artefak buffering dan saya buang).
+Metode: prefill = `prompt_tokens / waktu token pertama (jenis apa pun)`;
+decode = `(completion_tokens - 1) / (total - waktu token pertama)`, tervalidasi
+silang ke log engine (`answering: … tok/s`). Dua metode sebelumnya salah dan
+sudah dibuang: selisih dua panjang output (tercemar variasi prefill), dan
+"token pertama" dari `content` (padahal dengan thinking token pertama adalah
+`reasoning_content`).
 
-| Model | Prompt | Prefill tok/s | Decode tok/s | VRAM |
-|---|---|---|---|---|
-| UD-IQ4_XS | 24.446 | 5.786 | **228,4** | 21.219 MiB |
-| UD-Q4_K_XL | 24.451 | 6.150 | 188,3 | 22.689 MiB |
-| UD-Q4_K_XL | 91.282 | 6.657 | 141,5 | 22.689 MiB |
+| Build | Ctx | KV | MTP | Prompt | Prefill | Decode | VRAM |
+|---|---|---|---|---|---|---|---|
+| UD-IQ4_XS | 131.072 | int8 | off | 119.928 | 7.176 | 241,3 | 22.023 |
+| **UD-IQ4_XS** | **131.072** | **int8** | **on** | 119.928 | 7.176 | **250,4** | 22.036 |
+| UD-IQ4_XS | 131.072 | fp16 | on | 119.927 | 5.717 | 230,7 | 22.075 |
+| UD-Q4_K_XL | 131.072 | int8 | on | 119.927 | 6.597 | 209,4 | 22.099 |
+| UD-IQ4_XS | 262.144 | int8 | off | 233.815 | 6.744 | 209,0 | 22.098 |
+| UD-IQ4_XS | 262.144 | int8 | on | 233.815 | 6.762 | 212,2 | 22.116 |
+| **UD-IQ4_XS** | **262.144** | **q4_0** | **on** | 233.815 | 6.287 | **242,3** | 22.131 |
 
 Penyebab Strata lebih cepat, dari telemetri servernya sendiri:
-**`expert cache 99,2–99,6% hit`**.
+**`expert cache 99,8–99,9% hit`**.
+
+Tiga hasil yang bertentangan dengan dugaan: **MTP cuma +3,8%** di 128K,
+**KV fp16 lebih lambat daripada int8**, dan **q4_0 KV di 256K justru tercepat**
+(+14% dari int8) karena KV lebih kecil menyisakan ruang expert lebih banyak.
 
 ### Uji nyata (bukan sekadar throughput)
 
@@ -147,7 +159,7 @@ lewat `/v1/chat/completions` dengan thinking aktif.
 | 128K quality | llama.cpp | Q4_K_XL f16 | 131.072 | 120.042 | 1.853 | 89,1 | 22.767 |
 | 192K | llama.cpp | Q4_K_XL q8_0 | 196.608 | 183.611 | 1.803 | 52,5 | 22.097 |
 | **256K quality** | llama.cpp | Q4_K_XL q8_0 | 262.144 | **248.041** | 1.754 | 61,3 | 23.167 |
-| **256K speed** | **Strata** | IQ4_XS int8 | 262.144 | 233.814 | **6.250** | **110,3** | 21.099 |
+| **256K speed** | **Strata** | IQ4_XS int8 | 262.144 | 233.815 | **6.762** | **212,2** | 22.116 |
 
 Catatan jujur:
 

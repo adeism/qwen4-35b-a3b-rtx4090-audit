@@ -173,6 +173,72 @@ retrieval dari 233.810 token dijawab benar. `strata-balanced.ps1` layak dipakai.
 Port default **18099**. `strata-speed.ps1` dan kawan-kawan **menolak** start
 kalau port sudah dipakai.
 
+## OpenCode
+
+Strata menyajikan API OpenAI-compatible di `http://127.0.0.1:18099/v1`, jadi
+OpenCode bisa memakainya lewat provider kustom. Tambahkan ke
+`~/.config/opencode/opencode.jsonc`:
+
+```jsonc
+"providers": {
+  "strata-qwen4": {
+    "name": "Strata | Qwen4-35B-A3B (fixed :18099)",
+    "package": "@opencode/ai/providers/openai-compatible",
+    "settings": { "baseURL": "http://127.0.0.1:18099/v1", "apiKey": "local" },
+    "models": {
+      "qwen4-balanced": {
+        "modelID": "qwen4-35b-a3b",
+        "name": "Qwen4 balanced | IQ4_XS 256K",
+        "limit": { "context": 262144, "output": 32768 },
+        "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
+        "compatibility": { "reasoningField": "reasoning_content" },
+        "body": { "reasoning_effort": "high" },
+        "variants": [
+          { "id": "off",   "body": { "reasoning_effort": "off" } },
+          { "id": "low",   "body": { "reasoning_effort": "low" } },
+          { "id": "high",  "body": { "reasoning_effort": "high" } },
+          { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
+        ]
+      }
+    }
+  }
+}
+```
+
+Model yang tersedia:
+
+| Model | modelID | Syarat server |
+|---|---|---|
+| `strata-qwen4/qwen4-speed` | `qwen4-35b-a3b` | `strata-speed.ps1 -Run` |
+| `strata-qwen4/qwen4-balanced` | `qwen4-35b-a3b` | `strata-balanced.ps1 -Run` |
+| `strata-qwen4/qwen4-quality` | `qwen4-35b-a3b-ud-q4_k_xl` | `strata-quality.ps1 -Run` |
+
+### Mengatur thinking dari OpenCode
+
+Ya — lewat `variants`, masing-masing mengirim `reasoning_effort` di body:
+
+```
+strata-qwen4/qwen4-balanced#off     -> thinking mati (terukur ~6,4 s, jawaban singkat)
+strata-qwen4/qwen4-balanced#high    -> default
+strata-qwen4/qwen4-balanced#xhigh   -> paling dalam (~7,4 s)
+```
+
+Pilih di sesi dengan `/models`, atau per-run:
+
+```powershell
+opencode run -m strata-qwen4/qwen4-balanced#xhigh "jelaskan arsitektur repo ini"
+```
+
+Variant yang tidak ada ditolak: `Variant unavailable for ...: nope`.
+
+Catatan dari dokumentasi OpenCode: field root `model` **tidak** menyimpan
+variant, jadi variant harus dipilih per sesi, per agent, atau per command —
+bukan di `"model"` global.
+
+`reasoning_effort` adalah nama field yang benar untuk Strata (diuji: `off`
+menurunkan output dari 98 ke 8 token). Untuk llama.cpp field-nya berbeda
+(`chat_template_kwargs.enable_thinking`), tetapi jalur itu tidak dipakai lagi.
+
 ## Catatan penting
 
 1. **Thinking bisa menghabiskan kuota.** Strata memberi peringatan

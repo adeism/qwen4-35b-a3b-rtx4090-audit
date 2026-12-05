@@ -1,0 +1,15 @@
+{
+  "label": "q4kxl-256k-long",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233811,
+  "completion_tokens": 400,
+  "t_first_token_s": 44.549,
+  "t_first_content_s": 45.246,
+  "total_s": 47.026,
+  "prefill_tok_s": 5248.4,
+  "decode_tok_s": 161.1,
+  "reasoning_chars": 443,
+  "answer_chars": 1580,
+  "needle_ok": false,
+  "answer": "GPU scheduling operates at two very different scales, and conflating them causes most of the confusion people bring to the topic. At the device level, scheduling is the work of deciding which thread blocks land on which streaming multiprocessors, and in what order. A kernel launch enqueues thousands of blocks into a hardware queue; the scheduler drains that queue as SM slots free up, keeping occup"
+}

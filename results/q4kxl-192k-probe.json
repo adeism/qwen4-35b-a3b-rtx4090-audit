@@ -1,0 +1,15 @@
+{
+  "label": "q4kxl-192k-probe",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 179222,
+  "completion_tokens": 75,
+  "t_first_token_s": 33.159,
+  "t_first_content_s": 33.49,
+  "total_s": 33.686,
+  "prefill_tok_s": 5405.0,
+  "decode_tok_s": 140.3,
+  "reasoning_chars": 190,
+  "answer_chars": 122,
+  "needle_ok": true,
+  "answer": "ap-southeast-3 — per the operational note, the Helios ingestion service is deployed there because of data-residency rules."
+}

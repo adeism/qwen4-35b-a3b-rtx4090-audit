@@ -91,6 +91,28 @@ answered through `/v1/chat/completions` with thinking enabled.
 | Retrieve 4 facts | 110,056 | **4/4 correct** | 7,083 | 145.0 | 16.2 s |
 | Report them in order | 85,717 | **4/4 in correct order** | 7,597 | 165.2 | 13.3 s |
 
+### Vision
+
+`--vision yes` with `mmproj-BF16.gguf` in the model folder.
+
+| Test | Image | Prompt | First token | Result |
+|---|---|---|---|---|
+| Invoice number, total, shape count, region | 13.3 KB PNG | 362 tok | 1.27 s | **4/4 correct** |
+
+Cost for text work, same 131,072 configuration:
+
+| | Prefill | Decode | VRAM |
+|---|---|---|---|
+| text only | 7,176 | 250.4 | 22,036 |
+| vision loaded | 6,972 | 253.4 | 22,107 |
+
+Effectively free: ~1–3% (inside noise) and +71 MiB.
+
+Catch: Strata's own fetch of the picture reader failed here
+(`the picture reader could not be fetched: pictures are off`), so the file has
+to be placed manually — `mmproj-BF16.gguf`, 902,822,144 bytes,
+sha256 `db3ccef7…`.
+
 ### Codebase presets, 64K – 256K
 
 Workload shape: one large prompt (many files), short answer — so **prefill
@@ -159,7 +181,7 @@ Full audit (Indonesian): **[REPORT.md](REPORT.md)**
 
 ## Not proven
 
-* **Vision** — every run was text-only (`--vision no`).
+* **Vision** — one image check (4/4), not a vision benchmark.
 * **Quality beyond retrieval** — one needle test at 256K, no scored codebase
   benchmark. The quant-quality claims come from upstream KLD tables.
 * **`--ple q8`** (21.8 GB engram) — untested; upstream reports ~6% lower KLD.

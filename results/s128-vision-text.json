@@ -1,0 +1,15 @@
+{
+  "label": "s128-vision-text",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.201,
+  "t_first_content_s": 17.729,
+  "total_s": 18.649,
+  "prefill_tok_s": 6972.1,
+  "decode_tok_s": 253.4,
+  "reasoning_chars": 668,
+  "answer_chars": 1144,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem wearing a scheduling costume. The compute is rarely the binding constraint for a single request; what binds is the key-value cache, which grows linearly with sequence length and persists for the entire lifetime of a generation. A 32k-token prompt at a typical per-token footprint can consume more VRAM than the mode"
+}

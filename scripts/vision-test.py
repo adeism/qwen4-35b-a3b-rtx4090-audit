@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--question", default=DEFAULT_QUESTION)
     ap.add_argument("--max-tokens", type=int, default=600)
     ap.add_argument("--label", default="vision")
+    ap.add_argument("--key-file", default="", help="read the bearer token from this file")
     ap.add_argument("--out", required=True)
     ap.add_argument("--timeout", type=int, default=1800)
     args = ap.parse_args()
@@ -63,7 +64,10 @@ def main():
     data = json.dumps(payload).encode()
     req = urllib.request.Request(f"{args.url}/v1/chat/completions", data=data, method="POST")
     req.add_header("Content-Type", "application/json")
-    req.add_header("Authorization", "Bearer local")
+    api_key = "local"
+    if args.key_file:
+        api_key = open(args.key_file, encoding="utf-8-sig").read().strip()
+    req.add_header("Authorization", "Bearer " + api_key)
 
     t0 = time.time()
     t_first = None

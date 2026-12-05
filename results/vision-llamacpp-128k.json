@@ -1,0 +1,30 @@
+{
+  "label": "vision-llamacpp-128k",
+  "image_bytes": 13604,
+  "prompt_tokens": 451,
+  "completion_tokens": 187,
+  "t_first_token_s": 4.21,
+  "total_s": 6.55,
+  "decode_tok_s": 79.3,
+  "checks": [
+    {
+      "expect": "7391",
+      "ok": true
+    },
+    {
+      "expect": "47",
+      "ok": true
+    },
+    {
+      "expect": "3",
+      "ok": true
+    },
+    {
+      "expect": "ap-southeast-3",
+      "ok": true
+    }
+  ],
+  "checks_ok": 4,
+  "checks_total": 4,
+  "answer": "1: 7391\n2: 47\n3: 3\n4: ap-southeast-3"
+}

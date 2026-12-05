@@ -17,6 +17,7 @@ param(
     [ValidateSet('speed', 'balanced', 'quality')][string]$Preset,
     [int]$Port = 18099,
     [switch]$NoStart,
+    [switch]$NoVision,
     [switch]$Run
 )
 
@@ -67,7 +68,9 @@ $args = @(
     '--mtp', $p.Mtp,
     '--parallel', "$($p.Parallel)",
     '--vram-reserve-mib', "$($p.Reserve)",
-    '--vision', 'no',
+    # Vision is ON by default: measured at +71 MiB VRAM and ~1-3% (inside noise)
+    # for text, and 4/4 correct on a test image. Use -NoVision to save the memory.
+    '--vision', $(if ($NoVision) { 'no' } else { 'yes' }),
     '--port', "$Port",
     '--yes'
 )

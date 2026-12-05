@@ -48,10 +48,10 @@ $Profiles = @{
         Why     = '256K sesuai budget reasoning Qwen + thinking default'
     }
     quality = @{
-        Model   = 'UD-Q4_K_XL'; Context = 131072; KV = 'int8'
+        Model   = 'UD-Q4_K_XL'; Context = 262144; KV = 'int8'
         Ple     = 'q4';         Effort  = 'xhigh'; Mtp = 'on'
         Reserve = 1024;         Parallel = 1
-        Why     = 'quant Q4_K_XL (KLD 0,0375) + effort maksimum'
+        Why     = '256K terbukti muat (233.809 token): 4.7k prefill / 153 tok/s'
     }
 }
 

@@ -1,0 +1,30 @@
+{
+  "label": "vision-q4kxl-256k",
+  "image_bytes": 13604,
+  "prompt_tokens": 363,
+  "completion_tokens": 212,
+  "t_first_token_s": 3.27,
+  "total_s": 4.17,
+  "decode_tok_s": 235.0,
+  "checks": [
+    {
+      "expect": "7391",
+      "ok": true
+    },
+    {
+      "expect": "47",
+      "ok": true
+    },
+    {
+      "expect": "3",
+      "ok": true
+    },
+    {
+      "expect": "ap-southeast-3",
+      "ok": true
+    }
+  ],
+  "checks_ok": 4,
+  "checks_total": 4,
+  "answer": "1: 7391\n2: 47\n3: 3\n4: ap-southeast-3"
+}

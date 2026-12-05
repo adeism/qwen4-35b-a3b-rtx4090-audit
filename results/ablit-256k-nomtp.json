@@ -1,0 +1,15 @@
+{
+  "label": "ablit-256k-nomtp",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 24436,
+  "completion_tokens": 200,
+  "t_first_token_s": 3.755,
+  "t_first_content_s": null,
+  "total_s": 4.824,
+  "prefill_tok_s": 6507.4,
+  "decode_tok_s": 186.3,
+  "reasoning_chars": 927,
+  "answer_chars": 0,
+  "needle_ok": false,
+  "answer": ""
+}

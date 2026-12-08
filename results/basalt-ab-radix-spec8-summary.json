@@ -1,0 +1,31 @@
+﻿{
+    "label":  "radix-spec8",
+    "pack":  "D:\\basalt-rtx40\\models\\Qwen4-35B-A3B-RadixArk-NVFP4.basalt",
+    "model":  "Qwen4-35B-A3B-RadixArk-NVFP4.basalt",
+    "spec":  8,
+    "runs":  2,
+    "prefill_tok_s":  2406.3,
+    "decode_tok_s":  241,
+    "decode_min":  239.8,
+    "decode_max":  242.1,
+    "engine_tg_tok_s":  263.2,
+    "draft_accept_pct":  56,
+    "per_run":  [
+                    {
+                        "label":  "radix-spec8-1",
+                        "prompt_tokens":  119923,
+                        "prefill_tok_s":  2406.3,
+                        "decode_tok_s":  239.8,
+                        "t_first_token_s":  49.837,
+                        "total_s":  51.367
+                    },
+                    {
+                        "label":  "radix-spec8-2",
+                        "prompt_tokens":  119923,
+                        "prefill_tok_s":  1404856.8,
+                        "decode_tok_s":  242.1,
+                        "t_first_token_s":  0.085,
+                        "total_s":  1.601
+                    }
+                ]
+}

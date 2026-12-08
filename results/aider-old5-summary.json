@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "model_id": "basalt-old5",
+  "model_name": "Qwen4-35B-A3B",
+  "backend": "basalt",
+  "benchmark": "aider_polyglot",
+  "category": "coding",
+  "run_id": "aider-old5",
+  "subset": "smoke",
+  "variant": "whole",
+  "timestamp_utc": "2026-12-08T00:01:03.245762+00:00",
+  "primary_metric": "pass@1",
+  "score": 0.428571,
+  "passed": 3,
+  "failed": 4,
+  "total": 7,
+  "duration_sec": 1735.873,
+  "avg_latency_sec": 247.982,
+  "tokens_per_sec": null,
+  "timeouts": 0,
+  "errors": 0,
+  "tasks": [
+    {
+      "task_id": "2026-12-07-23-15-15--polyglot_aider-old5/cpp/exercises/practice/clock",
+      "status": "fail"
+    },
+    {
+      "task_id": "2026-12-07-23-15-15--polyglot_aider-old5/javascript/exercises/practice/two-bucket",
+      "status": "fail"
+    },
+    {
+      "task_id": "2026-12-07-23-32-09--polyglot_aider-old5/go/exercises/practice/counter",
+      "status": "pass"
+    },
+    {
+      "task_id": "2026-12-07-23-32-09--polyglot_aider-old5/go/exercises/practice/wordy",
+      "status": "pass"
+    },
+    {
+      "task_id": "2026-12-07-23-32-09--polyglot_aider-old5/javascript/exercises/practice/palindrome-products",
+      "status": "fail"
+    },
+    {
+      "task_id": "2026-12-07-23-32-09--polyglot_aider-old5/javascript/exercises/practice/zipper",
+      "status": "fail"
+    },
+    {
+      "task_id": "2026-12-07-23-32-09--polyglot_aider-old5/rust/exercises/practice/pig-latin",
+      "status": "pass"
+    }
+  ],
+  "raw_output_dir": "C:\\Users\\MSI\\qwen4-a3b-bench\\results\\aider-old5\\raw"
+}

@@ -385,3 +385,27 @@ seluruh kuota untuk *thinking* dan tidak sempat menjawab:
 Strata menyarankan `reasoning_budget_tokens` (per-request atau di
 `strata-<model>.json`) agar tersisa ruang untuk jawaban. Untuk pengukuran
 throughput ini tidak berpengaruh, tetapi untuk pemakaian nyata ini penting.
+
+---
+
+## Update 2026-12-08 - MTP Dec 7 dan pack Basalt RadixArk
+
+**Strata (MTP Q8_0 Dec 7 vs Dec 5).** Prompt identik ~119,9K token, 6 run per arm,
+spec 3, kv int8, ctx 131072. Q4_K_XL: 227,6 -> 241,5 tok/s (+6,1%); IQ4_XS:
+227,0 -> 256,6 tok/s (+13,0% termasuk satu stall; +6,6% tanpa stall). Prefill dan
+VRAM MTP tidak berubah (928 -> 926 MiB). Acceptance rate turun karena drafter baru
+menerima rantai lebih panjang (proposal per request naik 190 -> 217/282).
+
+**Basalt (pack RadixArk NVFP4).** Checkpoint RadixArk NVFP4 dikonversi ke pack
+`.basalt` 42,26 GiB (vision + MTP dari checkpoint, tanpa DFlash2). Tanpa drafting
+kedua pack identik (164,3 tok/s), tetapi MTP pack baru mencapai 263,3 tok/s vs
+196,3 tok/s DFlash2 pack lama (+34%). Tabel kualitas Basalt: KLD 0,0196 vs 0,0230,
+top-1 95,69% vs 95,19%. Aider smoke: pack lama 3/5, RadixArk 4/5 (set task berbeda,
+bukan paired).
+
+**Matriks 2026-12-07 (smoke).** Overall 8% (Basalt) vs 22% (Strata); aider 20% vs
+80%, gpqa 20% vs 30%, arc_agi 40% vs 40%, hle/swe 0. Aider satu-satunya sel dengan
+gap besar dan n=5 (Fisher p~0,21), jadi sinyal, bukan bukti.
+
+Detail: `MTP-AND-BASALT-2026-12-08.md`; data: `results/mtp-ab-*`,
+`results/basalt-ab-*`, `results/aider-*`, `results/benchmark-matrix-2026-12-07.csv`.

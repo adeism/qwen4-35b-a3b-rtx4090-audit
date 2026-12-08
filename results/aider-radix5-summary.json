@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "model_id": "basalt-radix5",
+  "model_name": "Qwen4-35B-A3B",
+  "backend": "basalt",
+  "benchmark": "aider_polyglot",
+  "category": "coding",
+  "run_id": "aider-radix5",
+  "subset": "smoke",
+  "variant": "whole",
+  "timestamp_utc": "2026-12-08T00:17:07.049244+00:00",
+  "primary_metric": "pass@1",
+  "score": 0.8,
+  "passed": 4,
+  "failed": 1,
+  "total": 5,
+  "duration_sec": 959.84,
+  "avg_latency_sec": 191.968,
+  "tokens_per_sec": null,
+  "timeouts": 0,
+  "errors": 0,
+  "tasks": [
+    {
+      "task_id": "2026-12-08-00-01-09--polyglot_aider-radix5/go/exercises/practice/bowling",
+      "status": "pass"
+    },
+    {
+      "task_id": "2026-12-08-00-01-09--polyglot_aider-radix5/go/exercises/practice/matrix",
+      "status": "fail"
+    },
+    {
+      "task_id": "2026-12-08-00-01-09--polyglot_aider-radix5/go/exercises/practice/simple-linked-list",
+      "status": "pass"
+    },
+    {
+      "task_id": "2026-12-08-00-01-09--polyglot_aider-radix5/python/exercises/practice/rest-api",
+      "status": "pass"
+    },
+    {
+      "task_id": "2026-12-08-00-01-09--polyglot_aider-radix5/rust/exercises/practice/robot-name",
+      "status": "pass"
+    }
+  ],
+  "raw_output_dir": "C:\\Users\\MSI\\qwen4-a3b-bench\\results\\aider-radix5\\raw"
+}

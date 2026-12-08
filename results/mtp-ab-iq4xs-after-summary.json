@@ -1,0 +1,73 @@
+﻿{
+    "label":  "after-n6",
+    "mtp_path":  "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\mtp-rt",
+    "spec":  3,
+    "runs":  6,
+    "prompt_tokens":  119925,
+    "prefill_tok_s":  7152.2,
+    "decode_tok_s":  256.6,
+    "decode_min":  251.6,
+    "decode_max":  258.1,
+    "drafts_total":  1692,
+    "drafts_accept":  1032,
+    "accept_pct":  61,
+    "request_lines":  6,
+    "mtp_line":  "strata mtp: draft layer loaded (native Q8_0/Q8_0), 926 MiB of VRAM (experts 816, dense 65), files read in 0.50 s (1768 MiB/s)",
+    "spec_line":  "strata serve: --lookup-max-t 12: MTP windows up to 3 tokens, window sizes 1,2,3,4,5,12",
+    "per_run":  [
+                    {
+                        "label":  "after-n6-1",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  7152.2,
+                        "decode_tok_s":  251.6,
+                        "t_first_token_s":  16.767,
+                        "total_s":  18.226,
+                        "needle_ok":  false
+                    },
+                    {
+                        "label":  "after-n6-2",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  1494649.6,
+                        "decode_tok_s":  256.6,
+                        "t_first_token_s":  0.08,
+                        "total_s":  1.511,
+                        "needle_ok":  false
+                    },
+                    {
+                        "label":  "after-n6-3",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  2129640.4,
+                        "decode_tok_s":  257.5,
+                        "t_first_token_s":  0.056,
+                        "total_s":  1.482,
+                        "needle_ok":  false
+                    },
+                    {
+                        "label":  "after-n6-4",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  1931762.2,
+                        "decode_tok_s":  258.1,
+                        "t_first_token_s":  0.062,
+                        "total_s":  1.484,
+                        "needle_ok":  false
+                    },
+                    {
+                        "label":  "after-n6-5",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  1438179.7,
+                        "decode_tok_s":  258.0,
+                        "t_first_token_s":  0.083,
+                        "total_s":  1.506,
+                        "needle_ok":  false
+                    },
+                    {
+                        "label":  "after-n6-6",
+                        "prompt_tokens":  119925,
+                        "prefill_tok_s":  2051059.8,
+                        "decode_tok_s":  257.7,
+                        "t_first_token_s":  0.058,
+                        "total_s":  1.482,
+                        "needle_ok":  false
+                    }
+                ]
+}

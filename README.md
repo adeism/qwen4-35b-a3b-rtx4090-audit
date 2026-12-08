@@ -200,3 +200,23 @@ results/                  raw JSON for every run in this document
 llama-server-help.txt     the actual --help of the installed build
 model-meta.json           parsed GGUF metadata
 ```
+
+---
+
+## 2026-12-08 update — MTP Dec 7 and the RadixArk Basalt pack
+
+- **Strata MTP Q8_0 (Dec 7)** vs Dec 5: decode **+6.1%** for UD-Q4_K_XL
+  (227.6 -> 241.5 tok/s) and **+6.6% to +13.0%** for UD-IQ4_XS (up to 256.6 tok/s);
+  prefill and MTP VRAM unchanged. The rate metric falls because the new drafter
+  accepts longer chains (drafts 2-3), not because it is worse.
+- **Basalt rebuilt from RadixArk NVFP4**: weights equivalent (164.3 tok/s without
+  drafting on both), but its MTP drafter reaches **263.3 tok/s** vs 196.3 tok/s for
+  the old pack's DFlash2 (**+34%**), and the quality table is closer to BF16
+  (KLD 0.0196 vs 0.0230, top-1 95.69% vs 95.19%).
+- **2026-12-07 matrix** (smoke subset): overall **8% (Basalt) vs 22% (Strata)**;
+  aider 20% vs 80%, gpqa 20% vs 30%, arc_agi 40% vs 40%, hle/swe both 0.
+  Aider is the only large gap and n=5, so it is a signal, not proof.
+
+Details, tables and caveats: [MTP-AND-BASALT-2026-12-08.md](MTP-AND-BASALT-2026-12-08.md).
+Raw data: `results/mtp-ab-*`, `results/basalt-ab-*`, `results/aider-*`,
+`results/benchmark-matrix-2026-12-07.csv`.

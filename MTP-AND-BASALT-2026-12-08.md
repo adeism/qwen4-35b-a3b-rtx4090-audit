@@ -25,12 +25,16 @@ Run 2–6 reuse the prompt cache; decode is measured from the first token.
 | UD-IQ4_XS | **Dec 7** | 7,152 tok/s | **256.6 ± 2.5** | 61.0% | 282 |
 | UD-IQ4_XS @ 262,144 | Dec 5 | 6,448 tok/s | 219.1 ± 2.7 | 73.1% | ~71 |
 | UD-IQ4_XS @ 262,144 | **Dec 7** | 6,545 tok/s | **249.0 ± 6.6** | 73.8% | ~78 |
+| UD-Q4_K_XL @ 262,144 | Dec 5 | 6,240 tok/s | 205.1 ± 10.4 | 74.8% | ~165 |
+| UD-Q4_K_XL @ 262,144 | **Dec 7** | 6,188 tok/s | **219.9 ± 6.1** | 69.4% | ~237 |
 
 - Q4_K_XL: **+6.1%** decode (Welch t≈3.2, p≈0.01 at n=6).
 - IQ4_XS: **+13.0%** including one 158.9 tok/s stall in the old arm; **+6.6%**
   excluding it. The updated MTP is also far more stable (sd 33.4 → 2.5).
 - **At 256K** (ctx 262,144, 233,813-token prompt) the gain is larger: **+13.6%**
   (219.1 → 249.0 tok/s), prefill unchanged, acceptance 73.1% → 73.8%.
+- At 256K the **Q4_K_XL** build gains **+7.2%** (205.1 → 219.9 tok/s); its experts
+  partly live in RAM, so it is slower than IQ4_XS but the direction is the same.
 - Prefill and MTP VRAM unchanged (928 → 926 MiB). Decode is the only metric that moves.
 - The lower acceptance **rate** is expected: the new drafter accepts longer chains
   (drafts 2–3), so it proposes more drafts per request. Mean accepted length rises,
@@ -65,6 +69,17 @@ check refused the pair.
 - The RadixArk pack's **MTP drafter is 34% faster** than the old pack's DFlash2.
 - Quality per Basalt's teacher-forced table: RadixArk KLD 0.0196 / top-1 95.69%
   vs old pack 0.0230 / 95.19% (closer to BF16).
+
+### 256K (ctx 262,144; 233,811-token prompt)
+
+| Arm | Prefill (`pp`) | Decode (tg) | Bench decode | Acceptance |
+|---|---:|---:|---:|---:|
+| Old pack, spec 8 (DFlash2) | 10,538 tok/s | 200.2 tok/s | 169.8 (162.9–176.6) | 64% |
+| **RadixArk, spec 8 (MTP)** | 10,307 tok/s | **214.2 tok/s** | **186.0** (179.8–192.3) | 53% |
+
+The gain narrows at 256K: **+7.0%** on the engine's `tg` (200.2 → 214.2) and
+**+9.5%** on the bench, versus +34% at 128K. KV (int8, ~3.3 GB) and the experts
+that spill to RAM dominate at this context; prefill is unchanged.
 
 ### aider polyglot smoke (5 tasks)
 

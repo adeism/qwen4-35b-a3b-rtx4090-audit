@@ -390,17 +390,19 @@ throughput ini tidak berpengaruh, tetapi untuk pemakaian nyata ini penting.
 
 ## Update 2026-12-08 - MTP Dec 7 dan pack Basalt RadixArk
 
-**Strata (MTP Q8_0 Dec 7 vs Dec 5).** Prompt identik ~119,9K token, 6 run per arm,
-spec 3, kv int8, ctx 131072. Q4_K_XL: 227,6 -> 241,5 tok/s (+6,1%); IQ4_XS:
-227,0 -> 256,6 tok/s (+13,0% termasuk satu stall; +6,6% tanpa stall). Di 262K
-(ctx 262144, prompt 233.813 token): 219,1 -> 249,0 tok/s (+13,6%). Prefill dan
-VRAM MTP tidak berubah (928 -> 926 MiB). Acceptance rate turun karena drafter baru
-menerima rantai lebih panjang (proposal per request naik 190 -> 217/282).
+**Strata (MTP Q8_0 Dec 7 vs Dec 5).** Prompt identik ~119,9K token (128K) atau
+~233,8K (256K), 6 run per arm, spec 3, kv int8. Q4_K_XL: 227,6 -> 241,5 tok/s
+(+6,1%) di 128K dan 205,1 -> 219,9 (+7,2%) di 256K; IQ4_XS:
+227,0 -> 256,6 tok/s (+13,0% termasuk satu stall; +6,6% tanpa stall) di 128K dan
+219,1 -> 249,0 (+13,6%) di 256K. Prefill dan VRAM MTP tidak berubah
+(928 -> 926 MiB). Acceptance rate turun karena drafter baru menerima rantai lebih
+panjang (proposal per request naik 190 -> 217/282 di 128K).
 
 **Basalt (pack RadixArk NVFP4).** Checkpoint RadixArk NVFP4 dikonversi ke pack
 `.basalt` 42,26 GiB (vision + MTP dari checkpoint, tanpa DFlash2). Tanpa drafting
 kedua pack identik (164,3 tok/s), tetapi MTP pack baru mencapai 263,3 tok/s vs
-196,3 tok/s DFlash2 pack lama (+34%). Tabel kualitas Basalt: KLD 0,0196 vs 0,0230,
+196,3 tok/s DFlash2 pack lama (+34%) di 128K, dan 200,2 -> 214,2 tok/s (+7,0%)
+di 256K. Tabel kualitas Basalt: KLD 0,0196 vs 0,0230,
 top-1 95,69% vs 95,19%. Aider smoke: pack lama 3/5, RadixArk 4/5 (set task berbeda,
 bukan paired).
 

@@ -1,0 +1,31 @@
+﻿{
+    "label":  "basalt-old-262long",
+    "pack":  "D:\\basalt-rtx40\\models\\Qwen4-35B-A3B-NVFP4.basalt",
+    "model":  "Qwen4-35B-A3B",
+    "spec":  8,
+    "runs":  2,
+    "prefill_tok_s":  3187.5,
+    "decode_tok_s":  169.8,
+    "decode_min":  162.9,
+    "decode_max":  176.6,
+    "engine_tg_tok_s":  191.9,
+    "draft_accept_pct":  60.5,
+    "per_run":  [
+                    {
+                        "label":  "basalt-old-262long-1",
+                        "prompt_tokens":  233811,
+                        "prefill_tok_s":  3187.5,
+                        "decode_tok_s":  176.6,
+                        "t_first_token_s":  73.352,
+                        "total_s":  75.431
+                    },
+                    {
+                        "label":  "basalt-old-262long-2",
+                        "prompt_tokens":  233811,
+                        "prefill_tok_s":  1849906.7,
+                        "decode_tok_s":  162.9,
+                        "t_first_token_s":  0.126,
+                        "total_s":  2.379
+                    }
+                ]
+}

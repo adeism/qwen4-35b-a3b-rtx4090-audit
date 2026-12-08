@@ -12,8 +12,9 @@ Raw data: `results/mtp-ab-*`, `results/basalt-ab-*`, `results/aider-*`.
 
 ## 1. Strata MTP A/B
 
-Method: identical prompt (~119.92k tokens, fixed nonce), 6 runs per arm,
-`--spec 3 --spec-min-p 0.5`, `--kv int8`, `--max-context 131072`, Strata 0.1.74.
+Method: identical prompts (~119.92k tokens at 128K; 233.81k at 256K; fixed nonce),
+6 runs per arm, `--spec 3 --spec-min-p 0.5`, `--kv int8`, `--max-context` 131072 or 262144,
+Strata 0.1.74.
 Run 2–6 reuse the prompt cache; decode is measured from the first token.
 
 | Quant | MTP | Prefill | Decode (mean ± sd) | Draft accepted | Proposals/request |
@@ -22,10 +23,14 @@ Run 2–6 reuse the prompt cache; decode is measured from the first token.
 | UD-Q4_K_XL | **Dec 7** | 7,154 tok/s | **241.5 ± 5.8** | 65.3% | ~217 |
 | UD-IQ4_XS | Dec 5 | 7,218 tok/s | 227.0 ± 33.4 | 76.8% | 190 |
 | UD-IQ4_XS | **Dec 7** | 7,152 tok/s | **256.6 ± 2.5** | 61.0% | 282 |
+| UD-IQ4_XS @ 262,144 | Dec 5 | 6,448 tok/s | 219.1 ± 2.7 | 73.1% | ~71 |
+| UD-IQ4_XS @ 262,144 | **Dec 7** | 6,545 tok/s | **249.0 ± 6.6** | 73.8% | ~78 |
 
 - Q4_K_XL: **+6.1%** decode (Welch t≈3.2, p≈0.01 at n=6).
 - IQ4_XS: **+13.0%** including one 158.9 tok/s stall in the old arm; **+6.6%**
   excluding it. The updated MTP is also far more stable (sd 33.4 → 2.5).
+- **At 256K** (ctx 262,144, 233,813-token prompt) the gain is larger: **+13.6%**
+  (219.1 → 249.0 tok/s), prefill unchanged, acceptance 73.1% → 73.8%.
 - Prefill and MTP VRAM unchanged (928 → 926 MiB). Decode is the only metric that moves.
 - The lower acceptance **rate** is expected: the new drafter accepts longer chains
   (drafts 2–3), so it proposes more drafts per request. Mean accepted length rises,

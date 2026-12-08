@@ -392,7 +392,8 @@ throughput ini tidak berpengaruh, tetapi untuk pemakaian nyata ini penting.
 
 **Strata (MTP Q8_0 Dec 7 vs Dec 5).** Prompt identik ~119,9K token, 6 run per arm,
 spec 3, kv int8, ctx 131072. Q4_K_XL: 227,6 -> 241,5 tok/s (+6,1%); IQ4_XS:
-227,0 -> 256,6 tok/s (+13,0% termasuk satu stall; +6,6% tanpa stall). Prefill dan
+227,0 -> 256,6 tok/s (+13,0% termasuk satu stall; +6,6% tanpa stall). Di 262K
+(ctx 262144, prompt 233.813 token): 219,1 -> 249,0 tok/s (+13,6%). Prefill dan
 VRAM MTP tidak berubah (928 -> 926 MiB). Acceptance rate turun karena drafter baru
 menerima rantai lebih panjang (proposal per request naik 190 -> 217/282).
 

@@ -206,9 +206,10 @@ model-meta.json           parsed GGUF metadata
 ## 2026-12-08 update — MTP Dec 7 and the RadixArk Basalt pack
 
 - **Strata MTP Q8_0 (Dec 7)** vs Dec 5: decode **+6.1%** for UD-Q4_K_XL
-  (227.6 -> 241.5 tok/s) and **+6.6% to +13.0%** for UD-IQ4_XS (up to 256.6 tok/s);
-  prefill and MTP VRAM unchanged. The rate metric falls because the new drafter
-  accepts longer chains (drafts 2-3), not because it is worse.
+  (227.6 -> 241.5 tok/s), **+6.6% to +13.0%** for UD-IQ4_XS at 128K (up to
+  256.6 tok/s) and **+13.6% at 256K** (219.1 -> 249.0 tok/s); prefill and MTP
+  VRAM unchanged. The rate metric falls because the new drafter accepts longer
+  chains (drafts 2-3), not because it is worse.
 - **Basalt rebuilt from RadixArk NVFP4**: weights equivalent (164.3 tok/s without
   drafting on both), but its MTP drafter reaches **263.3 tok/s** vs 196.3 tok/s for
   the old pack's DFlash2 (**+34%**), and the quality table is closer to BF16

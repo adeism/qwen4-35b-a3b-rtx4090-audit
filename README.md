@@ -70,6 +70,9 @@ What changed and what did not:
   varies with the text; decode here is a single 368-token sample. Treat the
   MTP-off rows as one sample, not a stable baseline — the earlier +3.8% MTP
   result did not reproduce either.
+* **Retest 2026-12-09 (new MTP head, `252c8a4e`):** MTP-on at 128K is 262.2
+  tok/s (was 250.9). Depth now helps: llama.cpp 212.0 / 251.6 / 260.2 at
+  n-max 2 / 3 / 4 with identical peak VRAM. See "MTP update" below.
 
 ### Basalt-RTX40 v0.3.3 — same prompts
 
@@ -297,7 +300,7 @@ Default coding profile on this machine (2026-12-07): `qwen4-q4kxl-262k` = Q4_K_X
 exit. Add `-Run` to start. They refuse to start when the port is busy.
 
 Full configuration guide: **[PROFILES.md](PROFILES.md)**
-Full audit (Indonesian): **[REPORT.md](REPORT.md)**
+Full audit: **[REPORT.md](REPORT.md)**
 Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISONS.md)**
 
 ---
@@ -335,6 +338,7 @@ run-*.ps1, strata-*.ps1   launchers (llama.cpp and Strata profiles)
 scripts/                  benchmark clients, resource sampler, GGUF reader,
                           VRAM estimator, preset drivers
 results/                  raw JSON for every run in this document
+COMPARISONS.md            cross-read tables (quant, engine, spec type) and backlog
 llama-server-help.txt     the actual --help of the installed build
 model-meta.json           parsed GGUF metadata
 ```

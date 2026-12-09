@@ -1,0 +1,26 @@
+﻿[
+    {
+        "name":  "s128-iq4-int8-mtpoff",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "off",
+        "prompt_tokens":  119927,
+        "prefill":  7032.5,
+        "decode":  188.4,
+        "vram_mib":  21018,
+        "ok":  true
+    },
+    {
+        "name":  "s128-iq4-int8-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  119930,
+        "prefill":  7029.3,
+        "decode":  262.2,
+        "vram_mib":  21964,
+        "ok":  true
+    }
+]

@@ -1,0 +1,13 @@
+{
+  "label": "basalt-233k-prose",
+  "engine": "basalt-rtx40 0.3.3",
+  "prompt_tokens": 233823,
+  "completion_tokens": 368,
+  "t_first_token_s": 22.501,
+  "total_s": 24.856,
+  "prefill_tok_s": 10391.5,
+  "decode_tok_s": 155.9,
+  "reasoning_chars": 0,
+  "answer_chars": 2150,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that demand careful orchestration between memory management, batch scheduling, and latency guarantees. When a model needs to process prompts that stretch into thousands or tens of thousands of tokens, the KV cach"
+}

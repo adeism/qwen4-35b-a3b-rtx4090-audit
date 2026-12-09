@@ -1,0 +1,86 @@
+[
+    {
+        "name":  "s128-iq4-int8-mtpoff",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "off",
+        "prompt_tokens":  119928,
+        "prefill":  7235.8,
+        "decode":  197.8,
+        "vram_mib":  20988,
+        "ok":  true
+    },
+    {
+        "name":  "s128-iq4-int8-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  119926,
+        "prefill":  7241.8,
+        "decode":  250.9,
+        "vram_mib":  21934,
+        "ok":  true
+    },
+    {
+        "name":  "s128-iq4-fp16-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "fp16",
+        "mtp":  "on",
+        "prompt_tokens":  119927,
+        "prefill":  5551.5,
+        "decode":  243.9,
+        "vram_mib":  22588,
+        "ok":  true
+    },
+    {
+        "name":  "s128-q4kxl-int8-mtpon",
+        "model":  "UD-Q4_K_XL",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  119930,
+        "prefill":  7117.4,
+        "decode":  216.4,
+        "vram_mib":  22856,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-int8-mtpoff",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "int8",
+        "mtp":  "off",
+        "prompt_tokens":  233816,
+        "prefill":  6564.5,
+        "decode":  176.5,
+        "vram_mib":  21186,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-int8-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  233816,
+        "prefill":  6561.7,
+        "decode":  227.0,
+        "vram_mib":  22132,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-q4_0-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "q4_0",
+        "mtp":  "on",
+        "prompt_tokens":  233816,
+        "prefill":  6368.1,
+        "decode":  231.7,
+        "vram_mib":  21822,
+        "ok":  true
+    }
+]

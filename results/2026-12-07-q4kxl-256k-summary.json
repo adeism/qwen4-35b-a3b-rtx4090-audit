@@ -1,0 +1,12 @@
+{
+    "name":  "s256-q4kxl-int8-mtpon",
+    "model":  "UD-Q4_K_XL",
+    "ctx":  262144,
+    "kv":  "int8",
+    "mtp":  "on",
+    "prompt_tokens":  233817,
+    "prefill":  6511.5,
+    "decode":  186.8,
+    "vram_mib":  22854,
+    "ok":  true
+}

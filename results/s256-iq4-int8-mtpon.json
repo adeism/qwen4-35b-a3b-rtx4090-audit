@@ -1,15 +1,15 @@
 {
   "label": "s256-iq4-int8-mtpon",
   "engine": "strata-q4-lite 0.1.74",
-  "prompt_tokens": 233815,
+  "prompt_tokens": 233816,
   "completion_tokens": 368,
-  "t_first_token_s": 34.58,
-  "t_first_content_s": 34.842,
-  "total_s": 36.31,
-  "prefill_tok_s": 6761.6,
-  "decode_tok_s": 212.2,
-  "reasoning_chars": 312,
-  "answer_chars": 1528,
+  "t_first_token_s": 35.634,
+  "t_first_content_s": 36.017,
+  "total_s": 37.251,
+  "prefill_tok_s": 6561.7,
+  "decode_tok_s": 227.0,
+  "reasoning_chars": 414,
+  "answer_chars": 1447,
   "needle_ok": false,
-  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-packing problem before it is a compute problem. A prompt of forty thousand tokens reserves a KV cache measured in gigabytes, and that reservation persists for the entire duration of generation, not just the prefill. The practical consequence is that the longest request in a batch dictates how much room is left for everything else, s"
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache that grows linearly with sequence length, and on a single device that cache competes directly with the weights, the activations, and any other request that happens to be resident. The first practical consequence is t"
 }

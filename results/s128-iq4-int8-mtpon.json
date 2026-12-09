@@ -1,15 +1,15 @@
 {
   "label": "s128-iq4-int8-mtpon",
   "engine": "strata-q4-lite 0.1.74",
-  "prompt_tokens": 119928,
+  "prompt_tokens": 119930,
   "completion_tokens": 368,
-  "t_first_token_s": 16.713,
-  "t_first_content_s": 17.159,
-  "total_s": 18.178,
-  "prefill_tok_s": 7175.9,
-  "decode_tok_s": 250.4,
-  "reasoning_chars": 545,
-  "answer_chars": 1272,
+  "t_first_token_s": 17.061,
+  "t_first_content_s": 17.061,
+  "total_s": 18.461,
+  "prefill_tok_s": 7029.3,
+  "decode_tok_s": 262.2,
+  "reasoning_chars": 0,
+  "answer_chars": 2087,
   "needle_ok": false,
-  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache whose footprint grows linearly with sequence length and often dwarfs the model weights themselves, so the first question any scheduler must answer is not \"how many requests can I run\" but \"how much cache can I afford"
+  "answer": "</think>Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency guarantees. When you are working with a single GPU, you are essentially managing a finite and non-negotiable resource boundary. The primary constraint is VRAM. Long prompts, especially those that push toward the cont"
 }

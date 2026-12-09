@@ -1,0 +1,13 @@
+{
+  "label": "basalt-120k-prose",
+  "engine": "basalt-rtx40 0.3.3",
+  "prompt_tokens": 119935,
+  "completion_tokens": 368,
+  "t_first_token_s": 11.443,
+  "total_s": 13.438,
+  "prefill_tok_s": 10481.1,
+  "decode_tok_s": 183.9,
+  "reasoning_chars": 0,
+  "answer_chars": 1998,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and throughput. When you're working with large language models and feeding them context windows that stretch into thousands or tens of thousands of tokens, the fundamenta"
+}

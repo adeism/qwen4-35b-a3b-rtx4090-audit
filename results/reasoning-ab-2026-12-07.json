@@ -1,0 +1,140 @@
+[
+  {
+    "label": "off-1",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 1.71,
+    "t_first_s": 0.5,
+    "completion_tokens": 416,
+    "reasoning_chars": 0,
+    "reasoning_tokens_est": 233,
+    "content_chars": 732,
+    "decode_tok_s": 342.2,
+    "correct": 4,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 820,
+      "D": 385,
+      "E": 136,
+      "F": 89
+    },
+    "raw_full": "Looking at each problem:\n\n**A)** Divisible by 3 only: 333 - 66 = 267. Divisible by 5 only: 200 - 66 = 134. Total = 401.\n\n**B)** LIS of [3,1,4,1,5,9,2,6,5,3,5]: Found [1,2,3,5] and [1,4,5,6] — both length 4. No length-5 exists (verified by DP).\n\n**C)** CRT: n ≡ 3(mod 7), n ≡ 5(mod 11), n ≡ 9(mod 13). Solving stepwise gives n ≡ 820 (mod 1001). Smallest positive: **820**.\n\n**D)** Only perfect squares have odd divisor counts. Sum of k² for k=1..10 = 10·11·21/6 = **385**.\n\n**E)** 2¹⁰⁰ = 1267650600228229401496703205376. Digit sum: 1+2+6+7+6+5+0+6+0+0+2+2+8+2+2+9+4+0+1+4+9+6+7+0+3+2+0+5+3+7+6 = **136**.\n\n**F)** Stair climbing follows Fibonacci: f(10) = **89**.\n\n```json\n{\"A\": 401, \"B\": 4, \"C\": 820, \"D\": 385, \"E\": 136, \"F\": 89}\n```"
+  },
+  {
+    "label": "off-2",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 1.25,
+    "t_first_s": 0.03,
+    "completion_tokens": 416,
+    "reasoning_chars": 0,
+    "reasoning_tokens_est": 233,
+    "content_chars": 732,
+    "decode_tok_s": 341.4,
+    "correct": 4,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 820,
+      "D": 385,
+      "E": 136,
+      "F": 89
+    },
+    "raw_full": "Looking at each problem:\n\n**A)** Divisible by 3 only: 333 - 66 = 267. Divisible by 5 only: 200 - 66 = 134. Total = 401.\n\n**B)** LIS of [3,1,4,1,5,9,2,6,5,3,5]: Found [1,2,3,5] and [1,4,5,6] — both length 4. No length-5 exists (verified by DP).\n\n**C)** CRT: n ≡ 3(mod 7), n ≡ 5(mod 11), n ≡ 9(mod 13). Solving stepwise gives n ≡ 820 (mod 1001). Smallest positive: **820**.\n\n**D)** Only perfect squares have odd divisor counts. Sum of k² for k=1..10 = 10·11·21/6 = **385**.\n\n**E)** 2¹⁰⁰ = 1267650600228229401496703205376. Digit sum: 1+2+6+7+6+5+0+6+0+0+2+2+8+2+2+9+4+0+1+4+9+6+7+0+3+2+0+5+3+7+6 = **136**.\n\n**F)** Stair climbing follows Fibonacci: f(10) = **89**.\n\n```json\n{\"A\": 401, \"B\": 4, \"C\": 820, \"D\": 385, \"E\": 136, \"F\": 89}\n```"
+  },
+  {
+    "label": "xhigh-1",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 32.17,
+    "t_first_s": 0.16,
+    "completion_tokens": 11760,
+    "reasoning_chars": 16875,
+    "reasoning_tokens_est": 11746,
+    "content_chars": 57,
+    "decode_tok_s": 367.3,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    },
+    "raw_full": "{\"A\": 401, \"B\": 4, \"C\": 269, \"D\": 385, \"E\": 115, \"F\": 89}"
+  },
+  {
+    "label": "xhigh-2",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 16.42,
+    "t_first_s": 0.03,
+    "completion_tokens": 6046,
+    "reasoning_chars": 8567,
+    "reasoning_tokens_est": 6032,
+    "content_chars": 57,
+    "decode_tok_s": 368.9,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    },
+    "raw_full": "{\"A\": 401, \"B\": 4, \"C\": 269, \"D\": 385, \"E\": 115, \"F\": 89}"
+  },
+  {
+    "label": "xhigh-forced-1",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 25.23,
+    "t_first_s": 0.18,
+    "completion_tokens": 9198,
+    "reasoning_chars": 12930,
+    "reasoning_tokens_est": 8937,
+    "content_chars": 1045,
+    "decode_tok_s": 367.2,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    },
+    "raw_full": "Looking at each problem carefully:\n\n**A)** Multiples of 3: ⌊1000/3⌋ = 333. Multiples of 5: ⌊1000/5⌋ = 200. Multiples of 15: ⌊1000/15⌋ = 66.\nExactly one: (333 − 66) + (200 − 66) = 267 + 134 = **401**.\n\n**B)** Sequence 3,1,4,1,5,9,2,6,5,3,5. DP for longest strictly increasing ending at each index gives lengths 1,1,2,1,3,4,2,4,3,3,4 → max **4** (e.g., 1,4,5,9 or 1,2,3,5). No length-5 chain exists (after 9 nothing larger; after 6 nothing larger).\n\n**C)** n = 7k+3 → 7k ≡ 2 (mod 11), 7⁻¹ ≡ 8, k ≡ 16 ≡ 5 → n = 77m+38. Then 77m+38 ≡ 9 (mod 13) → −m−1 ≡ 9 → m ≡ 3 → n = 231+38 = **269**. Check: 269 = 7·38+3, 11·24+5, 13·20+9 ✓\n\n**D)** Odd divisor count ⟺ perfect squares: 1,4,9,16,25,36,49,64,81,100 → 10·11·21/6 = **385**.\n\n**E)** 2^100 = 1,267,650,600,228,229,401,496,703,205,376 (verified by squaring 2^50 = 1,125,899,906,842,624). Digit sum: 49 + 66 = **115**. Check: 2^100 ≡ 7 (mod 9) since 100 ≡ 4 (mod 6), and 115 ≡ 7 (mod 9) ✓\n\n**F)** Fibonacci: 1,2,3,5,8,13,21,34,55,89 → **89**.\n\n{\"A\": 401, \"B\": 4, \"C\": 269, \"D\": 385, \"E\": 115, \"F\": 89}"
+  },
+  {
+    "label": "xhigh-forced-2",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 26.78,
+    "t_first_s": 0.03,
+    "completion_tokens": 9951,
+    "reasoning_chars": 15139,
+    "reasoning_tokens_est": 9937,
+    "content_chars": 57,
+    "decode_tok_s": 371.9,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    },
+    "raw_full": "{\"A\": 401, \"B\": 4, \"C\": 269, \"D\": 385, \"E\": 115, \"F\": 89}"
+  }
+]

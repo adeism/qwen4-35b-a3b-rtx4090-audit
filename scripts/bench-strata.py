@@ -1,4 +1,4 @@
-"""Benchmark Strata's OpenAI-compatible endpoint, correctly.
+r"""Benchmark Strata's OpenAI-compatible endpoint, correctly.
 
 Two methodology traps this file exists to avoid:
 
@@ -22,12 +22,13 @@ Usage:
 """
 
 import argparse
+import os
 import importlib.util
 import json
 import time
 import urllib.request
 
-HERE = r"C:\Users\MSI\qwen4-a3b-bench"
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _spec = importlib.util.spec_from_file_location("rt", HERE + r"\scripts\real-test.py")
 _rt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rt)

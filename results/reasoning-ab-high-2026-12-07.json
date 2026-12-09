@@ -1,0 +1,42 @@
+[
+  {
+    "label": "high-1",
+    "effort": "high",
+    "wall_s": 5.37,
+    "t_first_s": 0.49,
+    "completion_tokens": 1783,
+    "reasoning_chars": 2645,
+    "content_chars": 57,
+    "decode_tok_s": 364.9,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "high-2",
+    "effort": "high",
+    "wall_s": 4.92,
+    "t_first_s": 0.04,
+    "completion_tokens": 1783,
+    "reasoning_chars": 2645,
+    "content_chars": 57,
+    "decode_tok_s": 365.2,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  }
+]

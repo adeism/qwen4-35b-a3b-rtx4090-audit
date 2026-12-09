@@ -27,6 +27,7 @@ param(
     [int]$FitTargetMiB = 1024,
     [string]$SpecType = 'none',     # e.g. 'draft-mtp' or 'draft-mtp,ngram-mod'
     [int]$SpecDraftNMax = 2,
+    [string]$MtpFile = '',          # standalone MTP draft head (-md); empty = built-in
     [string]$Ngl = '',              # e.g. '99' to pin all layers on GPU
     [switch]$CpuMoe,                # keep routed experts in host RAM (--cpu-moe)
     [switch]$NoVision,              # skip --mmproj entirely
@@ -154,6 +155,13 @@ $args += @('--temp', '1.0', '--top-p', '0.95', '--top-k', '20', '--min-p', '0.0'
 # MTP / n-gram drafting needs a draft context; give it an explicit depth so the
 # VRAM cost is predictable (~0.8 GB of draft KV at 128K, 1 slot, n_max 2).
 if ($SpecType -ne 'none') { $args += @('--spec-draft-n-max', "$SpecDraftNMax") }
+
+# Standalone MTP draft head (e.g. MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf). When omitted,
+# llama.cpp uses the MTP layer built into the main model file.
+if ($MtpFile) {
+    if (-not (Test-Path $MtpFile)) { throw "Missing MTP draft file: $MtpFile" }
+    $args += @('-md', $MtpFile)
+}
 
 if (-not $NoVision) {
     if (-not (Test-Path $Mmproj)) { throw "Missing mmproj: $Mmproj" }

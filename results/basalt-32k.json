@@ -1,0 +1,15 @@
+{
+  "label": "basalt-32k",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 32032,
+  "completion_tokens": 68,
+  "t_first_token_s": 3.895,
+  "t_first_content_s": 4.017,
+  "total_s": 4.143,
+  "prefill_tok_s": 8223.5,
+  "decode_tok_s": 270.1,
+  "reasoning_chars": 156,
+  "answer_chars": 138,
+  "needle_ok": true,
+  "answer": "The Helios ingestion service is deployed in **ap-southeast-3**, chosen for data-residency reasons (per the operational note in section 8)."
+}

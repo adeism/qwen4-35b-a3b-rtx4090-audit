@@ -1,15 +1,15 @@
 {
   "label": "s128-iq4-int8-mtpoff",
   "engine": "strata-q4-lite 0.1.74",
-  "prompt_tokens": 119928,
+  "prompt_tokens": 119927,
   "completion_tokens": 368,
-  "t_first_token_s": 16.65,
-  "t_first_content_s": 16.962,
-  "total_s": 18.171,
-  "prefill_tok_s": 7202.8,
-  "decode_tok_s": 241.3,
-  "reasoning_chars": 381,
-  "answer_chars": 1447,
+  "t_first_token_s": 17.053,
+  "t_first_content_s": 17.053,
+  "total_s": 19.001,
+  "prefill_tok_s": 7032.5,
+  "decode_tok_s": 188.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1969,
   "needle_ok": false,
-  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem wearing a scheduling costume. The compute is rarely the binding constraint; the KV cache is. A prompt of thirty-two thousand tokens reserves space for every layer's keys and values at every position, and on a card with a fixed pool of HBM that reservation happens before a single output token exists. So the first r"
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency guarantees. When you are working with a single device, the primary constraint is almost always the VRAM budget. Large language models require significant memory just to load the weights, but the true bottleneck for long prom"
 }

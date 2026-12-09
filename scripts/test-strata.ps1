@@ -66,7 +66,7 @@ foreach ($c in $Configs) {
         '--model', $c.Model, '--gguf-dir', $Gguf[$c.Model],
         '--context', "$($c.Ctx)", '--kv', $c.Kv, '--ple', 'q4',
         '--effort', 'high', '--mtp', $c.Mtp, '--parallel', '1',
-        '--vram-reserve-mib', '1024', '--vision', 'no',
+        '--vram-reserve-mib', '512', '--vision', 'yes',
         '--port', "$Port", '--yes'
     )
     $outLog = Join-Path $LogDir "$($c.Name)-server.log"

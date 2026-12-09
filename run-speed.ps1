@@ -18,7 +18,8 @@
 #                ~1.590 MiB dan menyisakan <400 MiB VRAM -> prefill bisa runtuh
 #    - -ot per_layer_token_embd=CPU : engram eksplisit di CPU, tidak rebutan VRAM
 #    - q8_0 KV : 128K hanya 1,7 GB, setengah dari f16
-#    - MTP n-max 2 : puncak rasio manfaat; depth 3+ justru lebih lambat
+#    - MTP n-max 3 : 128K terukur 251,6 tok/s (n2: 212,0; n4: 260,2), VRAM sama
+#                dengan n-max 2
 #    - load-mode none : expert/host buffer jadi pinned CUDA_Host, bukan
 #                pageable CPU_Mapped (terukur 61,3 -> 75,8 tok/s)
 #
@@ -41,6 +42,6 @@ $ErrorActionPreference = 'Stop'
     -CtxCheckpoints 8 `
     -CacheRamMiB 16384 `
     -SpecType draft-mtp `
-    -SpecDraftNMax 2 `
+    -SpecDraftNMax 3 `
     -Port 18936 `
     @args

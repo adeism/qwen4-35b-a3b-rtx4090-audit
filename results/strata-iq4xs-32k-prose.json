@@ -1,0 +1,13 @@
+{
+  "label": "strata-iq4xs-32k-prose",
+  "engine": "basalt-rtx40 0.3.3",
+  "prompt_tokens": 32045,
+  "completion_tokens": 368,
+  "t_first_token_s": 4.479,
+  "total_s": 5.923,
+  "prefill_tok_s": 7153.8,
+  "decode_tok_s": 254.3,
+  "reasoning_chars": 0,
+  "answer_chars": 1852,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency fairness. When you're working with a single device—say, an A100 with 80GB of HBM—the fundamental constraint is that all model weights, key-value cache entries"
+}

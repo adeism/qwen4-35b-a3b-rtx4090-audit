@@ -219,8 +219,10 @@ konteks (183K), bukan cache — MoE cache sudah aktif 11.995 MiB / 57% resident.
    perubahan ini.
 2. **`-ot per_layer_token_embd=CPU`.** Engram 11 GB dipatok ke CPU secara
    eksplisit. Prefill naik dari 5.207 → 7.083 tok/s.
-3. **MTP `draft-mtp` saja, `n-max 2`.** Depth 3+ dan `ngram-mod` sama-sama lebih
-   lambat (ngram-mod: 119 → 101 tok/s, acceptance 0,81 → 0,52).
+3. **MTP `draft-mtp`, `n-max 2`.** Dengan head MTP lama, depth 3+ dan
+   `ngram-mod` sama-sama lebih lambat (ngram-mod: 119 → 101 tok/s, acceptance
+   0,81 → 0,52). Head MTP 2026-12-07 membalik kesimpulan depth: n-max 3-4 kini
+   lebih cepat - lihat "Update MTP 2026-12-09".
 4. **Runtime CUDA 13 dari paket torch Studio.** `ggml-cuda.dll` build ini
    menautkan CUDA 13; toolkit `CUDA\v12.9` di PATH adalah versi mayor yang
    salah. Tanpa direktori torch, server **jatuh ke CPU secara diam-diam** dan
@@ -347,7 +349,8 @@ Empat hal yang bertentangan dengan dugaan awal:
 
 1. **MTP hanya +3,8% di 128K dan +1,5% di 256K**, jauh dari klaim ~1,3x.
    Expert cache Strata sudah 99,8-99,9% hit, jadi forward pass bukan lagi
-   bottleneck yang bisa ditolong drafter.
+   bottleneck yang bisa ditolong drafter. (Head MTP 2026-12-07 mengubah ini:
+   128K MTP-on kini 262,2 vs 188,4 MTP-off - lihat "Update MTP 2026-12-09".)
 2. **KV fp16 lebih lambat daripada int8** (5.717 vs 7.176 prefill; 230,7 vs
    250,4 decode). Cache yang lebih besar mengambil ruang expert cache dan
    bandwidth.
@@ -373,6 +376,41 @@ Kesimpulan yang lebih jujur daripada sebelumnya: pada **IQ4_XS prefill-nya
 setara** (7.176 vs 7.083) dan Strata menang di decode (1,7x). Keunggulan besar
 Strata muncul pada **Q4_K_XL**, di mana llama.cpp harus men-stream ~20 GB expert
 lewat PCIe sementara Strata menahan 99,9% di cache.
+
+### Update MTP 2026-12-09 (revisi `252c8a4e`)
+
+Unsloth merilis ulang head MTP pada 2026-12-07. Head itu di-graft ke
+`UD-IQ4_XS` dan `UD-Q4_K_XL` shard 1 dengan `MTP/graft_mtp.py` resmi; sha256
+hasilnya cocok dengan Hugging Face (`9ac1d6d2…`, `df7f699d…`). `mtp-rt` Strata
+sudah dibangun ulang 2026-12-08.
+
+Diukur ulang 2026-12-09, prompt builder sama, 368 token output:
+
+| Engine | Arm | Decode | Acceptance per posisi |
+|---|---|---|---|
+| llama.cpp 32K | MTP off | 146,0 | - |
+| llama.cpp 32K | MTP lama, n-max 2 | 231,1 | 0,897 (1,000 / 0,794) |
+| llama.cpp 32K | MTP baru standalone, n-max 2 | 243,1 | 0,992 (1,000 / 0,984) |
+| llama.cpp 32K | MTP baru hasil graft, n-max 2 | 244,0 | 0,988 (1,000 / 0,976) |
+| llama.cpp 32K | MTP baru hasil graft, n-max 3 | 277,2 | 0,982 (0,989 / 0,978 / 0,978) |
+| llama.cpp 32K | MTP baru hasil graft, n-max 4 | **286,8** | 0,920 (1,000 / 0,962 / 0,886 / 0,797) |
+| llama.cpp 128K | MTP baru hasil graft, n-max 2 | 212,0 | 0,901 (0,939 / 0,863) |
+| llama.cpp 128K | MTP baru hasil graft, n-max 3 | 251,6 | 0,986 (1,000 / 0,978 / 0,968) |
+| llama.cpp 128K | MTP baru hasil graft, n-max 4 | 260,2 | 0,990 (1,000 / 0,986 / 0,986 / 0,986) |
+| llama.cpp 32K | Q4_K_XL setelah graft, n-max 3 | 167,5 | 1,000 (1,000 / 1,000 / 0,989) |
+| Strata 128K | MTP off | 188,4 | - |
+| Strata 128K | MTP baru | **262,2** | - |
+
+Konsekuensinya: klaim lama "MTP hanya +3,8%" dan "depth 3+ lebih lambat"
+berlaku untuk head lama. Dengan head baru, acceptance posisi draft ke-2
+melesat **0,794 → 0,984**, dan n-max 3-4 justru lebih cepat (243 → 277 → 287
+tok/s). Strata 128K MTP-on: 250,9 → 262,2. Angka tetap satu sampel 368 token
+pada temperature 1.0; selisih di bawah ~5% jangan dianggap pasti. Di 128K
+kurvanya sama: 212,0 (n2) → 251,6 (n3) → 260,2 (n4) dengan VRAM puncak
+identik, jadi `run-speed.ps1` kini memakai n-max 3. `UD-Q4_K_XL` yang sudah
+di-graft mencapai acceptance 1,000 pada n-max 3 (32K, `--cpu-moe` + cache
+expert 12 GB; 2.348 / 167,5 tok/s) - tanpa layout dipaksa file yang sama
+runtuh ke 100,4 / 27,0.
 
 **Kenapa Strata lebih cepat.** Telemetri server Strata sendiri menjawabnya:
 `expert cache 99,8-99,9% hit` pada setiap run, sementara llama.cpp dengan

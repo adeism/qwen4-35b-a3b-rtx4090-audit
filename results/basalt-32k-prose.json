@@ -1,0 +1,13 @@
+{
+  "label": "basalt-32k-prose",
+  "engine": "basalt-rtx40 0.3.3",
+  "prompt_tokens": 32045,
+  "completion_tokens": 368,
+  "t_first_token_s": 3.746,
+  "total_s": 5.581,
+  "prefill_tok_s": 8554.7,
+  "decode_tok_s": 200.0,
+  "reasoning_chars": 0,
+  "answer_chars": 1853,
+  "answer": "Scheduling long prompts on a single GPU is an exercise in painful trade-offs. Unlike short requests that zip through inference in milliseconds, a long prompt—one that might contain thousands of tokens of context, a massive document, or an elaborate system instruction—demands a disproportionate slice"
+}

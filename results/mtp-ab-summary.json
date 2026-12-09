@@ -1,0 +1,43 @@
+﻿[
+    {
+        "name":  "mtp-off",
+        "spec":  "none",
+        "standalone":  false,
+        "ok":  true,
+        "prompt_tokens":  30670,
+        "prefill":  7411.664175973739,
+        "decode":  145.978955960098,
+        "peak_gpu_used_mib":  20032,
+        "acceptance":  [
+                           ""
+                       ]
+    },
+    {
+        "name":  "mtp-builtin",
+        "spec":  "draft-mtp",
+        "standalone":  false,
+        "ok":  true,
+        "prompt_tokens":  30664,
+        "prefill":  7086.121425395601,
+        "decode":  231.14761325918136,
+        "peak_gpu_used_mib":  20968,
+        "acceptance":  [
+                           "draft acceptance = 0.89695 (  235 accepted /   262 generated), mean len =  2.79",
+                           "acc per pos = (1.000, 0.794)"
+                       ]
+    },
+    {
+        "name":  "mtp-standalone",
+        "spec":  "draft-mtp",
+        "standalone":  true,
+        "ok":  true,
+        "prompt_tokens":  30667,
+        "prefill":  7317.87052282435,
+        "decode":  243.08112948607214,
+        "peak_gpu_used_mib":  22382,
+        "acceptance":  [
+                           "draft acceptance = 0.99187 (  244 accepted /   246 generated), mean len =  2.98",
+                           "acc per pos = (1.000, 0.984)"
+                       ]
+    }
+]

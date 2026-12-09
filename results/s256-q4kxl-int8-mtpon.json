@@ -1,0 +1,15 @@
+{
+  "label": "s256-q4kxl-int8-mtpon",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 233817,
+  "completion_tokens": 368,
+  "t_first_token_s": 35.908,
+  "t_first_content_s": 35.908,
+  "total_s": 37.873,
+  "prefill_tok_s": 6511.5,
+  "decode_tok_s": 186.8,
+  "reasoning_chars": 0,
+  "answer_chars": 1881,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interlocking challenges that demand careful attention to memory management, batching strategy, and latency tradeoffs. The fundamental constraint is that a GPU's VRAM is finite, and as prompt length grows, the key-value cache consumed during inference scales linearly with the number of tokens. A single request carrying 32,000 tokens of conte"
+}

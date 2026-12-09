@@ -1,0 +1,14 @@
+﻿{
+    "name":  "mtp-builtin",
+    "spec":  "draft-mtp",
+    "standalone":  false,
+    "ok":  true,
+    "prompt_tokens":  120039,
+    "prefill":  7214.788829533807,
+    "decode":  251.59629968341372,
+    "peak_gpu_used_mib":  23390,
+    "acceptance":  [
+                       "0.35.746.203 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98561 (  274 accepted /   278 generated), mean len =  3.95",
+                       "0.35.746.203 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.978, 0.968)"
+                   ]
+}

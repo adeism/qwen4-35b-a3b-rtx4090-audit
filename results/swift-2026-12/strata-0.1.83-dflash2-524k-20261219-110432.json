@@ -1,0 +1,620 @@
+{
+  "schema_version": 1,
+  "suite": "swift-2026-12",
+  "created_at": "2026-12-19T11:04:32+07:00",
+  "metadata": {
+    "timestamp": "2026-12-19T11:04:32+07:00",
+    "url": "http://127.0.0.1:18099",
+    "api_key_used": true,
+    "engine_label": "strata-0.1.83-UD-IQ4_XS-DFlash2-524k",
+    "tests_requested": [
+      "E"
+    ],
+    "requested_model": "qwen4-35b-a3b-ud-iq4_xs",
+    "protocol": {
+      "prefill_tok_s": "prompt_tokens / t_first_token_any_kind",
+      "decode_tok_s": "(completion_tokens - 1) / (total_s - t_first_token_any_kind)",
+      "ttft_ms": "t_first_token_any_kind * 1000",
+      "noise_rule": "differences below 5% treated as noise (audit rule)",
+      "vram_source": "nvidia-smi --query-gpu=memory.used (total board VRAM)",
+      "ram_source": "total - available physical RAM (Win32 GlobalMemoryStatusEx)",
+      "sampler_interval_s": 0.5
+    },
+    "system": {
+      "hostname": "PDEBZ",
+      "platform": "win32",
+      "python": "3.11.11",
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 4090",
+        "memory_total_mib": 24564.0,
+        "memory_used_mib": 23790.0,
+        "memory_free_mib": 349.0,
+        "driver_version": "616.92"
+      },
+      "ram": {
+        "total_mib": 130763.90625,
+        "avail_mib": 52277.0078125,
+        "used_mib": 78486.8984375
+      }
+    },
+    "readme_baseline": {
+      "source": "README.md lines 197-202 (measured 2026-12-07; Strata q4-lite 0.1.74, UD-IQ4_XS 262144, vision on, MTP on)",
+      "note": "Cross-config comparison only: baseline used Strata 0.1.74 + MTP; this run uses Strata 0.1.83 + DFlash2.",
+      "reasoning_effort_high": {
+        "correct": "6/6",
+        "reasoning_tokens": 1783,
+        "wall_s_range": [
+          4.9,
+          5.4
+        ],
+        "engine_decode_tok_s": 365
+      },
+      "reasoning_effort_off": {
+        "correct": "4/6 (C and E wrong)",
+        "reasoning_tokens": 0,
+        "wall_s_range": [
+          1.3,
+          1.7
+        ],
+        "engine_decode_tok_s_range": [
+          341,
+          342
+        ]
+      },
+      "reasoning_effort_xhigh": {
+        "correct": "6/6",
+        "reasoning_tokens_range": [
+          6046,
+          11760
+        ],
+        "wall_s_range": [
+          16.4,
+          32.2
+        ],
+        "engine_decode_tok_s_range": [
+          367,
+          369
+        ]
+      },
+      "other_reference": {
+        "best_decode_128k_strata_mtp_262": 262.2,
+        "best_decode_32k_llama_mtp_nmax4": 286.8,
+        "t4_strata_dflash2_128k_decode": 263.0,
+        "best_prefill_basalt_v0312_120k": 10758,
+        "best_prefill_strata_t4_128k": 8219
+      }
+    },
+    "endpoints": {
+      "/v1/models": {
+        "object": "list",
+        "data": [
+          {
+            "id": "qwen4-35b-a3b-ud-iq4_xs",
+            "object": "model",
+            "created": 1797653062,
+            "owned_by": "strata",
+            "status": {
+              "value": "loaded"
+            },
+            "max_model_len": 524288,
+            "context_length": 524288,
+            "max_context_length": 524288,
+            "limit": {
+              "context": 524288,
+              "output": 524280
+            },
+            "meta": {
+              "n_ctx": 524288,
+              "llamaswap": {
+                "max_output_tokens": 524280
+              }
+            },
+            "architecture": {
+              "input_modalities": [
+                "text",
+                "image"
+              ],
+              "output_modalities": [
+                "text"
+              ]
+            }
+          }
+        ]
+      },
+      "/v1/status": {
+        "service": "strata",
+        "model": "qwen4-35b-a3b-ud-iq4_xs",
+        "loaded": true,
+        "auto_load": true,
+        "structured_output": {
+          "formats": [
+            "json_object",
+            "json_schema"
+          ],
+          "method": "prompt_and_validate",
+          "constrained_decoding": false,
+          "stream_buffered": true
+        },
+        "engine": "0.1.83",
+        "started": 1797653062,
+        "uptime_s": 10,
+        "cache_max_tokens": 524288,
+        "context": {
+          "native": 524288,
+          "max_positions": 524288
+        },
+        "concurrency": {
+          "serving": 1,
+          "requested": 1
+        },
+        "dialects": [
+          "/v1/chat/completions",
+          "/v1/messages",
+          "/v1/responses"
+        ],
+        "vision": {
+          "enabled": true,
+          "available": true,
+          "error": null
+        },
+        "image_generation": {
+          "enabled": false
+        },
+        "activity": {
+          "requests": 0,
+          "in_flight": 0,
+          "last_request_at": null
+        },
+        "last_timings": null,
+        "vram": {
+          "elastic": false
+        },
+        "machine": {
+          "at": 1797653072,
+          "gpu": {
+            "name": "NVIDIA GeForce RTX 4090",
+            "used_mib": 24215.0,
+            "total_mib": 24564.0,
+            "util_pct": 16,
+            "temp_c": 43,
+            "power_w": 34.874
+          },
+          "ram": {
+            "used_gib": 76.6,
+            "total_gib": 127.7
+          }
+        }
+      },
+      "/props": {
+        "default_generation_settings": {
+          "n_ctx": 524288,
+          "params": {
+            "temperature": 1.0,
+            "top_p": 0.95,
+            "top_k": 20,
+            "n_predict": -1
+          }
+        },
+        "total_slots": 1,
+        "model_alias": "qwen4-35b-a3b-ud-iq4_xs",
+        "chat_template": "{#- Qwen4 Jinja chat template for compatibility only. Deliberate omissions:\n    - tool-result ordering is limited to text-only runs with explicit tool_call_id.\n      Media runs keep input order: HF collects media before rendering this template.\n      Missing/null tool_call_id never falls back to id: newer HF versions strip null\n      fields before rendering, so these cases cannot be distinguished here.\n      For full Python ordering semantics, reorder messages before media collection.\n    - tool_calls[].function.arguments is only read as a dict; other types cause exceptions.\n    - no anti-injection: the encoder tokenizes data with allow_special=false, so message\n      text can never become a control token. A flat string cannot express that, and\n      re-tokenizing it does not reproduce the encoder's token ids -- use the Qwen4\n      tokenizer's apply_chat_template(tokenize=True) for exact ids.\n    - the generation blocks (return_assistant_tokens_mask) cover a whole assistant\n      body; the encoder additionally masks out media placeholders inside it.\n-#}\n{%- macro render_content(content) -%}\n    {%- if content is string -%}\n        {{- content -}}\n    {%- elif content is iterable and content is not mapping -%}\n        {%- for item in content -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') == 'text' -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- elif item.get('type') in ('image', 'image_url') -%}\n                {{- '<|vision_start|><|image_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('video', 'video_url') -%}\n                {{- '<|vision_start|><|video_pad|><|vision_end|>' -}}\n            {%- elif item.get('type') in ('audio', 'audio_url') -%}\n                {{- '<|audio_start|><|audio_pad|><|audio_end|>' -}}\n            {%- else -%}\n                {{- raise_exception('Unexpected content part type ' ~ item.get('type') ~ '. Supported types are text, image, image_url, video, video_url, audio and audio_url.') -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif content is not none -%}\n        {{- content | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_reasoning(reasoning) -%}\n    {%- if reasoning is string -%}\n        {{- reasoning -}}\n    {%- elif reasoning is iterable and reasoning is not mapping -%}\n        {%- for item in reasoning -%}\n            {%- if item is string -%}\n                {{- item -}}\n            {%- elif item.get('type') in (none, 'text') -%}\n                {{- item.get('text', '') | default('', true) -}}\n            {%- else -%}\n                {{- item | tojson -}}\n            {%- endif -%}\n        {%- endfor -%}\n    {%- elif reasoning is not none -%}\n        {{- reasoning | tojson -}}\n    {%- endif -%}\n{%- endmacro -%}\n{%- macro render_tools(tools) -%}\n    {{- '# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\\n' -}}\n    {%- for tool in tools -%}\n        {%- if tool is not mapping -%}\n            {{- raise_exception('Unexpected tool spec ' ~ tool ~ '. Expected a function schema dict.') -}}\n        {%- elif tool.get('type') == 'function' and 'function' in tool -%}\n            {{- tool | tojson -}}\n        {%- elif 'function' in tool -%}\n            {{- ({'type': 'function', 'function': tool['function']}) | tojson -}}\n        {%- else -%}\n            {{- ({'type': 'function', 'function': tool}) | tojson -}}\n        {%- endif -%}\n        {{- '\\n' -}}\n    {%- endfor -%}\n    {{- '</tools>\\n\\nIf you choose to call a function, use exactly this format:\\n' -}}\n    {{- '<tool_call>\\n<function={function-name}>\\n<parameter={parameter-name}>\\n{parameter-value}\\n</parameter>\\n</function>\\n</tool_call>' -}}\n{%- endmacro -%}\n{%- macro render_tool_calls(tool_calls) -%}\n    {%- for tool_call in tool_calls -%}\n        {%- if tool_call.function is mapping -%}\n            {%- set name = tool_call.function.get('name', '') -%}\n            {%- set arguments = tool_call.function.get('arguments') -%}\n        {%- else -%}\n            {%- set name = tool_call.get('name', '') -%}\n            {%- set arguments = tool_call.get('arguments') -%}\n        {%- endif -%}\n        {{- '<tool_call>\\n<function=' ~ name ~ '>\\n' -}}\n        {%- if arguments is mapping -%}\n            {%- for arg_name, arg_value in arguments | items -%}\n                {{- '<parameter=' ~ (arg_name if arg_name is string else arg_name | tojson) ~ '>\\n' -}}\n                {{- arg_value if arg_value is string else arg_value | tojson -}}\n                {{- '\\n</parameter>\\n' -}}\n            {%- endfor -%}\n        {%- elif arguments is not none and (arguments is not string or (arguments | trim) != '')  -%}\n            {{- raise_exception('Unexpected argument types. Expected dict.') -}}\n        {%- endif -%}\n        {{- '</function>\\n</tool_call>' -}}\n    {%- endfor -%}\n{%- endmacro -%}\n{%- set enable_thinking = enable_thinking | default(none) -%}\n{%- if enable_thinking is not none and enable_thinking is not boolean -%}\n    {{- raise_exception('Unexpected enable_thinking ' ~ enable_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set reasoning_effort = reasoning_effort | default(none) -%}\n{%- if reasoning_effort is not none and reasoning_effort not in ('xhigh', 'high', 'low', 'off') -%}\n    {{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort ~ '. Supported efforts are xhigh, high, low and off.') -}}\n{%- endif -%}\n{%- if enable_thinking is none -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- elif enable_thinking -%}\n    {%- if reasoning_effort == 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=true with reasoning_effort=off.') -}}\n    {%- endif -%}\n    {%- set effort = reasoning_effort if reasoning_effort is not none else 'high' -%}\n{%- else -%}\n    {%- if reasoning_effort is not none and reasoning_effort != 'off' -%}\n        {{- raise_exception('Conflicting thinking settings: enable_thinking=false with reasoning_effort=' ~ reasoning_effort ~ '.') -}}\n    {%- endif -%}\n    {%- set effort = 'off' -%}\n{%- endif -%}\n{%- set preserve_thinking = preserve_thinking | default(true) -%}\n{%- if preserve_thinking is not none and preserve_thinking is not boolean -%}\n    {{- raise_exception('Unexpected preserve_thinking ' ~ preserve_thinking ~ '. Expected true, false or none.') -}}\n{%- endif -%}\n{%- set preserve_thinking = true if preserve_thinking is none else preserve_thinking -%}\n{{- '<|im_start|>system\\n' + 'Reasoning effort is set to ' + effort + '.' -}}\n{%- if tools -%}\n    {{- '\\n\\n' -}}\n    {{- render_tools(tools) -}}\n{%- endif -%}\n{{- '<|im_end|>\\n' -}}\n{#- Sort text-only tool-result runs only when every explicit tool_call_id resolves. -#}\n{%- set order = namespace(messages=[], call_ids=[], pending=[], unresolved=false) -%}\n{%- for message in messages + [none] -%}\n    {%- if message is none or message.get('role') != 'tool' -%}\n        {%- if not order.unresolved -%}\n            {%- set order.pending = order.pending | sort(attribute='position') -%}\n        {%- endif -%}\n        {%- for item in order.pending -%}\n            {%- set order.messages = order.messages + [item.message] -%}\n        {%- endfor -%}\n        {%- set order.pending = [] -%}\n        {%- set order.unresolved = false -%}\n        {%- if message is not none -%}\n            {%- if message.get('role') == 'assistant' -%}\n                {%- set order.call_ids = [] -%}\n                {%- for call in message.get('tool_calls') or [] -%}\n                    {%- if call is mapping and call.get('id') is not none -%}\n                        {%- set order.call_ids = order.call_ids + [call.id | string] -%}\n                    {%- endif -%}\n                {%- endfor -%}\n            {%- endif -%}\n            {%- set order.messages = order.messages + [message] -%}\n        {%- endif -%}\n    {%- else -%}\n        {#- Do not reorder media independently of the processor's already-collected inputs. -#}\n        {%- set content = message.get('content') -%}\n        {%- if content is iterable and content is not string and content is not mapping -%}\n            {%- for part in content -%}\n                {%- if part is not string and (part is not mapping or part.get('type') != 'text') -%}\n                    {%- set order.unresolved = true -%}\n                {%- endif -%}\n            {%- endfor -%}\n        {%- elif content is not none and content is not string -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set cid = message.get('tool_call_id') -%}\n        {%- set match = namespace(position=none) -%}\n        {%- for call_id in order.call_ids -%}\n            {%- if cid is not none and call_id == (cid | string) and match.position is none -%}\n                {%- set match.position = loop.index0 -%}\n            {%- endif -%}\n        {%- endfor -%}\n        {%- if match.position is none -%}\n            {%- set order.unresolved = true -%}\n        {%- endif -%}\n        {%- set order.pending = order.pending + [{'position': match.position, 'message': message}] -%}\n    {%- endif -%}\n{%- endfor -%}\n{%- set messages = order.messages -%}\n{#- with preserve_thinking=false, reasoning survives only on and after the last user turn -#}\n{%- set ns = namespace(last_user=-1) -%}\n{%- if not preserve_thinking -%}\n    {%- for message in messages -%}\n        {%- if message.get('role') == 'user' -%}\n            {%- set ns.last_user = loop.index0 -%}\n        {%- endif -%}\n    {%- endfor -%}\n{%- endif -%}\n{%- for message in messages -%}\n    {%- set role = 'system' if message.get('role') == 'developer' else message.get('role') -%}\n    {%- if role in ('system', 'user') -%}\n        {{- '<|im_start|>' + role + '\\n' + render_content(message.get('content')) + '<|im_end|>\\n' -}}\n    {%- elif role == 'assistant' -%}\n        {%- if not preserve_thinking and loop.index0 < ns.last_user -%}\n            {%- set reasoning = '' -%}\n        {%- elif 'reasoning_content' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning_content']) | trim -%}\n        {%- elif 'reasoning' in message -%}\n            {%- set reasoning = render_reasoning(message['reasoning']) | trim -%}\n        {%- else -%}\n            {%- set reasoning = '' -%}\n        {%- endif -%}\n        {%- set content = render_content(message.get('content')) | trim -%}\n        {{- '<|im_start|>assistant\\n<think>' -}}\n        {#- Keep prefilled tags outside the assistant loss mask. -#}\n        {%- if effort == 'off' and not reasoning -%}\n            {{- '</think>' -}}\n            {%- set think_completion = '' -%}\n        {%- else -%}\n            {%- set think_completion = reasoning + '</think>' -%}\n        {%- endif -%}\n        {%- generation -%}\n        {{- think_completion + content -}}\n        {%- if message.get('tool_calls') -%}\n            {{- render_tool_calls(message['tool_calls']) -}}\n        {%- endif -%}\n        {{- '<|im_end|>' -}}\n        {%- endgeneration -%}\n        {{- '\\n' -}}\n    {%- elif role == 'tool' -%}\n        {{- '<|im_start|>tool\\n' + render_content(message.get('content')) + '\\n<|im_end|>\\n' -}}\n    {%- else -%}\n        {{- raise_exception('Unexpected message role ' ~ message.get('role') ~ '. Supported roles are system, developer, user, assistant and tool.') -}}\n    {%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n    {{- '<|im_start|>assistant\\n' -}}\n    {{- '<think>' -}}\n    {%- if effort == 'off' -%}\n        {{- '</think>' -}}\n    {%- endif -%}\n{%- endif -%}\n",
+        "chat_template_caps": {
+          "supports_tools": true,
+          "supports_tool_calls": true,
+          "supports_system_role": true,
+          "supports_parallel_tool_calls": true,
+          "supports_preserve_reasoning": true
+        },
+        "modalities": {
+          "vision": true
+        },
+        "models_autoload": true,
+        "is_sleeping": false,
+        "model_path": "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "build_info": "Strata 0.1.83"
+      }
+    },
+    "server_context": {
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "engine": "0.1.83",
+      "loaded": true,
+      "context": {
+        "native": 524288,
+        "max_positions": 524288
+      },
+      "cache_max_tokens": 524288,
+      "concurrency": {
+        "serving": 1,
+        "requested": 1
+      },
+      "structured_output": {
+        "formats": [
+          "json_object",
+          "json_schema"
+        ],
+        "method": "prompt_and_validate",
+        "constrained_decoding": false,
+        "stream_buffered": true
+      },
+      "vram": {
+        "elastic": false
+      },
+      "machine": {
+        "at": 1797653072,
+        "gpu": {
+          "name": "NVIDIA GeForce RTX 4090",
+          "used_mib": 24215.0,
+          "total_mib": 24564.0,
+          "util_pct": 16,
+          "temp_c": 43,
+          "power_w": 34.874
+        },
+        "ram": {
+          "used_gib": 76.6,
+          "total_gib": 127.7
+        }
+      }
+    },
+    "resolved_model": "qwen4-35b-a3b-ud-iq4_xs",
+    "engine_config_path": "logs\\swift\\strata-dflash2-524k.json",
+    "engine_config": {
+      "exe": "component:strata-q4-lite",
+      "args": [
+        "--pack",
+        "C:\\StrataModels\\packs\\qwen4-35b-a3b-ud-iq4_xs",
+        "--native",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "--native-dense-gguf",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "--ple-gguf",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "--expert-profile",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\expert-profile-40x256.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--kv",
+        "int8",
+        "--vision",
+        "--spec",
+        "2",
+        "--max-context",
+        "524288",
+        "--kv-resident",
+        "65536",
+        "--vram-reserve-mib",
+        "512"
+      ],
+      "cwd": "C:\\Users\\MSI\\AppData\\Local\\Strata\\terminal\\0.1.83",
+      "tokenizer": "C:\\StrataModels\\packs\\qwen4-35b-a3b-ud-iq4_xs\\tokenizer",
+      "model_name": "qwen4-35b-a3b-ud-iq4_xs",
+      "arch": "qwen4exp_q4_lite",
+      "log": "D:\\Github\\qwen4-35b-a3b-rtx4090-audit\\logs\\swift\\strata-dflash2-524k-engine.log",
+      "lib_dirs": [],
+      "port": 18099,
+      "drafting": "dflash2",
+      "effort": "off",
+      "thinking": "on",
+      "reasoning_budget_tokens": 8192,
+      "strict_model": true,
+      "vision": {
+        "exe": "C:\\Users\\MSI\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.83-windows-x86_64-cuda-cuda13\\strata-vision.exe",
+        "mmproj": "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\mmproj-BF16.gguf",
+        "model": "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "gpu": false,
+        "max_tokens": 300,
+        "threads": 16
+      },
+      "qwen4_mtp": "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\mtp-rt",
+      "qwen4_mtp_mode": "on",
+      "qwen4_mtp_spec": 3,
+      "gpu": 0,
+      "gpus_asked": true,
+      "shape_title": "Qwen Qwen4-35B-A3B",
+      "user_args": [
+        "--vram-reserve-mib",
+        "512"
+      ],
+      "args_written": [
+        "--pack",
+        "C:\\StrataModels\\packs\\qwen4-35b-a3b-ud-iq4_xs",
+        "--native",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "--native-dense-gguf",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+        "--ple-gguf",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "--expert-profile",
+        "C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\expert-profile-40x256.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--kv",
+        "int8",
+        "--vision",
+        "--spec",
+        "2",
+        "--max-context",
+        "524288",
+        "--kv-resident",
+        "65536",
+        "--vram-reserve-mib",
+        "512"
+      ]
+    },
+    "server_log": {
+      "path": "logs\\swift\\strata-dflash2-524k-server.log",
+      "exists": true,
+      "size": 1599,
+      "key_lines": [
+        "[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.35)",
+        "[strata] drafting: draft vocabulary: draft_vocab_latin.bin (by this computer's language: id)",
+        "[strata] filling the GPU's expert cache (10240 experts, 16.25 GiB of VRAM) ...",
+        "[strata] thinking level: none (effort \"off\" in the config; a request, or the Chat settings shared with other apps, can set its own)",
+        "[strata] thinking budget: 8192 tokens (reasoning_budget_tokens; a request can set its own)",
+        "ready: http://127.0.0.1:18099/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 524288 tokens, images on)"
+      ]
+    },
+    "engine_log": {
+      "path": "logs\\swift\\strata-dflash2-524k-engine.log",
+      "exists": true,
+      "size": 9945,
+      "key_lines": [
+        "[strata] 2026-12-19 11:03:58 engine started: C:\\Users\\MSI\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.83-windows-x86_64-cuda-cuda13\\strata.exe --serve --pack C:\\StrataModels\\packs\\qwen4-35b-a3b-ud-iq4_xs --native C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf --native-dense-gguf C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf --ple-gguf C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf --expert-profile C:\\Users\\MSI\\.cache\\huggingface\\hub\\models--unsloth--Qwen4-35B-A3B-GGUF\\snapshots\\85a51187d937d87d799be9a10fa30732ee31432c\\UD-IQ4_XS\\expert-profile-40x256.bin --expert-cache auto --prefill 4096 --kv int8 --vision --max-context 524288 --kv-resident 65536 --vram-reserve-mib 512 --draft dflash2 --draft-model C:\\StrataModels\\dflash2\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack --draft-fallback none --mtp-draft-vocab C:\\Users\\MSI\\AppData\\Local\\Strata\\terminal\\0.1.83\\data\\draft_vocab_latin.bin --spec 6 --draft-conf 0.35 --draft-tap block-input --conversation-cache-min-free-mib 8192 --conversation-cache-mib 22528",
+        "strata generate: memory guard: limit 127.7 GiB (source: meminfo), current 42.6 GiB, reclaimable cache credited 0.0 GiB; available 85.1 GiB (MemAvailable 85.1 GiB), floor 8192 MiB",
+        "strata generate: 132 MiB of weights loaded from C:\\StrataModels\\packs\\qwen4-35b-a3b-ud-iq4_xs in 0.0 s (412 canonical tensors skipped: served natively)",
+        "strata generate: KV streaming: 65536 of 524288 cells per QSA layer in VRAM, the K/V in 5.16 GiB of pinned RAM",
+        "strata generate: expert cache auto: 17.91 GiB free, 512 MiB reserved (+267 MiB for the draft head, +192 MiB for what is allocated after the cache) -> 10240 slots",
+        "strata generate: expert cache 10240 slots, 16.25 GiB of VRAM; policy is",
+        "strata serve: DFlash2 drafter on (C:\\StrataModels\\dflash2\\qwen4-35b-a3b-dflash2.q4_0-selq4.pack, graphs captured in 6 ms); windows up to 8 tokens; no MTP layer is loaded (--draft-fallback none)",
+        "strata serve: after the expert cache was written 1133 MiB were free; 245 MiB were taken since (priced: 267 MiB of draft head and buffers + 192 MiB for the rest), -22 MiB of it for the rest"
+      ]
+    }
+  },
+  "tests": {
+    "E": {
+      "status": "OK",
+      "description": "Four-needle retrieval at ~350K and ~450K tokens (needs server max-context >= 450K)",
+      "method": {
+        "targets_tokens": [
+          350000,
+          450000
+        ],
+        "chars_per_token": 5.128,
+        "max_tokens": 512,
+        "sampling": {
+          "temperature": 0.0,
+          "reasoning_effort": "off"
+        },
+        "server_context_limit": 524288,
+        "needles_source": "scripts/real-test.py NEEDLES (4 facts planted at 5% / 30% / 62% / 93%)",
+        "scoring": "expected string appears in content + reasoning (same as scripts/t5-needle.py)"
+      },
+      "runs": [
+        {
+          "test": "E",
+          "target_context_tokens": 350000,
+          "label": "350k",
+          "target_chars": 1794800,
+          "server_context_limit": 524288,
+          "status": "OK",
+          "nonce": "cd6f074a56f8",
+          "params": {
+            "max_tokens": 512,
+            "temperature": 0.0,
+            "reasoning_effort": "off"
+          },
+          "retrieval_score": 4,
+          "retrieval_total": 4,
+          "needles": [
+            {
+              "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+              "expected": "ap-southeast-3",
+              "ok": true
+            },
+            {
+              "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+              "expected": "47",
+              "ok": true
+            },
+            {
+              "question": "Who signed off on the rollback of the billing pipeline?",
+              "expected": "Rahmawati",
+              "ok": true
+            },
+            {
+              "question": "What checksum was recorded for the compaction job?",
+              "expected": "0x9F3A-B71C",
+              "ok": true
+            }
+          ],
+          "answer_chars": 51,
+          "answer": "1: ap-southeast-3\n2: 47\n3: Rahmawati\n4: 0x9F3A-B71C",
+          "error": null,
+          "http_status": 200,
+          "prompt_tokens": 350270,
+          "completion_tokens": 36,
+          "ttft_s": 358.5672,
+          "ttft_ms": 358567.2,
+          "t_first_content_s": 358.5672,
+          "t_first_reasoning_s": null,
+          "total_s": 358.7362,
+          "prefill_tok_s": 976.9,
+          "decode_tok_s": 207.0,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "chunks": 35,
+          "usage": {
+            "prompt_tokens": 350270,
+            "completion_tokens": 36,
+            "total_tokens": 350306,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 350270,
+            "prompt_ms": 358366.4,
+            "prompt_per_token_ms": 1.023,
+            "prompt_per_second": 977.4,
+            "predicted_n": 36,
+            "predicted_ms": 176.0,
+            "predicted_per_token_ms": 4.889,
+            "predicted_per_second": 204.5,
+            "draft_n": 37,
+            "draft_n_accepted": 26
+          },
+          "samples": 645,
+          "sampling_interval_s": 0.5,
+          "sampling_error": null,
+          "gpu_start_mib": 23790.0,
+          "gpu_end_mib": 23630.0,
+          "peak_vram_mib": 23869.0,
+          "min_vram_mib": 23630.0,
+          "ram_total_gib": 127.7,
+          "ram_start_gib": 76.64,
+          "ram_end_gib": 76.31,
+          "ram_peak_gib": 103.9,
+          "ram_min_avail_gib": 23.8,
+          "engine_prompt": {
+            "prompt_tokens": 350270,
+            "reused": 0,
+            "read": 350270,
+            "prompt_ms": 358366.0,
+            "prompt_tok_s": 977.4,
+            "generated": 36,
+            "decode_ms": 176.0,
+            "decode_tok_s": 204.5,
+            "drafts_accepted": 26,
+            "drafts_offered": 37
+          },
+          "engine_log_tail": "strata serve: the lent prompt buffers are sized for the request's own short last chunk (tail 0 tokens, not the stream floor's 1023); STRATA_PREFILL_TAIL_LOAN=0 keeps the floor's\nstrata: prompt experts on the fused int8 kernels (STRATA_PF_FUSED=1, #136)\nstrata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off\nstrata serve: prompt 350270 tokens = 0 reused + 350270 read in 358366 ms (977.4 tok/s), 36 generated in 176 ms (204.5 tok/s), drafts accepted 26 of 37, 6 checkpoints\nstrata serve: checkpoint pool: this request took 19 checkpoints ready from the pool and allocated 3 fresh\nstrata serve: KV streaming: 82.69% of 261890 block reads hit VRAM, 182.6 MiB read from RAM\nstrata serve: suffix drafts: 1 windows, 4 of 7 drafts accepted\n",
+          "completed_at": "2026-12-19T11:10:31+07:00"
+        },
+        {
+          "test": "E",
+          "target_context_tokens": 450000,
+          "label": "450k",
+          "target_chars": 2307600,
+          "server_context_limit": 524288,
+          "status": "OK",
+          "nonce": "c7f0c39fede4",
+          "params": {
+            "max_tokens": 512,
+            "temperature": 0.0,
+            "reasoning_effort": "off"
+          },
+          "retrieval_score": 4,
+          "retrieval_total": 4,
+          "needles": [
+            {
+              "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+              "expected": "ap-southeast-3",
+              "ok": true
+            },
+            {
+              "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+              "expected": "47",
+              "ok": true
+            },
+            {
+              "question": "Who signed off on the rollback of the billing pipeline?",
+              "expected": "Rahmawati",
+              "ok": true
+            },
+            {
+              "question": "What checksum was recorded for the compaction job?",
+              "expected": "0x9F3A-B71C",
+              "ok": true
+            }
+          ],
+          "answer_chars": 51,
+          "answer": "1: ap-southeast-3\n2: 47\n3: Rahmawati\n4: 0x9F3A-B71C",
+          "error": null,
+          "http_status": 200,
+          "prompt_tokens": 450514,
+          "completion_tokens": 36,
+          "ttft_s": 448.9995,
+          "ttft_ms": 448999.5,
+          "t_first_content_s": 448.9995,
+          "t_first_reasoning_s": null,
+          "total_s": 449.2442,
+          "prefill_tok_s": 1003.4,
+          "decode_tok_s": 143.1,
+          "cached_tokens": 0,
+          "reasoning_tokens": 0,
+          "finish_reason": "stop",
+          "chunks": 35,
+          "usage": {
+            "prompt_tokens": 450514,
+            "completion_tokens": 36,
+            "total_tokens": 450550,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            },
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 450514,
+            "prompt_ms": 448728.1,
+            "prompt_per_token_ms": 0.996,
+            "prompt_per_second": 1004.0,
+            "predicted_n": 36,
+            "predicted_ms": 255.2,
+            "predicted_per_token_ms": 7.089,
+            "predicted_per_second": 141.1,
+            "draft_n": 37,
+            "draft_n_accepted": 26
+          },
+          "samples": 818,
+          "sampling_interval_s": 0.5,
+          "sampling_error": null,
+          "gpu_start_mib": 23630.0,
+          "gpu_end_mib": 23779.0,
+          "peak_vram_mib": 23812.0,
+          "min_vram_mib": 23630.0,
+          "ram_total_gib": 127.7,
+          "ram_start_gib": 76.3,
+          "ram_end_gib": 81.67,
+          "ram_peak_gib": 87.36,
+          "ram_min_avail_gib": 40.34,
+          "engine_prompt": {
+            "prompt_tokens": 450514,
+            "reused": 0,
+            "read": 450514,
+            "prompt_ms": 448728.0,
+            "prompt_tok_s": 1004.0,
+            "generated": 36,
+            "decode_ms": 255.0,
+            "decode_tok_s": 141.1,
+            "drafts_accepted": 26,
+            "drafts_offered": 37
+          },
+          "engine_log_tail": "strata serve: conversation cache: parked 350305 tokens in 1703.8 ms; parked=1 bytes=4619227980 evictions=0 snapshot_bytes=4619227980 reused_kv_bytes=0\nstrata serve: prompt 450514 tokens = 0 reused + 450514 read in 448728 ms (1004.0 tok/s), 36 generated in 255 ms (141.1 tok/s), drafts accepted 26 of 37, 6 checkpoints\nstrata serve: checkpoint pool: this request took 29 checkpoints ready from the pool and allocated 3 fresh\nstrata serve: KV streaming: 81.68% of 261880 block reads hit VRAM, 193.3 MiB read from RAM\nstrata serve: suffix drafts: 2 windows, 5 of 11 drafts accepted\n",
+          "completed_at": "2026-12-19T11:18:01+07:00"
+        }
+      ],
+      "summary": {
+        "requests": 2,
+        "ok_requests": 2,
+        "scores": {
+          "350k": "4/4",
+          "450k": "4/4"
+        },
+        "peak_vram_mib_max": 23869.0,
+        "ram_peak_gib_max": 103.9
+      }
+    }
+  },
+  "updated_at": "2026-12-19T11:18:01+07:00"
+}

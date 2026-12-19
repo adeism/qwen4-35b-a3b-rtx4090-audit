@@ -1,0 +1,112 @@
+<#
+  start_strata_dflash2.ps1 - start the Strata Qwen4-35B-A3B UD-IQ4_XS server
+  with the DFlash2 drafter for the swift-2026-12 benchmark suite.
+
+  The base config is not modified. A derived config is written under
+  logs\swift\<label>.json with:
+    - args --max-context <MaxContext> (and args_written --max-context)
+    - drafting = "dflash2"
+    - log = logs\swift\<label>-engine.log
+    - port = <Port>
+
+  Dry run by default. Add -Run to start the server; the script refuses to start
+  when the port is already listening. Readiness follows the audit protocol:
+  server log contains "ready: http://127.0.0.1:<Port>/v1", engine log confirms
+  "DFlash2 drafter on" and "no MTP layer is loaded", VRAM is >= 15000 MiB, then
+  a 2 s pause.
+
+  Example:
+    .\scripts\swift\start_strata_dflash2.ps1 -Label swift-262k -MaxContext 262144 -Run
+#>
+param(
+    [int]$Port = 18099,
+    [int]$MaxContext = 262144,
+    [string]$Label = 'strata-dflash2-262k',
+    [string]$BaseConfig = 'D:\Github\qwen3.8\Strata\strata-qwen4-35b-a3b-ud-iq4_xs.json',
+    [string]$OutDir = '',
+    [switch]$Run
+)
+
+$ErrorActionPreference = 'Stop'
+$Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
+if (-not $OutDir) { $OutDir = Join-Path $Root 'logs\swift' }
+New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
+$OutDir = (Resolve-Path $OutDir).Path
+
+$Py     = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\python\python.exe'
+$Server = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\serve\server.py'
+$SrvCwd = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83'
+foreach ($p in $Py, $Server, $BaseConfig) {
+    if (-not (Test-Path $p)) { throw "Missing required file: $p" }
+}
+
+$busy = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
+if ($busy) {
+    if ($Run) { throw "Port $Port is already in use (pid $($busy[0].OwningProcess)); refusing to start." }
+    Write-Host "Port $Port is already in use (pid $($busy[0].OwningProcess))." -ForegroundColor Yellow
+}
+
+function Set-Arg {
+    param($Seq, [string]$Key, [string]$Value)
+    for ($i = 0; $i -lt $Seq.Count - 1; $i++) {
+        if ($Seq[$i] -eq $Key) { $Seq[$i + 1] = $Value; return }
+    }
+}
+
+$cfg = Get-Content $BaseConfig -Raw | ConvertFrom-Json
+Set-Arg $cfg.args '--max-context' "$MaxContext"
+if ($cfg.args_written) { Set-Arg $cfg.args_written '--max-context' "$MaxContext" }
+$cfg.cwd = $SrvCwd
+$cfg.port = $Port
+$cfg.drafting = 'dflash2'
+$cfgPath = Join-Path $OutDir "$Label.json"
+$engineLog = Join-Path $OutDir "$Label-engine.log"
+$serverLog = Join-Path $OutDir "$Label-server.log"
+$serverErr = Join-Path $OutDir "$Label-server.err"
+$cfg.log = $engineLog
+
+# Remove an old engine log only for this newly generated run config.
+Remove-Item $engineLog, $serverLog, $serverErr -ErrorAction SilentlyContinue
+$cfg | ConvertTo-Json -Depth 20 | Set-Content $cfgPath -Encoding utf8
+
+$cmdArgs = @($Server, '--engine', 'strata', '--config', $cfgPath, '--port', "$Port")
+Write-Host "Strata DFlash2 server" -ForegroundColor Cyan
+Write-Host "  label        : $Label"
+Write-Host "  port         : $Port"
+Write-Host "  max-context  : $MaxContext"
+Write-Host "  config       : $cfgPath"
+Write-Host "  server log   : $serverLog"
+Write-Host "  engine log   : $engineLog"
+Write-Host "  command      : $Py $($cmdArgs -join ' ')"
+
+if (-not $Run) {
+    Write-Host 'DRY RUN: nothing started. Re-run with -Run.' -ForegroundColor Yellow
+    exit 0
+}
+
+$proc = Start-Process -FilePath $Py -ArgumentList $cmdArgs -WorkingDirectory $SrvCwd -PassThru -WindowStyle Hidden `
+    -RedirectStandardOutput $serverLog -RedirectStandardError $serverErr
+$proc.Id | Set-Content (Join-Path $OutDir "$Label.pid") -Encoding ascii
+
+$ready = $false
+for ($i = 0; $i -lt 240; $i++) {
+    Start-Sleep -Seconds 2
+    if ($proc.HasExited) { break }
+    $srvText = if (Test-Path $serverLog) { Get-Content $serverLog -Raw -ErrorAction SilentlyContinue } else { '' }
+    $engText = if (Test-Path $engineLog) { Get-Content $engineLog -Raw -ErrorAction SilentlyContinue } else { '' }
+    $lineOk = $srvText -match "ready: http://127\.0\.0\.1:$Port/v1"
+    $draftOk = ($engText -match 'DFlash2 drafter on') -and ($engText -match 'no MTP layer is loaded')
+    $used = [int](& nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1)
+    if ($lineOk -and $draftOk -and $used -ge 15000) { $ready = $true; break }
+}
+if (-not $ready) {
+    Write-Host "Server did not become ready (pid $($proc.Id))." -ForegroundColor Red
+    if (Test-Path $serverLog) { Get-Content $serverLog -Tail 25 | ForEach-Object { "srv| $_" } }
+    if (Test-Path $serverErr) { Get-Content $serverErr -Tail 25 | ForEach-Object { "err| $_" } }
+    if (Test-Path $engineLog) { Get-Content $engineLog -Tail 25 | ForEach-Object { "eng| $_" } }
+    exit 1
+}
+Start-Sleep -Seconds 2
+$used = [int](& nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1)
+$free = [int](& nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | Select-Object -First 1)
+Write-Host "READY pid=$($proc.Id) vram_used=$used MiB vram_free=$free MiB" -ForegroundColor Green

@@ -1,0 +1,3 @@
+test,scenario,arm,run,status,prompt_tokens,completion_tokens,prefill_tok_s,decode_tok_s,ttft_ms,aggregate_tok_s,avg_per_req_tok_s,median_ttft_ms,cached_tokens,reasoning_tokens,peak_vram_mib,ram_peak_gib,valid,error
+E,four_needle,350k,350k,OK,350270,36,976.9,207.0,358567.2,,,,0,0,23869.0,103.9,4/4,
+E,four_needle,450k,450k,OK,450514,36,1003.4,143.1,448999.5,,,,0,0,23812.0,87.36,4/4,

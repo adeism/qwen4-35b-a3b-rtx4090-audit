@@ -1,0 +1,32 @@
+{
+  "_comment": "Copy this file to scripts/config.local.json and replace placeholders with local paths. config.local.json is gitignored. Resolution order in PowerShell scripts: explicit CLI parameter > environment variable > scripts/config.local.json > actionable error.",
+  "llama_server_bin": "C:/path/to/llama-b13029/bin/llama-server.exe",
+  "llama_server_newer_bin": "C:/path/to/llama-b13400/llama-server.exe",
+  "hf_snapshot_dir": "C:/path/to/huggingface/snapshots/85a51187d937d87d799be9a10fa30732ee31432c",
+  "cuda_runtime_dir": "C:/path/to/unsloth/torch/lib",
+  "strata_cmd": "C:/path/to/Strata/terminal/current/bin/strata.cmd",
+  "strata_terminal_dir": "C:/path/to/Strata/terminal/0.1.83",
+  "strata_python": "C:/path/to/Strata/terminal/0.1.83/python/python.exe",
+  "strata_server": "C:/path/to/Strata/terminal/0.1.83/serve/server.py",
+  "strata_swift_config": "C:/path/to/strata-qwen4-35b-a3b-ukisai-gsq-rco-iq3_s.json",
+  "strata_dflash2_base_config": "C:/path/to/strata-qwen4-35b-a3b-ud-iq4_xs.json",
+  "basalt_root": "C:/path/to/basalt-rtx40",
+  "basalt_pack": "C:/path/to/Qwen4-35B-A3B-RadixArk-NVFP4.basalt",
+  "basalt_python": "C:/path/to/basalt-rtx40/venv/Scripts/python.exe",
+  "default_host": "127.0.0.1",
+  "default_port": 18099,
+  "engines": {
+    "llamacpp": {
+      "base_url": "http://127.0.0.1:18936/v1",
+      "model": "qwen4-35b-a3b"
+    },
+    "strata_swift": {
+      "base_url": "http://127.0.0.1:18099/v1",
+      "model": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s"
+    },
+    "basalt": {
+      "base_url": "http://127.0.0.1:18098/v1",
+      "model": "Qwen4-35B-A3B RadixArk NVFP4"
+    }
+  }
+}

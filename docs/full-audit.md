@@ -290,7 +290,7 @@ feasibility script.
 | `scripts/estimate.py` | VRAM budget calculator |
 | `scripts/aggregate.py` | aggregates results into a table |
 | `llama-server-help.txt`, `model-meta.json` | raw evidence |
-| `PROFILES.md` | summary of the three profiles |
+| `docs/profiles.md` | summary of the three profiles |
 | `results/`, `logs/` | result JSON and server logs |
 
 All launcher scripts are **dry-run by default**; `-Run` executes.
@@ -451,5 +451,5 @@ and 200.2 -> 214.2 tok/s (+7.0%) at 256K. Basalt quality table: KLD 0.0196 vs
 vs 80%, gpqa 20% vs 30%, arc_agi 40% vs 40%, hle/swe 0. Aider is the only cell
 with a large gap and n=5 (Fisher p~0.21), so it is a signal, not proof.
 
-Details: `MTP-AND-BASALT-2026-12-08.md`; data: `results/mtp-ab-*`,
+Details: `docs/mtp-and-basalt.md`; data: `results/mtp-ab-*`,
 `results/basalt-ab-*`, `results/aider-*`, `results/benchmark-matrix-2026-12-07.csv`.

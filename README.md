@@ -27,15 +27,16 @@ Follow-up adds GSQ-RCO GGUF builds (T5) and the RadixArk NVFP4 Basalt pack (T6).
 
 **Jump to:** [Latest update](#latest-update-2026-12-19) ·
 [Current picks](#current-picks-from-t1-t6) · [Use it](#use-it) ·
-[Baseline results](#baseline-results) · [Not proven](#not-proven) ·
-[Repo layout](#repo-layout)
+[Baseline results](#baseline-results) · [Cross-engine matrix](docs/engines/comparison-matrix.md) ·
+[Strata bring-up](docs/engines/strata-bringup.md) · [Patch conventions](patches/README.md) ·
+[Not proven](#not-proven) · [Repo layout](#repo-layout)
 
 ---
 
 ## Latest update (2026-12-19)
 
 **Status:** T1–T6 complete (measured 2026-12-17/19). T7–T12 remain open in
-[ADDITIONAL-TESTING-2026-12-17.md](ADDITIONAL-TESTING-2026-12-17.md).
+[docs/additional-testing.md](docs/additional-testing.md).
 
 This follow-up re-baselines the stack after upstream releases and closes the
 first six backlog items. Protocol: 368 output tokens, unique random hex nonce,
@@ -46,28 +47,58 @@ uses 2 passes × 3 runs per cell/arm, and T6 uses 3 runs per cell/version. The
 T4/T5 configs were measured manually — the root launchers below remain the
 baseline MTP profiles unless reconfigured.
 
+### Live validation (2026-12-20, new harnesses)
+
+- **`scripts/run_cross_engine_eval.py`** on the Swift Strata MTP server
+  (`qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`, port 18099, 262,144 context,
+  reasoning `off`, temp 0.7/top_p 0.9): **all checks passed** — identity
+  observed `I am Qwen, a large language model developed by Alibaba Group.`,
+  `17×23 = 391`, strict JSON valid, `is_prime` 6/6, decode 3 × 1024 tokens
+  **322.5 / 331.9 / 331.2 tok/s** (mean **328.5**). Raw:
+  `results/qwen4-2026-12/strata-swift/cross-engine-eval-strata-swift-20261220-014838.json`.
+- **`scripts/run_context_sweep.py`** calibrated full ladder 4K–256K (Swift
+  IQ3_S + MTP): **7/7 tiers status OK, 3-depth needle 10%/50%/90% all PASS**,
+  cold `cache_n=0`, actual prompts **2,034 / 14,313 / 30,116 / 60,316 /
+  120,549 / 180,905 / 241,211** tokens; filled-context decode **327.3 / 319.1
+  / 320.1 / 311.5 / 279.2 / 275.5 / 268.1 tok/s**; warm prefix + ~1.2K append
+  TTFT **13.73 / 1.98 / 1.81 / 1.75 / 1.81 / 4.28 / 17.20 s**; VRAM peak
+  **18,195 MiB / 5,944 MiB free**. Cold prefill was **8,282.0 / 8,529.6 /
+  7,990.4 / 7,502.3 / 7,140.1 tok/s** at 16K/64K/128K/192K/256K, with recorded
+  outliers at 4K (4,873.0) and 32K (2,239.0, 13.48 s TTFT); see raw JSON for
+  the full unmasked cells. Raw:
+  `results/qwen4-2026-12/strata-swift/context-sweep/context-sweep-20261220-015134.json`
+  (+ `.md`). This run used the current machine state (display on RTX 4090,
+  DDR5-4000) recorded in `AGENTS.md`; baseline tables above keep their original
+  machine-state labels.
+- **Portable config + unified harnesses added:** [docs/engines/comparison-matrix.md](docs/engines/comparison-matrix.md),
+  [docs/engines/strata-bringup.md](docs/engines/strata-bringup.md),
+  [patches/README.md](patches/README.md), `scripts/config.example.json`,
+  `scripts/config-resolve.ps1`, `scripts/run_cross_engine_eval.py`,
+  `scripts/run_context_sweep.py`. `README.md` baselines/T1-T6 numbers are
+  unchanged historical measurements.
+
 ### Current picks from T1-T6
 
 | Need | Current pick | Why / caveat | Source |
 |---|---|---|---|
-| **128K chat / decode** | Strata 0.1.83, UD-IQ4_XS, int8 KV, DFlash2 | **+20.3% decode** vs MTP, lower VRAM, greedy output byte-identical | [T4](T4-STRATA-DFLASH2-2026-12-19.md) |
-| **256K chat / decode** | Strata 0.1.83, UD-IQ4_XS, DFlash2 | +7.3% across all runs, but full-368 subset +4.9% is at the noise threshold; on par to slight edge | [T4](T4-STRATA-DFLASH2-2026-12-19.md) |
-| **24 GB quality-first** | Strata 0.1.83, GSQ-RCO-Q4_K_S | All 10,240 experts resident; 6/6 high/xhigh; 4/4 needle; near-par speed with IQ4_XS | [T5](T5-GSQ-RCO-2026-12-17.md) |
-| **VRAM headroom** | Strata 0.1.83, GSQ-RCO-Q3_K_XXS | Only 16.7 GB, faster decode, but slower prefill and weaker arithmetic (off 0/6, high 5/6) | [T5](T5-GSQ-RCO-2026-12-17.md) |
-| **Default llama.cpp** | Unsloth b13029 (not b13400) | b13400 gains IQ4_XS prefill but loses decode and halves Q4_K_XL prefill; needs explicit `--moe-cache-mib` | [T1](T1-LLAMA-AB-2026-12-17.md) |
-| **llama.cpp draft method** | MTP (not DFlash2) | DFlash2 lost every equivalent cell and had high run-to-run variance | [T2](T2-DFLASH-AB-2026-12-17.md) |
-| **Basalt-RTX40** | v0.3.12 on the RadixArk NVFP4 pack | +14.4% / +19.9% decode and +14.5% / +10.1% prefill vs v0.3.3 on the same pack | [T6](T6-BASALT-2026-12-19.md) |
+| **128K chat / decode** | Strata 0.1.83, UD-IQ4_XS, int8 KV, DFlash2 | **+20.3% decode** vs MTP, lower VRAM, greedy output byte-identical | [T4](docs/engines/strata-dflash2.md) |
+| **256K chat / decode** | Strata 0.1.83, UD-IQ4_XS, DFlash2 | +7.3% across all runs, but full-368 subset +4.9% is at the noise threshold; on par to slight edge | [T4](docs/engines/strata-dflash2.md) |
+| **24 GB quality-first** | Strata 0.1.83, GSQ-RCO-Q4_K_S | All 10,240 experts resident; 6/6 high/xhigh; 4/4 needle; near-par speed with IQ4_XS | [T5](docs/engines/gsq-rco.md) |
+| **VRAM headroom** | Strata 0.1.83, GSQ-RCO-Q3_K_XXS | Only 16.7 GB, faster decode, but slower prefill and weaker arithmetic (off 0/6, high 5/6) | [T5](docs/engines/gsq-rco.md) |
+| **Default llama.cpp** | Unsloth b13029 (not b13400) | b13400 gains IQ4_XS prefill but loses decode and halves Q4_K_XL prefill; needs explicit `--moe-cache-mib` | [T1](docs/engines/llama-ab.md) |
+| **llama.cpp draft method** | MTP (not DFlash2) | DFlash2 lost every equivalent cell and had high run-to-run variance | [T2](docs/engines/dflash-ab.md) |
+| **Basalt-RTX40** | v0.3.12 on the RadixArk NVFP4 pack | +14.4% / +19.9% decode and +14.5% / +10.1% prefill vs v0.3.3 on the same pack | [T6](docs/engines/basalt-rtx40.md) |
 
 ### T1–T6 changes in detail
 
 | Test | What was compared | Key measured result | Report |
 |---|---|---|---|
-| T1 | llama.cpp b13029 (Unsloth) vs b13400/v1.2.0 (upstream prebuilt), IQ4_XS 32K/128K n-max 2/3/4 + Q4_K_XL `--cpu-moe` | IQ4_XS **prefill +11–24%** (7/7 arms), MTP **decode −4–19%** (7/7 arms) on b13400; Q4_K_XL `--cpu-moe` **prefill −55%** (2,402 → 1,081 tok/s @32K). `--load-mode` hypothesis not proven: `none` still default, `dio` ≈ `none`, `auto` worst. **`--moe-cache-mib auto` rejected** by b13400 (`invalid stoi argument`); pass an explicit value. Compiler confound: Unsloth MSVC vs upstream Clang prebuilt. Keep b13029 as default. | [T1](T1-LLAMA-AB-2026-12-17.md) |
-| T2 | DFlash2 GGUF (`draft-dflash`) vs MTP in llama.cpp, both builds | **DFlash2 loses in every equivalent cell**: 32K b13029 151.8 vs 251.1, b13400 185.5 vs 216.4; 128K b13029 mean 147.7 vs 219.8 (one non-reproduced 288.9 outlier), b13400 123.9 vs 204.0. Q4_K_M no better; greedy output byte-identical (404/404 chars). Backlog #4 closed as tested/rejected. | [T2](T2-DFLASH-AB-2026-12-17.md) |
-| T3 | Strata 0.2.27/q4-lite 0.1.74 → 0.2.33/main engine 0.1.83 re-baseline (IQ4_XS & Q4_K_XL, 128K/256K) | IQ4_XS **prefill +11–15%**, decode −4–16%; Q4_K_XL prefill −19–25%, decode −9–11%; **VRAM +0.7–1.4 GB**. q4_0 and fp16 KV still not winners. Engine 0.1.74 remains installed (`strata components use 0.1.74` to revert). Missing `C:\StrataModels` packs/tokenizer were regenerated before testing. | [T3](T3-STRATA-REBASELINE-2026-12-17.md) |
-| T4 | Strata 0.1.83 DFlash2 vs MTP, IQ4_XS, 128K/256K, 2 passes × 3 runs per cell/arm | **128K decode 263.0 vs 218.6 (+20.3%)**, prefill 8,219 vs 7,861 (+4.6%, noise), VRAM 23,381 vs 23,922 MiB. **256K decode 238.4 vs 222.1 (+7.3%)** across all runs; full 368-token subset **+4.9%** (at the 5% noise threshold), prefill on par, VRAM 23,564 vs 23,892 MiB. Log confirms no MTP fallback; greedy answers byte-identical incl. 4/4 needle. | [T4](T4-STRATA-DFLASH2-2026-12-19.md) |
-| T5 | GSQ-RCO-Q4_K_S and Q3_K_XXS on Strata 0.2.33/0.1.83, 16K/120K/233K prose, six-problem, needle | **Q4_K_S all 10,240 experts resident** (22.8 GB): 120K **7,455 / 242.7**, 233K **6,872 / 222.2**; prefill −5–7%, decode +2–5% vs IQ4_XS; upstream KLD 0.021 vs 0.053 IQ4_XS (closer to BF16). Six-problem high/xhigh 6/6; needle 4/4 at 120K and 233K. **Q3_K_XXS**: prefill 4.1–4.7k, decode 248–292, VRAM only 16.7 GB, but weaker quality (off 0/6, high 5/6, xhigh 6/6). Upstream 406 tok/s claim did not reproduce on prose (262–271), but reasoning hit 368–375 / 421–458. | [T5](T5-GSQ-RCO-2026-12-17.md) |
-| T6 | Basalt-RTX40 v0.3.3 vs v0.3.12 fair A/B on the same RadixArk NVFP4 pack, 120K/233K | **120K decode 221.3 vs 193.4 (+14.4%)**, prefill 10,758 vs 9,394 (+14.5%); **233K decode 200.3 vs 167.1 (+19.9%)**, prefill 10,577 vs 9,608 (+10.1%). All v0.3.12 runs above all v0.3.3 runs; acceptance 59.5% vs 53.1% / 59.6% vs 56.0% with fewer drafts offered; VRAM ~same (~23.7 GiB); six-problem none 5/6, high 6/6 on both; MTP active on both. Old 241/186 and 183.9/155.9 baselines used different methods/packs and are not direct A/B comparators. Idle VRAM 1,636 MiB (final check 1,758). | [T6](T6-BASALT-2026-12-19.md) |
+| T1 | llama.cpp b13029 (Unsloth) vs b13400/v1.2.0 (upstream prebuilt), IQ4_XS 32K/128K n-max 2/3/4 + Q4_K_XL `--cpu-moe` | IQ4_XS **prefill +11–24%** (7/7 arms), MTP **decode −4–19%** (7/7 arms) on b13400; Q4_K_XL `--cpu-moe` **prefill −55%** (2,402 → 1,081 tok/s @32K). `--load-mode` hypothesis not proven: `none` still default, `dio` ≈ `none`, `auto` worst. **`--moe-cache-mib auto` rejected** by b13400 (`invalid stoi argument`); pass an explicit value. Compiler confound: Unsloth MSVC vs upstream Clang prebuilt. Keep b13029 as default. | [T1](docs/engines/llama-ab.md) |
+| T2 | DFlash2 GGUF (`draft-dflash`) vs MTP in llama.cpp, both builds | **DFlash2 loses in every equivalent cell**: 32K b13029 151.8 vs 251.1, b13400 185.5 vs 216.4; 128K b13029 mean 147.7 vs 219.8 (one non-reproduced 288.9 outlier), b13400 123.9 vs 204.0. Q4_K_M no better; greedy output byte-identical (404/404 chars). Backlog #4 closed as tested/rejected. | [T2](docs/engines/dflash-ab.md) |
+| T3 | Strata 0.2.27/q4-lite 0.1.74 → 0.2.33/main engine 0.1.83 re-baseline (IQ4_XS & Q4_K_XL, 128K/256K) | IQ4_XS **prefill +11–15%**, decode −4–16%; Q4_K_XL prefill −19–25%, decode −9–11%; **VRAM +0.7–1.4 GB**. q4_0 and fp16 KV still not winners. Engine 0.1.74 remains installed (`strata components use 0.1.74` to revert). Missing `<STRATA_MODELS_DIR>` packs/tokenizer were regenerated before testing. | [T3](docs/engines/strata-rebaseline.md) |
+| T4 | Strata 0.1.83 DFlash2 vs MTP, IQ4_XS, 128K/256K, 2 passes × 3 runs per cell/arm | **128K decode 263.0 vs 218.6 (+20.3%)**, prefill 8,219 vs 7,861 (+4.6%, noise), VRAM 23,381 vs 23,922 MiB. **256K decode 238.4 vs 222.1 (+7.3%)** across all runs; full 368-token subset **+4.9%** (at the 5% noise threshold), prefill on par, VRAM 23,564 vs 23,892 MiB. Log confirms no MTP fallback; greedy answers byte-identical incl. 4/4 needle. | [T4](docs/engines/strata-dflash2.md) |
+| T5 | GSQ-RCO-Q4_K_S and Q3_K_XXS on Strata 0.2.33/0.1.83, 16K/120K/233K prose, six-problem, needle | **Q4_K_S all 10,240 experts resident** (22.8 GB): 120K **7,455 / 242.7**, 233K **6,872 / 222.2**; prefill −5–7%, decode +2–5% vs IQ4_XS; upstream KLD 0.021 vs 0.053 IQ4_XS (closer to BF16). Six-problem high/xhigh 6/6; needle 4/4 at 120K and 233K. **Q3_K_XXS**: prefill 4.1–4.7k, decode 248–292, VRAM only 16.7 GB, but weaker quality (off 0/6, high 5/6, xhigh 6/6). Upstream 406 tok/s claim did not reproduce on prose (262–271), but reasoning hit 368–375 / 421–458. | [T5](docs/engines/gsq-rco.md) |
+| T6 | Basalt-RTX40 v0.3.3 vs v0.3.12 fair A/B on the same RadixArk NVFP4 pack, 120K/233K | **120K decode 221.3 vs 193.4 (+14.4%)**, prefill 10,758 vs 9,394 (+14.5%); **233K decode 200.3 vs 167.1 (+19.9%)**, prefill 10,577 vs 9,608 (+10.1%). All v0.3.12 runs above all v0.3.3 runs; acceptance 59.5% vs 53.1% / 59.6% vs 56.0% with fewer drafts offered; VRAM ~same (~23.7 GiB); six-problem none 5/6, high 6/6 on both; MTP active on both. Old 241/186 and 183.9/155.9 baselines used different methods/packs and are not direct A/B comparators. Idle VRAM 1,636 MiB (final check 1,758). | [T6](docs/engines/basalt-rtx40.md) |
 
 ### Practical takeaways from T1-T6
 
@@ -85,19 +116,19 @@ baseline MTP profiles unless reconfigured.
   pack at both context sizes; wait for load to finish (VRAM ≥ 15 GB), use a
   unique nonce, and do not compare against the older mixed-method baseline.
 * **Still open:** T7–T12 in
-  [ADDITIONAL-TESTING-2026-12-17.md](ADDITIONAL-TESTING-2026-12-17.md)
+  [docs/additional-testing.md](docs/additional-testing.md)
   (`ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency,
   512K feasibility).
 
 ### T1-T6 reports
 
-* [T1 — llama.cpp b13029 vs b13400/v1.2.0](T1-LLAMA-AB-2026-12-17.md)
-* [T2 — DFlash2 vs MTP in llama.cpp](T2-DFLASH-AB-2026-12-17.md)
-* [T3 — Strata 0.1.74 → 0.2.33/0.1.83 re-baseline](T3-STRATA-REBASELINE-2026-12-17.md)
-* [T4 — Strata DFlash2 vs MTP](T4-STRATA-DFLASH2-2026-12-19.md)
-* [T5 — GSQ-RCO Q4_K_S and Q3_K_XXS](T5-GSQ-RCO-2026-12-17.md)
-* [T6 — Basalt-RTX40 v0.3.3 vs v0.3.12](T6-BASALT-2026-12-19.md)
-* [Upstream snapshot and backlog T1–T12](ADDITIONAL-TESTING-2026-12-17.md)
+* [T1 — llama.cpp b13029 vs b13400/v1.2.0](docs/engines/llama-ab.md)
+* [T2 — DFlash2 vs MTP in llama.cpp](docs/engines/dflash-ab.md)
+* [T3 — Strata 0.1.74 → 0.2.33/0.1.83 re-baseline](docs/engines/strata-rebaseline.md)
+* [T4 — Strata DFlash2 vs MTP](docs/engines/strata-dflash2.md)
+* [T5 — GSQ-RCO Q4_K_S and Q3_K_XXS](docs/engines/gsq-rco.md)
+* [T6 — Basalt-RTX40 v0.3.3 vs v0.3.12](docs/engines/basalt-rtx40.md)
+* [Upstream snapshot and backlog T1–T12](docs/additional-testing.md)
 * Raw JSON aggregates: `results/t1-*.json` through `results/t6-*.json`;
   per-run files and configs are listed in each report. Logs stay local
   (gitignored).
@@ -403,11 +434,11 @@ Default coding profile on this machine (2026-12-07 baseline):
 8,192 tokens; chat: `qwen4-iq4xs-262k` with effort `off`. For the current
 engine/follow-up choices, see [Current picks from T1-T6](#current-picks-from-t1-t6).
 
-Full configuration guide: **[PROFILES.md](PROFILES.md)** (baseline presets)
+Full configuration guide: **[docs/profiles.md](docs/profiles.md)** (baseline presets)
 
-Full audit: **[REPORT.md](REPORT.md)**
+Full audit: **[docs/full-audit.md](docs/full-audit.md)**
 
-Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISONS.md)**
+Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/comparisons.md)**
 
 ---
 
@@ -460,19 +491,27 @@ Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISON
 
 ## Repo layout
 
-```
-run-*.ps1, strata-*.ps1   launchers (llama.cpp and Strata profiles)
-scripts/                  benchmark clients, resource sampler, GGUF reader,
-                          VRAM estimator, preset drivers (incl. T1-T6 scripts)
-results/                  raw JSON for every run in this document and T1-T6
-T1-...md ... T6-...md     T1-T6 audit reports (2026-12-17/19)
-ADDITIONAL-TESTING-2026-12-17.md  upstream snapshot + backlog T1-T12
-AGENTS.md                 repo conventions, verification and language rules
-logs/                     local server/engine logs (gitignored)
-COMPARISONS.md            cross-read tables (quant, engine, spec type) and backlog
-llama-server-help.txt     the actual --help of the installed build
-model-meta.json           parsed GGUF metadata
-```
+| Path | Contents |
+|---|---|
+| [`README.md`](README.md) | This summary, latest T1-T6 picks, quick start, caveats |
+| [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md) |
+| [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md) |
+| [`patches/`](patches/) | [Patch conventions and index](patches/README.md) |
+| `run-*.ps1`, `strata-*.ps1` | Dry-run-by-default llama.cpp and Strata profile launchers (`-Run` to start) |
+| [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), and unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py) |
+| [`results/`](results/) | Raw JSON/CSV for every run in this document and T1-T6 (`results/swift-2026-12/` for Swift) |
+| [`assets/`](assets/) | `vision-test.png` vision-QA image |
+| [`visual-qa/`](visual-qa/) | Two-round visual QA HTML, screenshots, evaluation JSON |
+| [`AGENTS.md`](AGENTS.md) | Repo conventions, verification, benchmark protocol, context standard |
+| [`llama-server-help.txt`](llama-server-help.txt), [`model-meta.json`](model-meta.json) | Raw `--help` and parsed GGUF metadata evidence |
+| `logs/` | Local server/engine logs and launch configs (gitignored) |
+| [`LICENSE`](LICENSE) | MIT for scripts/patches; CC BY 4.0 for reports and measurement data |
+
+## License
+
+Scripts and patches are licensed under the **MIT License** (Copyright 2026
+Ade Ismail). Benchmark reports, documentation, and measurement data are
+licensed under **CC BY 4.0**. See [LICENSE](LICENSE).
 
 ---
 
@@ -493,6 +532,6 @@ model-meta.json           parsed GGUF metadata
   aider 20% vs 80%, gpqa 20% vs 30%, arc_agi 40% vs 40%, hle/swe both 0.
   Aider is the only large gap and n=5, so it is a signal, not proof.
 
-Details, tables and caveats: [MTP-AND-BASALT-2026-12-08.md](MTP-AND-BASALT-2026-12-08.md).
+Details, tables and caveats: [docs/mtp-and-basalt.md](docs/mtp-and-basalt.md).
 Raw data: `results/mtp-ab-*`, `results/basalt-ab-*`, `results/aider-*`,
 `results/benchmark-matrix-2026-12-07.csv`.

@@ -1,8 +1,27 @@
 # Qwen4-35B-A3B configuration — RTX 4090 24 GB
 
 Three presets for **two engines**: Strata (faster at generating) and
-llama.cpp (faster at reading prompts). Every script is **dry-run by default** —
+llama.cpp (faster at reading prompts). Every script is **dry-run by default** -
 it prints the command and exits. Add `-Run` to actually start it.
+
+## Portable config setup
+
+Copy the example once and fill local paths (gitignored):
+
+```powershell
+Copy-Item .\scripts\config.example.json .\scripts\config.local.json
+```
+
+PowerShell launchers resolve each path as **explicit CLI parameter >
+environment variable > `scripts/config.local.json` > actionable error**:
+`LLAMA_SERVER_BIN` / `llama_server_bin`, `QWEN4_HF_SNAPSHOT` /
+`hf_snapshot_dir`, `QWEN4_CUDA_RUNTIME_DIR` / `cuda_runtime_dir`,
+`STRATA_CMD` / `strata_cmd`, plus `strata_python`, `strata_server`,
+`strata_terminal_dir`, `strata_swift_config`, `strata_dflash2_base_config`.
+The Swift launchers accept `-BaseConfig` explicitly as before; root
+`run-*.ps1` / `strata-*.ps1` flags are unchanged. Without a config value the
+launcher stops with an instruction to copy `scripts/config.example.json` to
+`scripts/config.local.json`.
 
 ---
 

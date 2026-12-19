@@ -290,7 +290,7 @@ effort `none`. The wall/tok/s figures here come from the short prompt
 - Binaries: `D:\basalt-rtx40\v0.3.3\basalt-rtx40-v0.3.3-windows-x64\bin\basalt.exe`,
   `D:\basalt-rtx40\v0.3.12\basalt-rtx40-v0.3.12-windows-x64\bin\basalt.exe`
 - Pack: `D:\basalt-rtx40\models\Qwen4-35B-A3B-RadixArk-NVFP4.basalt`
-- Historical baseline: `MTP-AND-BASALT-2026-12-08.md`,
+- Historical baseline: `docs/mtp-and-basalt.md`,
   `results\basalt-ab-radix-*.json`, `results\basalt-*-prose.json`
 - Idle VRAM after all servers/engines were stopped: **1,636 MiB** (`nvidia-smi`;
   final check 1,758 MiB).

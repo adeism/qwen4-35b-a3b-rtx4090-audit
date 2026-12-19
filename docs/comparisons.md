@@ -1,7 +1,7 @@
 # Comparison tables
 
 Cross-read summary of numbers already measured on this machine (RTX 4090 24 GB;
-see `README.md` / `REPORT.md` for full context). Cell format: **prefill /
+see `README.md` / `docs/full-audit.md` for full context). Cell format: **prefill /
 decode tok/s**, plus VRAM where available. Single-sample rows (368 output
 tokens) are called out.
 

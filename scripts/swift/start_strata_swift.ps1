@@ -17,20 +17,23 @@ param(
     [int]$Port = 18099,
     [int]$MaxContext = 262144,
     [string]$Label = 'swift-mtp-262k',
-    [string]$BaseConfig = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\strata-qwen4-35b-a3b-ukisai-gsq-rco-iq3_s.json',
+    [string]$BaseConfig = '',
     [string]$OutDir = '',
     [switch]$Run
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path (Split-Path -Parent $PSScriptRoot) 'config-resolve.ps1')
 $Root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 if (-not $OutDir) { $OutDir = Join-Path $Root 'logs\swift' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $OutDir = (Resolve-Path $OutDir).Path
 
-$Py     = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\python\python.exe'
-$Server = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\serve\server.py'
-$SrvCwd = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83'
+$BaseConfig = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('BaseConfig')) -CliValue $BaseConfig `
+    -EnvName 'QWEN4_STRATA_SWIFT_CONFIG' -ConfigKey 'strata_swift_config' -ParamName 'BaseConfig' -ExampleKey 'strata_swift_config'
+$Py     = Resolve-Qwen4ConfigString -EnvName 'STRATA_PYTHON' -ConfigKey 'strata_python' -ExampleKey 'strata_python'
+$Server = Resolve-Qwen4ConfigString -EnvName 'STRATA_SERVER' -ConfigKey 'strata_server' -ExampleKey 'strata_server'
+$SrvCwd = Resolve-Qwen4ConfigString -EnvName 'STRATA_TERMINAL_DIR' -ConfigKey 'strata_terminal_dir' -ExampleKey 'strata_terminal_dir'
 foreach ($p in $Py, $Server, $BaseConfig) {
     if (-not (Test-Path $p)) { throw "Missing required file: $p" }
 }
@@ -111,3 +114,4 @@ Start-Sleep -Seconds 2
 $used = [int](& nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1)
 $free = [int](& nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | Select-Object -First 1)
 Write-Host "READY pid=$($proc.Id) vram_used=$used MiB vram_free=$free MiB" -ForegroundColor Green
+exit 0

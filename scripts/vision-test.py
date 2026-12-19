@@ -6,7 +6,7 @@ the picture rather than producing plausible text.
 
 Usage:
     python vision-test.py --url http://127.0.0.1:18099 \
-        --image ..\vision-test.png --out ..\results\vision-128k.json
+        --image ..\assets\vision-test.png --out ..\results\vision-128k.json
 """
 
 import argparse

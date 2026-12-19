@@ -18,13 +18,18 @@ param(
     [int]$Port = 18099,
     [switch]$NoStart,
     [switch]$NoVision,
+    [string]$StrataCmd = '',
+    [string]$SnapshotDir = '',
     [switch]$Run
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'config-resolve.ps1')
 
-$Strata = 'C:\Users\MSI\AppData\Local\Strata\terminal\current\bin\strata.cmd'
-$Snap = 'C:\Users\MSI\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c'
+$Strata = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('StrataCmd')) -CliValue $StrataCmd `
+    -EnvName 'STRATA_CMD' -ConfigKey 'strata_cmd' -ParamName 'StrataCmd' -ExampleKey 'strata_cmd'
+$Snap = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('SnapshotDir')) -CliValue $SnapshotDir `
+    -EnvName 'QWEN4_HF_SNAPSHOT' -ConfigKey 'hf_snapshot_dir' -ParamName 'SnapshotDir' -ExampleKey 'hf_snapshot_dir'
 $GgufDirs = @{
     'UD-Q4_K_XL' = Join-Path $Snap 'UD-Q4_K_XL'
     'UD-IQ4_XS'  = Join-Path $Snap 'UD-IQ4_XS'

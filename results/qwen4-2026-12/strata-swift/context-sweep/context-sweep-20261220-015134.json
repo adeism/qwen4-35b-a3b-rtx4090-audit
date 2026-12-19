@@ -1,0 +1,2278 @@
+{
+  "schema_version": 1,
+  "suite": "qwen4-35b-a3b-cross-engine-context-sweep",
+  "engine": "strata-swift",
+  "base_url": "http://127.0.0.1:18099",
+  "model": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s",
+  "timestamp": "2026-12-20T01:51:34+07:00",
+  "dry_run": false,
+  "protocol": {
+    "tiers": [
+      4096,
+      16384,
+      32768,
+      65536,
+      131072,
+      196608,
+      262144
+    ],
+    "full_ladder": true,
+    "fill_ratio": 0.92,
+    "fill_band": [
+      0.9,
+      0.95
+    ],
+    "reserve_tokens": 2048,
+    "max_tokens": 1024,
+    "decode_tokens": 256,
+    "warm_append_tokens": 1000,
+    "reasoning_effort": "off",
+    "effort_style": "top-level",
+    "temperature_decode": 0.7,
+    "top_p": 0.9,
+    "top_k": 0,
+    "min_p": 0.0,
+    "needle_depths": [
+      0.1,
+      0.5,
+      0.9
+    ],
+    "expected_facts": {
+      "service_codename": "CEDAR-HARBOR",
+      "incident_id": "INC-40917",
+      "bound_port": 18427,
+      "failover_region": "eu-north-2",
+      "checksum": "a91f4c",
+      "recovery_token": "RT-58231"
+    },
+    "skip_warm": false,
+    "skip_decode_probe": false,
+    "plan": [
+      {
+        "tier": 4096,
+        "tier_label": "4K",
+        "target_prompt_tokens": 2048,
+        "requested_fill_tokens": 3768,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 50.0,
+        "band_90_95_tokens": [
+          3687,
+          3891
+        ],
+        "in_90_95_band": false,
+        "capped_by_reserve_tokens": true,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 16384,
+        "tier_label": "16K",
+        "target_prompt_tokens": 14336,
+        "requested_fill_tokens": 15073,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 87.5,
+        "band_90_95_tokens": [
+          14746,
+          15564
+        ],
+        "in_90_95_band": false,
+        "capped_by_reserve_tokens": true,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 32768,
+        "tier_label": "32K",
+        "target_prompt_tokens": 30146,
+        "requested_fill_tokens": 30146,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 92.0,
+        "band_90_95_tokens": [
+          29492,
+          31129
+        ],
+        "in_90_95_band": true,
+        "capped_by_reserve_tokens": false,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 65536,
+        "tier_label": "64K",
+        "target_prompt_tokens": 60293,
+        "requested_fill_tokens": 60293,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 92.0,
+        "band_90_95_tokens": [
+          58983,
+          62259
+        ],
+        "in_90_95_band": true,
+        "capped_by_reserve_tokens": false,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 131072,
+        "tier_label": "128K",
+        "target_prompt_tokens": 120586,
+        "requested_fill_tokens": 120586,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 92.0,
+        "band_90_95_tokens": [
+          117965,
+          124518
+        ],
+        "in_90_95_band": true,
+        "capped_by_reserve_tokens": false,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 196608,
+        "tier_label": "192K",
+        "target_prompt_tokens": 180879,
+        "requested_fill_tokens": 180879,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 92.0,
+        "band_90_95_tokens": [
+          176948,
+          186777
+        ],
+        "in_90_95_band": true,
+        "capped_by_reserve_tokens": false,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      },
+      {
+        "tier": 262144,
+        "tier_label": "256K/262K",
+        "target_prompt_tokens": 241172,
+        "requested_fill_tokens": 241172,
+        "fill_ratio_requested": 0.92,
+        "target_fill_pct": 92.0,
+        "band_90_95_tokens": [
+          235930,
+          249036
+        ],
+        "in_90_95_band": true,
+        "capped_by_reserve_tokens": false,
+        "reserve_tokens": 2048,
+        "max_tokens": 1024,
+        "prompt_plus_max_tokens_fits": true
+      }
+    ],
+    "calibration": {
+      "primary": "/tokenize binary search to +/-1% of target",
+      "fallback": "max_tokens=1 sample chunk usage measurement + up to 2 corrective passes",
+      "acceptance": "actual prompt_tokens inside 90-95% of tier where reachable; capped small tiers within +/-2% of reserve-capped target"
+    },
+    "sampling": {
+      "cold_prefill_needle": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "seed": 42,
+        "cache_prompt": false
+      },
+      "filled_context_decode": {
+        "temperature": 0.7,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "seed": 42,
+        "cache_prompt": true,
+        "max_tokens": 256
+      },
+      "warm_prefix_append": {
+        "temperature": 0.0,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "seed": 42,
+        "cache_prompt": true,
+        "max_tokens": 1024
+      }
+    }
+  },
+  "system": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python": "3.11.11",
+    "gpu_start": {
+      "available": true,
+      "memory_used_mib": 18195.0,
+      "memory_free_mib": 5944.0,
+      "power_w": 23.83,
+      "temp_c": 43.0,
+      "time": "2026-12-20T01:51:34+07:00"
+    }
+  },
+  "runs": [
+    {
+      "tier": 4096,
+      "tier_label": "4K",
+      "target_prompt_tokens": 2048,
+      "target_fill_pct": 50.0,
+      "band_90_95_tokens": [
+        3687,
+        3891
+      ],
+      "in_90_95_band": false,
+      "capped_by_reserve_tokens": true,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-004096-9fd3d891",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 41,
+            "estimated_chars": 6191,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 1952,
+            "completion_tokens": 63,
+            "finish_reason": "stop",
+            "wall_s": 0.578,
+            "ttft_s": 0.438,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 1952 outside capped target 2048 +/-40"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-004096-5eb533b7",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 43,
+            "estimated_chars": 6458,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 2034,
+            "completion_tokens": 63,
+            "finish_reason": "stop",
+            "wall_s": 0.563,
+            "ttft_s": 0.422,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 2048,
+        "band_90_95_tokens": [
+          3687,
+          3891
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 2034,
+        "actual_fill_pct": 49.66,
+        "in_90_95_band_actual": false,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 0.563,
+        "ttft_s": 0.422,
+        "prompt_tokens": 2034,
+        "completion_tokens": 63,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 4873.0,
+        "server_prefill_tok_s": 4873.0,
+        "client_prefill_tok_s": 4819.9052,
+        "decode_tok_s": 452.9,
+        "server_decode_tok_s": 452.9,
+        "client_decode_tok_s": 439.7163,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2034,
+          "prompt_ms": 417.4,
+          "prompt_per_token_ms": 0.205,
+          "prompt_per_second": 4873.0,
+          "predicted_n": 63,
+          "predicted_ms": 139.1,
+          "predicted_per_token_ms": 2.208,
+          "predicted_per_second": 452.9,
+          "draft_n": 42,
+          "draft_n_accepted": 41
+        },
+        "usage": {
+          "prompt_tokens": 2034,
+          "completion_tokens": 63,
+          "total_tokens": 2097,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 6458,
+        "final_blocks": 43,
+        "needle_positions_blocks": {
+          "depth_10_block": 4,
+          "depth_50_block": 21,
+          "depth_90_block": 38
+        },
+        "server_prompt_ms": 417.4
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 4.344,
+        "ttft_s": 3.578,
+        "prompt_tokens": 2065,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 580.9,
+        "server_prefill_tok_s": 580.9,
+        "client_prefill_tok_s": 577.1381,
+        "decode_tok_s": 327.3,
+        "server_decode_tok_s": 327.3,
+        "client_decode_tok_s": 332.8982,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 2065,
+          "prompt_ms": 3555.0,
+          "prompt_per_token_ms": 1.722,
+          "prompt_per_second": 580.9,
+          "predicted_n": 256,
+          "predicted_ms": 782.2,
+          "predicted_per_token_ms": 3.055,
+          "predicted_per_second": 327.3,
+          "draft_n": 202,
+          "draft_n_accepted": 130
+        },
+        "usage": {
+          "prompt_tokens": 2065,
+          "completion_tokens": 256,
+          "total_tokens": 2321,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Detailed Technical Explanation\n\n## 1. Introduction and Foundational Concepts\n\nIn any production computing environment, services continuously generate log data—structured events, diagnostic traces, audit records, and operational telemetry. Without deliberate ma",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 6458,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 13.875,
+        "ttft_s": 13.734,
+        "prompt_tokens": 3302,
+        "completion_tokens": 63,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 240.9,
+        "server_prefill_tok_s": 240.9,
+        "client_prefill_tok_s": 240.4252,
+        "decode_tok_s": 419.7,
+        "server_decode_tok_s": 419.7,
+        "client_decode_tok_s": 439.7163,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 3302,
+          "prompt_ms": 13705.1,
+          "prompt_per_token_ms": 4.151,
+          "prompt_per_second": 240.9,
+          "predicted_n": 63,
+          "predicted_ms": 150.1,
+          "predicted_per_token_ms": 2.383,
+          "predicted_per_second": 419.7,
+          "draft_n": 43,
+          "draft_n_accepted": 40
+        },
+        "usage": {
+          "prompt_tokens": 3302,
+          "completion_tokens": 63,
+          "total_tokens": 3365,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 29,
+        "append_chars": 3972,
+        "delta_prompt_tokens_vs_cold": 1268,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 23.83,
+            "temp_c": 43.0,
+            "time": "2026-12-20T01:51:34+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 188.07,
+            "temp_c": 56.0,
+            "time": "2026-12-20T01:51:37+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 236.18,
+            "temp_c": 55.0,
+            "time": "2026-12-20T01:51:41+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 132.99,
+            "temp_c": 48.0,
+            "time": "2026-12-20T01:51:55+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 132.99,
+            "temp_c": 48.0,
+            "time": "2026-12-20T01:51:55+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 236.18,
+        "peak_temp_c": 56.0
+      },
+      "duration_s": 21.5
+    },
+    {
+      "tier": 16384,
+      "tier_label": "16K",
+      "target_prompt_tokens": 14336,
+      "target_fill_pct": 87.5,
+      "band_90_95_tokens": [
+        14746,
+        15564
+      ],
+      "in_90_95_band": false,
+      "capped_by_reserve_tokens": true,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-016384-2404f29e",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 318,
+            "estimated_chars": 43059,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 13518,
+            "completion_tokens": 63,
+            "finish_reason": "stop",
+            "wall_s": 1.797,
+            "ttft_s": 1.64,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 13518 outside capped target 14336 +/-286"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-016384-19432345",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 337,
+            "estimated_chars": 45591,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 14313,
+            "completion_tokens": 63,
+            "finish_reason": "stop",
+            "wall_s": 1.89,
+            "ttft_s": 1.75,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 14336,
+        "band_90_95_tokens": [
+          14746,
+          15564
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 14313,
+        "actual_fill_pct": 87.36,
+        "in_90_95_band_actual": false,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 1.89,
+        "ttft_s": 1.75,
+        "prompt_tokens": 14313,
+        "completion_tokens": 63,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 8282.0,
+        "server_prefill_tok_s": 8282.0,
+        "client_prefill_tok_s": 8178.8571,
+        "decode_tok_s": 430.0,
+        "server_decode_tok_s": 430.0,
+        "client_decode_tok_s": 442.8571,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 14313,
+          "prompt_ms": 1728.2,
+          "prompt_per_token_ms": 0.121,
+          "prompt_per_second": 8282.0,
+          "predicted_n": 63,
+          "predicted_ms": 146.5,
+          "predicted_per_token_ms": 2.325,
+          "predicted_per_second": 430.0,
+          "draft_n": 42,
+          "draft_n_accepted": 41
+        },
+        "usage": {
+          "prompt_tokens": 14313,
+          "completion_tokens": 63,
+          "total_tokens": 14376,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 45591,
+        "final_blocks": 337,
+        "needle_positions_blocks": {
+          "depth_10_block": 33,
+          "depth_50_block": 168,
+          "depth_90_block": 303
+        },
+        "server_prompt_ms": 1728.2
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 2.579,
+        "ttft_s": 1.782,
+        "prompt_tokens": 14344,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 8292.3,
+        "server_prefill_tok_s": 8292.3,
+        "client_prefill_tok_s": 8049.3827,
+        "decode_tok_s": 319.1,
+        "server_decode_tok_s": 319.1,
+        "client_decode_tok_s": 319.9498,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 14344,
+          "prompt_ms": 1729.8,
+          "prompt_per_token_ms": 0.121,
+          "prompt_per_second": 8292.3,
+          "predicted_n": 256,
+          "predicted_ms": 802.3,
+          "predicted_per_token_ms": 3.134,
+          "predicted_per_second": 319.1,
+          "draft_n": 199,
+          "draft_n_accepted": 128
+        },
+        "usage": {
+          "prompt_tokens": 14344,
+          "completion_tokens": 256,
+          "total_tokens": 14600,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Context\n\nIn any production system that generates operational data—web servers, distributed databases, microservice meshes, IoT gateways, or batch processing pipelines—the volume of log output grows co",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 45591,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 2.172,
+        "ttft_s": 1.984,
+        "prompt_tokens": 15556,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 8011.9,
+        "server_prefill_tok_s": 8011.9,
+        "client_prefill_tok_s": 7840.7258,
+        "decode_tok_s": 394.7,
+        "server_decode_tok_s": 394.7,
+        "client_decode_tok_s": 388.2979,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 15556,
+          "prompt_ms": 1941.6,
+          "prompt_per_token_ms": 0.125,
+          "prompt_per_second": 8011.9,
+          "predicted_n": 74,
+          "predicted_ms": 187.5,
+          "predicted_per_token_ms": 2.534,
+          "predicted_per_second": 394.7,
+          "draft_n": 52,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 15556,
+          "completion_tokens": 74,
+          "total_tokens": 15630,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 28,
+        "append_chars": 3868,
+        "delta_prompt_tokens_vs_cold": 1243,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 132.99,
+            "temp_c": 48.0,
+            "time": "2026-12-20T01:51:56+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 370.85,
+            "temp_c": 59.0,
+            "time": "2026-12-20T01:52:00+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 317.67,
+            "temp_c": 55.0,
+            "time": "2026-12-20T01:52:02+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 334.11,
+            "temp_c": 54.0,
+            "time": "2026-12-20T01:52:04+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 334.11,
+            "temp_c": 54.0,
+            "time": "2026-12-20T01:52:04+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 370.85,
+        "peak_temp_c": 59.0
+      },
+      "duration_s": 9.0
+    },
+    {
+      "tier": 32768,
+      "tier_label": "32K",
+      "target_prompt_tokens": 30146,
+      "target_fill_pct": 92.0,
+      "band_90_95_tokens": [
+        29492,
+        31129
+      ],
+      "in_90_95_band": true,
+      "capped_by_reserve_tokens": false,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-032768-08e88181",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 674,
+            "estimated_chars": 90425,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 28404,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 13.375,
+            "ttft_s": 13.187,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 28404 outside 90-95% band [29492, 31129]"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-032768-8a3667e8",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 715,
+            "estimated_chars": 95872,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 30116,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 13.672,
+            "ttft_s": 13.484,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 30146,
+        "band_90_95_tokens": [
+          29492,
+          31129
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 30116,
+        "actual_fill_pct": 91.91,
+        "in_90_95_band_actual": true,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 13.672,
+        "ttft_s": 13.484,
+        "prompt_tokens": 30116,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 2239.0,
+        "server_prefill_tok_s": 2239.0,
+        "client_prefill_tok_s": 2233.4619,
+        "decode_tok_s": 385.0,
+        "server_decode_tok_s": 385.0,
+        "client_decode_tok_s": 388.2979,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 30116,
+          "prompt_ms": 13450.5,
+          "prompt_per_token_ms": 0.447,
+          "prompt_per_second": 2239.0,
+          "predicted_n": 74,
+          "predicted_ms": 192.2,
+          "predicted_per_token_ms": 2.597,
+          "predicted_per_second": 385.0,
+          "draft_n": 54,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 30116,
+          "completion_tokens": 74,
+          "total_tokens": 30190,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 95872,
+        "final_blocks": 715,
+        "needle_positions_blocks": {
+          "depth_10_block": 71,
+          "depth_50_block": 357,
+          "depth_90_block": 643
+        },
+        "server_prompt_ms": 13450.5
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 2.641,
+        "ttft_s": 1.844,
+        "prompt_tokens": 30147,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 6244.9,
+        "server_prefill_tok_s": 6244.9,
+        "client_prefill_tok_s": 16348.6985,
+        "decode_tok_s": 320.1,
+        "server_decode_tok_s": 320.1,
+        "client_decode_tok_s": 319.9498,
+        "timings": {
+          "cache_n": 18820,
+          "prompt_n": 11327,
+          "prompt_ms": 1813.8,
+          "prompt_per_token_ms": 0.16,
+          "prompt_per_second": 6244.9,
+          "predicted_n": 256,
+          "predicted_ms": 799.7,
+          "predicted_per_token_ms": 3.124,
+          "predicted_per_second": 320.1,
+          "draft_n": 232,
+          "draft_n_accepted": 138
+        },
+        "usage": {
+          "prompt_tokens": 30147,
+          "completion_tokens": 256,
+          "total_tokens": 30403,
+          "prompt_tokens_details": {
+            "cached_tokens": 18820
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Context\n\nIn any production-grade distributed system, the volume of log data generated is enormous—often measured in terabytes per day for large-scale deployments. Without deliberate management, this d",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 95872,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 2.0,
+        "ttft_s": 1.812,
+        "prompt_tokens": 31363,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 7011.6,
+        "server_prefill_tok_s": 7011.6,
+        "client_prefill_tok_s": 17308.4989,
+        "decode_tok_s": 391.5,
+        "server_decode_tok_s": 391.5,
+        "client_decode_tok_s": 388.2979,
+        "timings": {
+          "cache_n": 18820,
+          "prompt_n": 12543,
+          "prompt_ms": 1788.9,
+          "prompt_per_token_ms": 0.143,
+          "prompt_per_second": 7011.6,
+          "predicted_n": 74,
+          "predicted_ms": 189.0,
+          "predicted_per_token_ms": 2.554,
+          "predicted_per_second": 391.5,
+          "draft_n": 54,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 31363,
+          "completion_tokens": 74,
+          "total_tokens": 31437,
+          "prompt_tokens_details": {
+            "cached_tokens": 18820
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 28,
+        "append_chars": 3874,
+        "delta_prompt_tokens_vs_cold": 1247,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 334.11,
+            "temp_c": 54.0,
+            "time": "2026-12-20T01:52:05+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 327.42,
+            "temp_c": 52.0,
+            "time": "2026-12-20T01:52:32+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 301.3,
+            "temp_c": 55.0,
+            "time": "2026-12-20T01:52:35+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 359.43,
+            "temp_c": 59.0,
+            "time": "2026-12-20T01:52:37+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 359.43,
+            "temp_c": 59.0,
+            "time": "2026-12-20T01:52:37+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 359.43,
+        "peak_temp_c": 59.0
+      },
+      "duration_s": 32.09
+    },
+    {
+      "tier": 65536,
+      "tier_label": "64K",
+      "target_prompt_tokens": 60293,
+      "target_fill_pct": 92.0,
+      "band_90_95_tokens": [
+        58983,
+        62259
+      ],
+      "in_90_95_band": true,
+      "capped_by_reserve_tokens": false,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-065536-af95c9ab",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 1353,
+            "estimated_chars": 180570,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 56788,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 6.594,
+            "ttft_s": 6.406,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 56788 outside 90-95% band [58983, 62259]"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-065536-a337fdf5",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 1437,
+            "estimated_chars": 191781,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 60316,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 7.312,
+            "ttft_s": 7.109,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 60293,
+        "band_90_95_tokens": [
+          58983,
+          62259
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 60316,
+        "actual_fill_pct": 92.03,
+        "in_90_95_band_actual": true,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 7.312,
+        "ttft_s": 7.109,
+        "prompt_tokens": 60316,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 8529.6,
+        "server_prefill_tok_s": 8529.6,
+        "client_prefill_tok_s": 8484.4563,
+        "decode_tok_s": 371.3,
+        "server_decode_tok_s": 371.3,
+        "client_decode_tok_s": 359.6059,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 60316,
+          "prompt_ms": 7071.4,
+          "prompt_per_token_ms": 0.117,
+          "prompt_per_second": 8529.6,
+          "predicted_n": 74,
+          "predicted_ms": 199.3,
+          "predicted_per_token_ms": 2.693,
+          "predicted_per_second": 371.3,
+          "draft_n": 54,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 60316,
+          "completion_tokens": 74,
+          "total_tokens": 60390,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 191781,
+        "final_blocks": 1437,
+        "needle_positions_blocks": {
+          "depth_10_block": 143,
+          "depth_50_block": 718,
+          "depth_90_block": 1293
+        },
+        "server_prompt_ms": 7071.4
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 2.359,
+        "ttft_s": 1.547,
+        "prompt_tokens": 60347,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 5369.8,
+        "server_prefill_tok_s": 5369.8,
+        "client_prefill_tok_s": 39009.0498,
+        "decode_tok_s": 311.5,
+        "server_decode_tok_s": 311.5,
+        "client_decode_tok_s": 314.0394,
+        "timings": {
+          "cache_n": 52273,
+          "prompt_n": 8074,
+          "prompt_ms": 1503.6,
+          "prompt_per_token_ms": 0.186,
+          "prompt_per_second": 5369.8,
+          "predicted_n": 256,
+          "predicted_ms": 821.7,
+          "predicted_per_token_ms": 3.21,
+          "predicted_per_second": 311.5,
+          "draft_n": 232,
+          "draft_n_accepted": 138
+        },
+        "usage": {
+          "prompt_tokens": 60347,
+          "completion_tokens": 256,
+          "total_tokens": 60603,
+          "prompt_tokens_details": {
+            "cached_tokens": 52273
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Scope\n\nLog rotation and retention are foundational operational disciplines that govern how system-generated records are managed over their entire lifecycle — from creation, through active use, to even",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 191781,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 1.953,
+        "ttft_s": 1.75,
+        "prompt_tokens": 61552,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 5400.7,
+        "server_prefill_tok_s": 5400.7,
+        "client_prefill_tok_s": 35172.5714,
+        "decode_tok_s": 378.9,
+        "server_decode_tok_s": 378.9,
+        "client_decode_tok_s": 359.6059,
+        "timings": {
+          "cache_n": 52273,
+          "prompt_n": 9279,
+          "prompt_ms": 1718.1,
+          "prompt_per_token_ms": 0.185,
+          "prompt_per_second": 5400.7,
+          "predicted_n": 74,
+          "predicted_ms": 195.3,
+          "predicted_per_token_ms": 2.639,
+          "predicted_per_second": 378.9,
+          "draft_n": 54,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 61552,
+          "completion_tokens": 74,
+          "total_tokens": 61626,
+          "prompt_tokens_details": {
+            "cached_tokens": 52273
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 28,
+        "append_chars": 3865,
+        "delta_prompt_tokens_vs_cold": 1236,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 359.43,
+            "temp_c": 59.0,
+            "time": "2026-12-20T01:52:37+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 324.49,
+            "temp_c": 53.0,
+            "time": "2026-12-20T01:52:51+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 292.49,
+            "temp_c": 58.0,
+            "time": "2026-12-20T01:52:53+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 313.12,
+            "temp_c": 57.0,
+            "time": "2026-12-20T01:52:55+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 313.12,
+            "temp_c": 57.0,
+            "time": "2026-12-20T01:52:55+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 359.43,
+        "peak_temp_c": 59.0
+      },
+      "duration_s": 18.66
+    },
+    {
+      "tier": 131072,
+      "tier_label": "128K",
+      "target_prompt_tokens": 120586,
+      "target_fill_pct": 92.0,
+      "band_90_95_tokens": [
+        117965,
+        124518
+      ],
+      "in_90_95_band": true,
+      "capped_by_reserve_tokens": false,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-131072-fd88b8b5",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 2711,
+            "estimated_chars": 360990,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 113530,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 13.687,
+            "ttft_s": 13.484,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 113530 outside 90-95% band [117965, 124518]"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-131072-5b234c7c",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 2879,
+            "estimated_chars": 383247,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 120549,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 15.391,
+            "ttft_s": 15.172,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 120586,
+        "band_90_95_tokens": [
+          117965,
+          124518
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 120549,
+        "actual_fill_pct": 91.97,
+        "in_90_95_band_actual": true,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 15.391,
+        "ttft_s": 15.172,
+        "prompt_tokens": 120549,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 7990.4,
+        "server_prefill_tok_s": 7990.4,
+        "client_prefill_tok_s": 7945.4917,
+        "decode_tok_s": 349.7,
+        "server_decode_tok_s": 349.7,
+        "client_decode_tok_s": 333.3333,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 120549,
+          "prompt_ms": 15086.7,
+          "prompt_per_token_ms": 0.125,
+          "prompt_per_second": 7990.4,
+          "predicted_n": 74,
+          "predicted_ms": 211.6,
+          "predicted_per_token_ms": 2.859,
+          "predicted_per_second": 349.7,
+          "draft_n": 54,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 120549,
+          "completion_tokens": 74,
+          "total_tokens": 120623,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 383247,
+        "final_blocks": 2879,
+        "needle_positions_blocks": {
+          "depth_10_block": 287,
+          "depth_50_block": 1439,
+          "depth_90_block": 2591
+        },
+        "server_prompt_ms": 15086.7
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 2.5,
+        "ttft_s": 1.593,
+        "prompt_tokens": 120580,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 2682.1,
+        "server_prefill_tok_s": 2682.1,
+        "client_prefill_tok_s": 75693.6598,
+        "decode_tok_s": 279.2,
+        "server_decode_tok_s": 279.2,
+        "client_decode_tok_s": 281.1466,
+        "timings": {
+          "cache_n": 116551,
+          "prompt_n": 4029,
+          "prompt_ms": 1502.2,
+          "prompt_per_token_ms": 0.373,
+          "prompt_per_second": 2682.1,
+          "predicted_n": 256,
+          "predicted_ms": 917.0,
+          "predicted_per_token_ms": 3.582,
+          "predicted_per_second": 279.2,
+          "draft_n": 217,
+          "draft_n_accepted": 127
+        },
+        "usage": {
+          "prompt_tokens": 120580,
+          "completion_tokens": 256,
+          "total_tokens": 120836,
+          "prompt_tokens_details": {
+            "cached_tokens": 116551
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Context\n\nIn any production system that generates operational data—whether it is a web server handling thousands of HTTP requests per second, a distributed database cluster replicating state across reg",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 383247,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 2.0,
+        "ttft_s": 1.813,
+        "prompt_tokens": 121833,
+        "completion_tokens": 57,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 3043.5,
+        "server_prefill_tok_s": 3043.5,
+        "client_prefill_tok_s": 67199.6691,
+        "decode_tok_s": 299.5,
+        "server_decode_tok_s": 299.5,
+        "client_decode_tok_s": 299.4652,
+        "timings": {
+          "cache_n": 116551,
+          "prompt_n": 5282,
+          "prompt_ms": 1735.5,
+          "prompt_per_token_ms": 0.329,
+          "prompt_per_second": 3043.5,
+          "predicted_n": 57,
+          "predicted_ms": 190.3,
+          "predicted_per_token_ms": 3.339,
+          "predicted_per_second": 299.5,
+          "draft_n": 41,
+          "draft_n_accepted": 30
+        },
+        "usage": {
+          "prompt_tokens": 121833,
+          "completion_tokens": 57,
+          "total_tokens": 121890,
+          "prompt_tokens_details": {
+            "cached_tokens": 116551
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "The appended note contains 29 additional operational log entries (Log 900000–900028) covering routine infrastructure events across various nodes, including calibration confirmations, backup power verifications, inventory updates, and maintenance reports. WARM_ACK",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 29,
+        "append_chars": 4009,
+        "delta_prompt_tokens_vs_cold": 1284,
+        "warm_ack_present": true
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 313.12,
+            "temp_c": 57.0,
+            "time": "2026-12-20T01:52:55+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 313.17,
+            "temp_c": 56.0,
+            "time": "2026-12-20T01:53:25+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 288.93,
+            "temp_c": 60.0,
+            "time": "2026-12-20T01:53:28+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 263.0,
+            "temp_c": 63.0,
+            "time": "2026-12-20T01:53:30+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 263.0,
+            "temp_c": 63.0,
+            "time": "2026-12-20T01:53:30+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 313.17,
+        "peak_temp_c": 63.0
+      },
+      "duration_s": 34.28
+    },
+    {
+      "tier": 196608,
+      "tier_label": "192K",
+      "target_prompt_tokens": 180879,
+      "target_fill_pct": 92.0,
+      "band_90_95_tokens": [
+        176948,
+        186777
+      ],
+      "in_90_95_band": true,
+      "capped_by_reserve_tokens": false,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-196608-a975aefa",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 4068,
+            "estimated_chars": 541294,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 170227,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 24.469,
+            "ttft_s": 24.25,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 170227 outside 90-95% band [176948, 186777]"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-196608-889ac1c3",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 4323,
+            "estimated_chars": 575226,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 180905,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 24.437,
+            "ttft_s": 24.234,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 180879,
+        "band_90_95_tokens": [
+          176948,
+          186777
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 180905,
+        "actual_fill_pct": 92.01,
+        "in_90_95_band_actual": true,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 24.437,
+        "ttft_s": 24.234,
+        "prompt_tokens": 180905,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 7502.3,
+        "server_prefill_tok_s": 7502.3,
+        "client_prefill_tok_s": 7464.9253,
+        "decode_tok_s": 339.0,
+        "server_decode_tok_s": 339.0,
+        "client_decode_tok_s": 359.6059,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 180905,
+          "prompt_ms": 24113.3,
+          "prompt_per_token_ms": 0.133,
+          "prompt_per_second": 7502.3,
+          "predicted_n": 74,
+          "predicted_ms": 218.3,
+          "predicted_per_token_ms": 2.95,
+          "predicted_per_second": 339.0,
+          "draft_n": 51,
+          "draft_n_accepted": 46
+        },
+        "usage": {
+          "prompt_tokens": 180905,
+          "completion_tokens": 74,
+          "total_tokens": 180979,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 575226,
+        "final_blocks": 4323,
+        "needle_positions_blocks": {
+          "depth_10_block": 432,
+          "depth_50_block": 2161,
+          "depth_90_block": 3890
+        },
+        "server_prompt_ms": 24113.3
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 4.797,
+        "ttft_s": 3.875,
+        "prompt_tokens": 180936,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 4268.5,
+        "server_prefill_tok_s": 4268.5,
+        "client_prefill_tok_s": 46693.1613,
+        "decode_tok_s": 275.5,
+        "server_decode_tok_s": 275.5,
+        "client_decode_tok_s": 276.5727,
+        "timings": {
+          "cache_n": 164820,
+          "prompt_n": 16116,
+          "prompt_ms": 3775.6,
+          "prompt_per_token_ms": 0.234,
+          "prompt_per_second": 4268.5,
+          "predicted_n": 256,
+          "predicted_ms": 929.1,
+          "predicted_per_token_ms": 3.629,
+          "predicted_per_second": 275.5,
+          "draft_n": 185,
+          "draft_n_accepted": 127
+        },
+        "usage": {
+          "prompt_tokens": 180936,
+          "completion_tokens": 256,
+          "total_tokens": 181192,
+          "prompt_tokens_details": {
+            "cached_tokens": 164820
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Foundations\n\nLog rotation and retention are two closely related but distinct operational concerns that every production system must address. **Log rotation** is the mechanism by which a running proces",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 575226,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 4.5,
+        "ttft_s": 4.281,
+        "prompt_tokens": 182140,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 4134.3,
+        "server_prefill_tok_s": 4134.3,
+        "client_prefill_tok_s": 42546.1341,
+        "decode_tok_s": 331.2,
+        "server_decode_tok_s": 331.2,
+        "client_decode_tok_s": 333.3333,
+        "timings": {
+          "cache_n": 164820,
+          "prompt_n": 17320,
+          "prompt_ms": 4189.3,
+          "prompt_per_token_ms": 0.242,
+          "prompt_per_second": 4134.3,
+          "predicted_n": 74,
+          "predicted_ms": 223.4,
+          "predicted_per_token_ms": 3.019,
+          "predicted_per_second": 331.2,
+          "draft_n": 53,
+          "draft_n_accepted": 45
+        },
+        "usage": {
+          "prompt_tokens": 182140,
+          "completion_tokens": 74,
+          "total_tokens": 182214,
+          "prompt_tokens_details": {
+            "cached_tokens": 164820
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 28,
+        "append_chars": 3926,
+        "delta_prompt_tokens_vs_cold": 1235,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 263.0,
+            "temp_c": 63.0,
+            "time": "2026-12-20T01:53:30+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 317.55,
+            "temp_c": 62.0,
+            "time": "2026-12-20T01:54:20+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 277.49,
+            "temp_c": 63.0,
+            "time": "2026-12-20T01:54:24+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 306.98,
+            "temp_c": 62.0,
+            "time": "2026-12-20T01:54:29+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 306.98,
+            "temp_c": 62.0,
+            "time": "2026-12-20T01:54:29+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 317.55,
+        "peak_temp_c": 63.0
+      },
+      "duration_s": 59.27
+    },
+    {
+      "tier": 262144,
+      "tier_label": "256K/262K",
+      "target_prompt_tokens": 241172,
+      "target_fill_pct": 92.0,
+      "band_90_95_tokens": [
+        235930,
+        249036
+      ],
+      "in_90_95_band": true,
+      "capped_by_reserve_tokens": false,
+      "status": "OK",
+      "error": "",
+      "calibration": {
+        "method": "usage_fallback",
+        "attempts": [
+          {
+            "attempt": 1,
+            "nonce": "CTXSWEEP-262144-cb96b4e5",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 5426,
+            "estimated_chars": 721928,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 226931,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 30.718,
+            "ttft_s": 30.484,
+            "acceptance": {
+              "accepted": false,
+              "reason": "actual prompt_tokens 226931 outside 90-95% band [235930, 249036]"
+            }
+          },
+          {
+            "attempt": 2,
+            "nonce": "CTXSWEEP-262144-58a42fa4",
+            "calibration_method": "usage_fallback",
+            "tokens_per_char": 0.316288,
+            "blocks": 5767,
+            "estimated_chars": 767236,
+            "ok": true,
+            "error": "",
+            "http_status": 200,
+            "actual_prompt_tokens": 241211,
+            "completion_tokens": 74,
+            "finish_reason": "stop",
+            "wall_s": 34.187,
+            "ttft_s": 33.953,
+            "acceptance": {
+              "accepted": true,
+              "reason": ""
+            }
+          }
+        ],
+        "target_prompt_tokens": 241172,
+        "band_90_95_tokens": [
+          235930,
+          249036
+        ],
+        "tokenize_probe_ok": false,
+        "tokenize_probe_error": "{\"error\": {\"message\": \"not found\"}}",
+        "fallback_tokens_per_char": 0.316288,
+        "fallback_sample_ok": true,
+        "accepted_attempt": 2,
+        "actual_prompt_tokens": 241211,
+        "actual_fill_pct": 92.01,
+        "in_90_95_band_actual": true,
+        "tokenize_tokens": null,
+        "target_hit": true
+      },
+      "cold_prefill": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 34.187,
+        "ttft_s": 33.953,
+        "prompt_tokens": 241211,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 7140.1,
+        "server_prefill_tok_s": 7140.1,
+        "client_prefill_tok_s": 7104.2618,
+        "decode_tok_s": 315.7,
+        "server_decode_tok_s": 315.7,
+        "client_decode_tok_s": 311.9658,
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 241211,
+          "prompt_ms": 33782.4,
+          "prompt_per_token_ms": 0.14,
+          "prompt_per_second": 7140.1,
+          "predicted_n": 74,
+          "predicted_ms": 234.4,
+          "predicted_per_token_ms": 3.168,
+          "predicted_per_second": 315.7,
+          "draft_n": 54,
+          "draft_n_accepted": 45
+        },
+        "usage": {
+          "prompt_tokens": 241211,
+          "completion_tokens": 74,
+          "total_tokens": 241285,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "prompt_chars": 767236,
+        "final_blocks": 5767,
+        "needle_positions_blocks": {
+          "depth_10_block": 576,
+          "depth_50_block": 2883,
+          "depth_90_block": 5190
+        },
+        "server_prompt_ms": 33782.4
+      },
+      "effective_context": {
+        "depth_10": true,
+        "depth_50": true,
+        "depth_90": true,
+        "all_3_pass": true,
+        "scoring_source": "content",
+        "answer_json": {
+          "service_codename": "CEDAR-HARBOR",
+          "incident_id": "INC-40917",
+          "bound_port": 18427,
+          "failover_region": "eu-north-2",
+          "checksum": "a91f4c",
+          "recovery_token": "RT-58231"
+        },
+        "parse_error": "",
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "finish_reason": "stop"
+      },
+      "filled_context_decode": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "length",
+        "wall_s": 4.063,
+        "ttft_s": 3.11,
+        "prompt_tokens": 241242,
+        "completion_tokens": 256,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 2749.9,
+        "server_prefill_tok_s": 2749.9,
+        "client_prefill_tok_s": 77569.7749,
+        "decode_tok_s": 268.1,
+        "server_decode_tok_s": 268.1,
+        "client_decode_tok_s": 267.5761,
+        "timings": {
+          "cache_n": 233073,
+          "prompt_n": 8169,
+          "prompt_ms": 2970.6,
+          "prompt_per_token_ms": 0.364,
+          "prompt_per_second": 2749.9,
+          "predicted_n": 256,
+          "predicted_ms": 954.7,
+          "predicted_per_token_ms": 3.729,
+          "predicted_per_second": 268.1,
+          "draft_n": 199,
+          "draft_n_accepted": 131
+        },
+        "usage": {
+          "prompt_tokens": 241242,
+          "completion_tokens": 256,
+          "total_tokens": 241498,
+          "prompt_tokens_details": {
+            "cached_tokens": 233073
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}\n\n---\n\n# Log Rotation and Retention Policies in Production Systems: A Comprehensive Technical Explanation\n\n## 1. Introduction and Foundational Concepts\n\nIn production computing environments, logs are among the most critical artifacts generated by any system. They serve as the primary mechanism for debugging, auditing, compliance",
+        "reasoning_chars": 0,
+        "decode_tokens_target": 256,
+        "prefix_chars_reused": 767236,
+        "suffix_chars": 189
+      },
+      "warm_prefix_append": {
+        "ok": true,
+        "http_status": 200,
+        "error": "",
+        "finish_reason": "stop",
+        "wall_s": 17.422,
+        "ttft_s": 17.203,
+        "prompt_tokens": 242494,
+        "completion_tokens": 74,
+        "reasoning_tokens": 0,
+        "prefill_tok_s": 552.8,
+        "server_prefill_tok_s": 552.8,
+        "client_prefill_tok_s": 14096.0298,
+        "decode_tok_s": 319.1,
+        "server_decode_tok_s": 319.1,
+        "client_decode_tok_s": 333.3333,
+        "timings": {
+          "cache_n": 233073,
+          "prompt_n": 9421,
+          "prompt_ms": 17041.1,
+          "prompt_per_token_ms": 1.809,
+          "prompt_per_second": 552.8,
+          "predicted_n": 74,
+          "predicted_ms": 231.9,
+          "predicted_per_token_ms": 3.134,
+          "predicted_per_second": 319.1,
+          "draft_n": 55,
+          "draft_n_accepted": 45
+        },
+        "usage": {
+          "prompt_tokens": 242494,
+          "completion_tokens": 74,
+          "total_tokens": 242568,
+          "prompt_tokens_details": {
+            "cached_tokens": 233073
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+        "reasoning_chars": 0,
+        "append_tokens_target": 1000,
+        "append_calibration_method": "char_estimate",
+        "append_blocks": 29,
+        "append_chars": 4013,
+        "delta_prompt_tokens_vs_cold": 1283,
+        "warm_ack_present": false
+      },
+      "vram": {
+        "samples": [
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 306.98,
+            "temp_c": 62.0,
+            "time": "2026-12-20T01:54:29+07:00",
+            "phase": "before_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 351.4,
+            "temp_c": 65.0,
+            "time": "2026-12-20T01:55:35+07:00",
+            "phase": "after_cold"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 276.36,
+            "temp_c": 64.0,
+            "time": "2026-12-20T01:55:39+07:00",
+            "phase": "after_filled_decode"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 289.73,
+            "temp_c": 61.0,
+            "time": "2026-12-20T01:55:57+07:00",
+            "phase": "after_warm_append"
+          },
+          {
+            "available": true,
+            "memory_used_mib": 18195.0,
+            "memory_free_mib": 5944.0,
+            "power_w": 289.73,
+            "temp_c": 61.0,
+            "time": "2026-12-20T01:55:57+07:00",
+            "phase": "after_tier"
+          }
+        ],
+        "peak_used_mib": 18195.0,
+        "min_free_mib": 5944.0,
+        "peak_power_w": 351.4,
+        "peak_temp_c": 65.0
+      },
+      "duration_s": 87.92
+    }
+  ],
+  "summary": {
+    "tiers_run": 7,
+    "tiers_ok": 7,
+    "all_3_pass_tiers": 7,
+    "vram_peak_used_mib": 18195.0,
+    "vram_min_free_mib": 5944.0
+  },
+  "duration_s": 262.99
+}

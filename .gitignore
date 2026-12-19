@@ -26,3 +26,7 @@ __pycache__/
 *.err
 Thumbs.db
 desktop.ini
+
+# --- local portable config (copy scripts/config.example.json) ---------------
+scripts/config.local.json
+config.local.json

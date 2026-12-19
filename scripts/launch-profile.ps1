@@ -34,16 +34,21 @@ param(
     [switch]$Detach,                # with -Run: start in background, write pid file
     [switch]$Run,
     [string]$ServerExe = '',        # override llama-server.exe (e.g. a newer build)
+    [string]$SnapshotDir = '',      # HF snapshot directory (or config/env)
+    [string]$CudaRuntimeDir = '',   # CUDA 13 runtime DLL directory (or config/env)
     [ValidateSet('auto','none','mmap','dio')][string]$LoadMode = 'none'
 )
 
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'config-resolve.ps1')
 
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 
-# --- verified paths -------------------------------------------------------
-if (-not $ServerExe) { $ServerExe = 'C:\Users\MSI\.unsloth\llama.cpp\build\bin\Release\llama-server.exe' }
-$Snap = 'C:\Users\MSI\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c'
+# --- verified paths (portable config resolution) ---------------------------
+$ServerExe = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('ServerExe')) -CliValue $ServerExe `
+    -EnvName 'LLAMA_SERVER_BIN' -ConfigKey 'llama_server_bin' -ParamName 'ServerExe' -ExampleKey 'llama_server_bin'
+$Snap = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('SnapshotDir')) -CliValue $SnapshotDir `
+    -EnvName 'QWEN4_HF_SNAPSHOT' -ConfigKey 'hf_snapshot_dir' -ParamName 'SnapshotDir' -ExampleKey 'hf_snapshot_dir'
 $Models = @{
     q4kxl = Join-Path $Snap 'UD-Q4_K_XL\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf'
     iq4xs = Join-Path $Snap 'UD-IQ4_XS\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf'
@@ -59,7 +64,8 @@ $LogDir  = Join-Path $ProjectRoot 'logs'
 # "Program Files\...\CUDA\v12.9" is the wrong major version. Without this
 # directory on PATH, llama-server SILENTLY falls back to CPU-only and still
 # starts normally, which looks like a working server but runs ~40x slower.
-$CudaRuntimeDir = 'C:\Users\MSI\.unsloth\studio\unsloth_studio\Lib\site-packages\torch\lib'
+$CudaRuntimeDir = Resolve-Qwen4ConfigString -HasCli ($PSBoundParameters.ContainsKey('CudaRuntimeDir')) -CliValue $CudaRuntimeDir `
+    -EnvName 'QWEN4_CUDA_RUNTIME_DIR' -ConfigKey 'cuda_runtime_dir' -ParamName 'CudaRuntimeDir' -ExampleKey 'cuda_runtime_dir'
 if (Test-Path (Join-Path $CudaRuntimeDir 'cudart64_13.dll')) {
     $env:PATH = $CudaRuntimeDir + ';' + $env:PATH
 } else {

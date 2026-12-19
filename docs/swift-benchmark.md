@@ -3,7 +3,7 @@
 Audit of **Swift-Qwen4-35B-A3B** (UkisAI's reasoning-efficient derivative of
 Qwen4-35B-A3B) and the standard **Qwen4-35B-A3B** on the same RTX 4090 24 GB
 machine, using Strata 0.2.33 / engine 0.1.83 and the new
-[`scripts/swift/bench_swift_suite.py`](scripts/swift/bench_swift_suite.py)
+[`scripts/swift/bench_swift_suite.py`](../scripts/swift/bench_swift_suite.py)
 suite. The suite covers prose vs structured output (Test A), multi-agent
 concurrency (Test B), a 10-turn prefix-cache loop (Test C), the six-problem
 reasoning suite (Test D), and 350K / 450K four-needle retrieval (Test E).
@@ -396,8 +396,8 @@ magnitude**, not as an isolated quant/drafter A/B.
    the sweet spot still applies; Swift improves the token cost of that arm.
 6. **Launchers:** the existing root `strata-*.ps1` scripts remain the
    baseline MTP/Q4_K_XL profiles and were not modified. New reproducible Swift
-   helpers live in [`scripts/swift/start_strata_swift.ps1`](scripts/swift/start_strata_swift.ps1)
-   and [`scripts/swift/start_strata_dflash2.ps1`](scripts/swift/start_strata_dflash2.ps1);
+   helpers live in [`scripts/swift/start_strata_swift.ps1`](../scripts/swift/start_strata_swift.ps1)
+   and [`scripts/swift/start_strata_dflash2.ps1`](../scripts/swift/start_strata_dflash2.ps1);
    the Swift server used model id `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`.
 
 ---
@@ -441,12 +441,12 @@ magnitude**, not as an isolated quant/drafter A/B.
 
 Scripts (new, under `scripts/swift/`):
 
-- [`scripts/swift/bench_swift_suite.py`](scripts/swift/bench_swift_suite.py) —
+- [`scripts/swift/bench_swift_suite.py`](../scripts/swift/bench_swift_suite.py) —
   Tests A–E, OpenAI-compatible client, streaming metrics, resource sampler,
   metadata capture, incremental JSON + CSV output, FAIL recording.
-- [`scripts/swift/start_strata_dflash2.ps1`](scripts/swift/start_strata_dflash2.ps1) —
+- [`scripts/swift/start_strata_dflash2.ps1`](../scripts/swift/start_strata_dflash2.ps1) —
   dry-run-by-default Strata DFlash2 launcher (base UD-IQ4_XS).
-- [`scripts/swift/start_strata_swift.ps1`](scripts/swift/start_strata_swift.ps1) —
+- [`scripts/swift/start_strata_swift.ps1`](../scripts/swift/start_strata_swift.ps1) —
   dry-run-by-default Strata launcher for Swift GSQ-RCO IQ3_S with native MTP.
 
 Raw results in `results/swift-2026-12/`:

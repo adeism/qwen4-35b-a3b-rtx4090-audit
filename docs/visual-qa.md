@@ -48,13 +48,13 @@ passed all four requirement checks in Round 2 after fixing the Round 1 issues.
 
 ## Round 1 — first build and evaluation
 
-Screenshot: [`visual-qa/round1.png`](visual-qa/round1.png) (1,035,896 B).
+Screenshot: [`visual-qa/round1.png`](../visual-qa/round1.png) (1,035,896 B).
 State: pod at `u=0.654`, 6/8 gates cleared, HUD live, no page errors. The only
 console messages were non-fatal Chromium `GPU stall due to ReadPixels` warnings
 from screenshot readback.
 
 Vision evaluator feedback (saved in
-[`visual-qa/round1-vision.json`](visual-qa/round1-vision.json)):
+[`visual-qa/round1-vision.json`](../visual-qa/round1-vision.json)):
 
 | Item | Verdict |
 |---|---|
@@ -71,7 +71,7 @@ Vision evaluator feedback (saved in
 
 ## Round 2 — fixes applied and evaluation
 
-Screenshot: [`visual-qa/round2.png`](visual-qa/round2.png) (1,033,767 B).
+Screenshot: [`visual-qa/round2.png`](../visual-qa/round2.png) (1,033,767 B).
 State: pod at `u=0.695`, 6/8 gates cleared, HUD live, no page errors.
 
 **Fixes applied after Round 1:**
@@ -92,7 +92,7 @@ State: pod at `u=0.695`, 6/8 gates cleared, HUD live, no page errors.
 5. **HUD:** updated to Round 2 labels (Round 2 fixes badge, Round 2 subtitle).
 
 Vision evaluator feedback on Round 2 (saved in
-[`visual-qa/round2-vision.json`](visual-qa/round2-vision.json)):
+[`visual-qa/round2-vision.json`](../visual-qa/round2-vision.json)):
 
 | Item | Verdict |
 |---|---|
@@ -114,7 +114,7 @@ its evaluation.
 ## Loop metrics
 
 Measured from the saved vision JSONs and the loop summary in
-[`visual-qa/results.json`](visual-qa/results.json):
+[`visual-qa/results.json`](../visual-qa/results.json):
 
 | Metric | Value |
 |---|---:|
@@ -152,14 +152,14 @@ are excluded.
 
 ## Artifacts
 
-- [`visual-qa/round1.html`](visual-qa/round1.html) — Round 1 single page.
-- [`visual-qa/round2.html`](visual-qa/round2.html) — Round 2 fixed page.
-- [`visual-qa/vendor/three.min.js`](visual-qa/vendor/three.min.js) — local Three.js r128 (MIT).
-- [`visual-qa/round1.png`](visual-qa/round1.png), [`visual-qa/round2.png`](visual-qa/round2.png) — Playwright screenshots (1440×900).
-- [`visual-qa/round1-shot.json`](visual-qa/round1-shot.json), [`visual-qa/round2-shot.json`](visual-qa/round2-shot.json) — Playwright state, console and page-error logs.
-- [`visual-qa/round1-vision.json`](visual-qa/round1-vision.json), [`visual-qa/round2-vision.json`](visual-qa/round2-vision.json) — raw vision responses and usage/timing.
-- [`visual-qa/results.json`](visual-qa/results.json) — aggregated loop metrics and round summaries.
-- [`scripts/swift/visual_qa_eval.py`](scripts/swift/visual_qa_eval.py) — OpenAI-compatible image evaluation client (base64 data URL, streaming usage capture).
+- [`visual-qa/round1.html`](../visual-qa/round1.html) — Round 1 single page.
+- [`visual-qa/round2.html`](../visual-qa/round2.html) — Round 2 fixed page.
+- [`visual-qa/vendor/three.min.js`](../visual-qa/vendor/three.min.js) — local Three.js r128 (MIT).
+- [`visual-qa/round1.png`](../visual-qa/round1.png), [`visual-qa/round2.png`](../visual-qa/round2.png) — Playwright screenshots (1440×900).
+- [`visual-qa/round1-shot.json`](../visual-qa/round1-shot.json), [`visual-qa/round2-shot.json`](../visual-qa/round2-shot.json) — Playwright state, console and page-error logs.
+- [`visual-qa/round1-vision.json`](../visual-qa/round1-vision.json), [`visual-qa/round2-vision.json`](../visual-qa/round2-vision.json) — raw vision responses and usage/timing.
+- [`visual-qa/results.json`](../visual-qa/results.json) — aggregated loop metrics and round summaries.
+- [`scripts/swift/visual_qa_eval.py`](../scripts/swift/visual_qa_eval.py) — OpenAI-compatible image evaluation client (base64 data URL, streaming usage capture).
 - Local/gitignored: Playwright harness at `C:\Users\MSI\AppData\Local\Temp\opencode\visual-qa-harness\shot.mjs`, server logs under `logs/swift/swift-mtp-262k-visualqa-*`, console logs `logs/swift/visual-qa-round*-vision-console.log`.
 
 ## Reproduction

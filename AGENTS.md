@@ -70,38 +70,47 @@ yourself, and state which machine state a measurement came from.
 
 ## Repository layout / where to look first
 
-- `README.md` — main audit summary, historic baselines, T1–T6 update (at top).
-  `REPORT.md`, `COMPARISONS.md`, `PROFILES.md`,
-  `MTP-AND-BASALT-2026-12-08.md` hold baseline material.
-- `T1-*.md` … `T6-*.md` — follow-up audit reports (llama.cpp b13029 vs
-  b13400, DFlash2 in llama.cpp, Strata 0.1.83 re-baseline, Strata DFlash2 vs
-  MTP, GSQ-RCO Q4_K_S/Q3_K_XXS, Basalt v0.3.3 vs v0.3.12).
-- `ADDITIONAL-TESTING-2026-12-17.md` — upstream snapshot and backlog T1–T12
-  (T1–T6 done; T7–T12 open).
-- `SWIFT-BENCHMARK-2026-12.md` — Swift vs base Qwen4 multi-agent benchmark
-  (Tests A–E, best per-use-case recommendations, caveats).
-- `VISUAL-QA-2026-12.md` — 2-round autonomous visual QA loop (Three.js page,
+- `README.md` - main audit summary, historic baselines, T1-T6 update, live
+  2026-12-20 validation, quick links and repository map.
+- `docs/full-audit.md`, `docs/comparisons.md`, `docs/profiles.md`,
+  `docs/mtp-and-basalt.md` - baseline material (moved from root; history kept
+  via `git mv`).
+- `docs/engines/llama-ab.md`, `dflash-ab.md`, `strata-rebaseline.md`,
+  `strata-dflash2.md`, `gsq-rco.md`, `basalt-rtx40.md` - T1-T6 follow-up
+  reports; `docs/engines/comparison-matrix.md` cross-engine matrix;
+  `docs/engines/strata-bringup.md` Strata/Qwen4 setup playbook.
+- `docs/additional-testing.md` - upstream snapshot and backlog T1-T12
+  (T1-T6 done; T7-T12 open).
+- `docs/swift-benchmark.md` - Swift vs base Qwen4 multi-agent benchmark
+  (Tests A-E, best per-use-case recommendations, caveats).
+- `docs/visual-qa.md` - 2-round autonomous visual QA loop (Three.js page,
   Playwright screenshots, local vision evaluation, metrics).
-- `results/` — raw per-run/aggregate JSON (263+ files); `results/swift-2026-12/`
-  holds Swift/base benchmark JSON and CSV (`strata-0.1.83-dflash2-*`,
-  `swift-gsq-rco-iq3_s-mtp-*`). Never overwrite/delete old results; add new
-  timestamped descriptive files.
-- `scripts/` — baseline benchmark clients/helpers (`bench-strata.py`,
-  `real-test.py`, `t5-reasoning.py`, `sample-resources.ps1`, etc.).
-- `scripts/swift/` — new Swift suite: `bench_swift_suite.py` (Tests A–E),
+- `patches/README.md` - patch conventions/index (no local patches stored;
+  prebuilt/vendor binaries and stock setup were used).
+- `LICENSE` - MIT for scripts/patches; CC BY 4.0 for reports/measurement data.
+- `results/` - raw per-run/aggregate JSON (existing files untouched);
+  `results/swift-2026-12/` holds Swift/base benchmark JSON and CSV;
+  `results/qwen4-2026-12/` holds live 2026-12-20 harness outputs (eval,
+  calibrated sweep, copied Swift launch/engine/server logs).
+- `scripts/` - benchmark clients/helpers plus portable config
+  (`config.example.json`, `config-resolve.ps1`; copy example to
+  `config.local.json`, gitignored) and unified harnesses
+  (`run_cross_engine_eval.py`, `run_context_sweep.py`).
+- `scripts/swift/` - Swift suite: `bench_swift_suite.py` (Tests A-E),
   `start_strata_swift.ps1` (Swift MTP), `start_strata_dflash2.ps1` (base
   UD-IQ4_XS + DFlash2), `visual_qa_eval.py` (image QA client).
-- `visual-qa/` — `round1.html`, `round2.html`, `vendor/three.min.js` (r128),
+- `scripts/run_*` / `strata-*.ps1` root launchers delegate to
+  `scripts/launch-profile.ps1` / `scripts/strata-profile.ps1`; dry run by
+  default; `-Run` starts. Config resolution: CLI > env > local config > error.
+- `visual-qa/` - `round1.html`, `round2.html`, `vendor/three.min.js` (r128),
   `round1.png`/`round2.png`, vision/shot JSONs, `results.json`.
-- `logs/swift/` (gitignored) — generated configs, server/engine logs, PID files,
-  install log, console logs.
-- Root `run-*.ps1` / `strata-*.ps1` — user-facing baseline launchers; all are
-  **dry run by default** and start only with `-Run`.
-- `llama-server-help.txt`, `model-meta.json` — raw evidence.
+- `assets/vision-test.png` - vision QA image (moved from root).
+- `logs/` (gitignored) - generated configs, server/engine logs, PID files.
+- `llama-server-help.txt`, `model-meta.json` - raw evidence.
 
 ## Use-case playbook and current recommendations
 
-Measured data lives in `SWIFT-BENCHMARK-2026-12.md`, `VISUAL-QA-2026-12.md`,
+Measured data lives in `docs/swift-benchmark.md`, `docs/visual-qa.md`,
 and `results/swift-2026-12/`. This is the decision guide for future sessions.
 
 | Use case | Recommended stack / model | OpenCode option / variant | Key settings | Measured evidence | Caveats |
@@ -226,6 +235,28 @@ and `results/swift-2026-12/`. This is the decision guide for future sessions.
 - Long downloads/starts/benchmarks can exceed the foreground timeout: run them
   in the background and wait for the completion notification; do not poll
   output files or sleep in a loop.
+
+## Live validation 2026-12-20 (new harnesses)
+
+- Portable config: `scripts/config.example.json` -> `scripts/config.local.json`
+  (gitignored); `scripts/config-resolve.ps1` used by
+  `launch-profile.ps1`, `strata-profile.ps1`, and both
+  `scripts/swift/start_strata_*.ps1`. CLI > env > config > error.
+- Swift MTP server (`qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`, port 18099,
+  262,144 ctx) live eval all checks pass; decode 322.5/331.9/331.2 tok/s
+  (3x1024); identity "I am Qwen, a large language model developed by Alibaba
+  Group."; raw `results/qwen4-2026-12/strata-swift/`.
+- Calibrated full sweep 4K-256K: 7/7 OK, 3-depth needle all pass, cold
+  cache_n=0; actual prompts 2,034/14,313/30,116/60,316/120,549/180,905/241,211;
+  filled-context decode 327.3/319.1/320.1/311.5/279.2/275.5/268.1 tok/s;
+  warm TTFT 13.73/1.98/1.81/1.75/1.81/4.28/17.20 s; VRAM peak 18,195/5,944 MiB;
+  cold prefill 4,873.0/8,282.0/2,239.0/8,529.6/7,990.4/7,502.3/7,140.1 tok/s
+  (4K/32K outliers recorded verbatim). Failed calibration attempt retained at
+  `context-sweep-20261220-014855.json` (fixed by unique nonce + persistent
+  fallback correction in `run_context_sweep.py`); successful run
+  `context-sweep-20261220-015134.json`.
+- Server stopped after validation (port 18099 clear, port 18097 clear,
+  port 18098 clear); no Qwen4 server left running.
 
 ## Context standard for all testing (updated 2026-12-19)
 
@@ -365,8 +396,8 @@ reporting rule:
 
 - Start by reading this file and the relevant report/raw JSON; check
   `git status --short`, current endpoint(s), and `nvidia-smi` instead of
-  re-discovering the stack. Reuse `SWIFT-BENCHMARK-2026-12.md`,
-  `VISUAL-QA-2026-12.md`, `results/`, and existing scripts before writing new
+  re-discovering the stack. Reuse `docs/swift-benchmark.md`,
+  `docs/visual-qa.md`, `results/`, and existing scripts before writing new
   code. Do not re-run benchmarks unless the task asks.
 - Prefer new timestamped files/directories over overwriting old artifacts; keep
   existing launchers/results intact unless explicitly asked.

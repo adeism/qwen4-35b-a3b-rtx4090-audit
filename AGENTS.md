@@ -132,6 +132,12 @@ table, link, artifact path, and caveat. Use English number formatting in prose
 
 - Branch: `main`. Remote: `origin`
   (`https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit.git`).
+- **Always use the GitHub account `adeism` for this repo.** A repo-local
+  credential helper (`.git/gh-adeism-credential.ps1`, wired through the
+  repo-local `credential.https://github.com.helper` config) requests a token
+  with `gh auth token --user adeism`. This keeps pushes authenticated as
+  `adeism` even when the global active `gh` account is different; do not
+  switch or rely on the global active account for this repository.
 - Commit messages in English, concise and descriptive.
 - Do not force-push or rewrite published history.
 - Do not restart/stop the user's unrelated processes or modify VRAM/system

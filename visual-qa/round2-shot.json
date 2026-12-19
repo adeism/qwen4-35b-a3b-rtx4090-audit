@@ -1,0 +1,39 @@
+{
+  "url": "file:///D:/Github/qwen4-35b-a3b-rtx4090-audit/visual-qa/round2.html",
+  "elapsed_ms": 8916,
+  "state": {
+    "ready": true,
+    "podU": 0.6949219535313814,
+    "gatesPassed": 6,
+    "audioOn": true,
+    "audioError": null,
+    "gateText": "06 / 08",
+    "foleyState": "LIVE",
+    "audioLabel": "Foley loop live",
+    "errorDisplay": "",
+    "errorText": "",
+    "canvas": {
+      "w": 1440,
+      "h": 900
+    }
+  },
+  "logs": [
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5e5c00627e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5e5c00627e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5e5c00627e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x5e5c00627e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "pageErrors": []
+}

@@ -41,10 +41,10 @@ New-Item -ItemType Directory -Force -Path $Slots, $LogDir, $ResDir | Out-Null
 
 # name, quant, kv, ctx, fill tokens, ubatch, moe cache MiB (Q4_K_XL only)
 # ubatch 1024 for IQ4_XS: at 2048 the model leaves ~300 MiB free at 128K and
-# prefill falls from 7.083 to 2.390 tok/s. Q4_K_XL is the opposite (experts are
+# prefill falls from 7,083 to 2,390 tok/s. Q4_K_XL is the opposite (experts are
 # in host, so the extra compute buffer is absorbed by the moe-cache).
 # moe cache: with --cpu-moe, '--moe-cache-mib auto' allocates NOTHING (measured:
-# 13.902 MiB left idle, no "MoE cache size" line). Explicit values below.
+# 13,902 MiB left idle, no "MoE cache size" line). Explicit values below.
 $Configs = @(
     @{ Name = 'code-64k';   Quant = 'iq4xs'; KV = 'q8_0'; Ctx = 65536;  Fill = 56000;  Ub = 1024; Moe = 0 },
     @{ Name = 'code-96k';   Quant = 'iq4xs'; KV = 'q8_0'; Ctx = 98304;  Fill = 88000;  Ub = 1024; Moe = 0 },

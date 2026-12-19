@@ -50,7 +50,7 @@ def main():
             print(f'| {name} | — | — | — | — | — | — | — |')
             continue
         parts = name.split('-')
-        ctx = '131.072' if parts[0] == 's128' else '262.144'
+        ctx = '131,072' if parts[0] == 's128' else '262,144'
         model = 'IQ4_XS' if parts[1] == 'iq4' else 'Q4_K_XL'
         kv = parts[2]
         mtp = 'on' if name.endswith('mtpon') else 'off'

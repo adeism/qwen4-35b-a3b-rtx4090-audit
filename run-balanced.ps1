@@ -1,29 +1,29 @@
 # ============================================================================
-#  run-balanced.ps1 - titik seimbang, 256K, engine llama.cpp
+#  run-balanced.ps1 - balanced point, 256K, llama.cpp engine
 #
-#  RIWAYAT: versi pertama profil ini memakai UD-IQ4_XS dan GAGAL. Pada 256K,
-#  IQ4_XS harus resident penuh (19,2 GB) + KV 3,4 GB + compute, sehingga sisa
-#  VRAM hanya ~456 MiB dan prefill runtuh ke 277-320 tok/s.
+#  HISTORY: the first version of this profile used UD-IQ4_XS and FAILED. At
+#  256K, IQ4_XS must be fully resident (19.2 GB) + KV 3.4 GB + compute, leaving
+#  only ~456 MiB VRAM and prefill collapsed to 277-320 tok/s.
 #
-#  Versi ini memakai UD-Q4_K_XL dengan expert di host RAM:
+#  This version uses UD-Q4_K_XL with experts in host RAM:
 #
-#      --cpu-moe                 expert -> pinned host RAM (CUDA_Host)
-#      --moe-cache-mib 11000     cache expert di VRAM (WAJIB eksplisit!)
+#      --cpu-moe                 experts -> pinned host RAM (CUDA_Host)
+#      --moe-cache-mib 11000     expert cache in VRAM (MUST be explicit!)
 #
-#  Kenapa eksplisit: dengan --cpu-moe, '--moe-cache-mib auto' mengalokasikan
-#  cache NOL. Terukur: hanya 7.096 MiB terpakai, 13.902 MiB VRAM menganggur,
-#  decode 54,7 tok/s. Setelah eksplisit, cache jadi 11.995 MiB (57% expert
-#  resident) dan decode 128K naik 43,4 -> 89,1 tok/s.
+#  Why explicit: with --cpu-moe, '--moe-cache-mib auto' allocates ZERO cache.
+#  Measured: only 7,096 MiB used, 13,902 MiB VRAM idle, decode 54.7 tok/s.
+#  After making it explicit, cache becomes 11,995 MiB (57% experts resident)
+#  and 128K decode rises 43.4 -> 89.1 tok/s.
 #
-#  Terukur di mesin ini (248.041 token terisi):
-#      prefill 1.754 tok/s | decode 61,3 tok/s | VRAM 23.167 MiB
+#  Measured on this machine (248,041 tokens filled):
+#      prefill 1,754 tok/s | decode 61.3 tok/s | VRAM 23,167 MiB
 #
-#  Catatan: prefill Q4_K_XL hanya ~1.750 tok/s karena expert lewat PCIe.
-#  Kalau prefill lebih penting daripada kualitas Q4_K_XL, pakai Strata:
+#  Note: Q4_K_XL prefill is only ~1,750 tok/s because experts go over PCIe.
+#  If prefill matters more than Q4_K_XL quality, use Strata:
 #      .\strata-balanced.ps1
-#  yang mengukur 6.250 tok/s prefill / 110,3 tok/s decode pada 233.814 token.
+#  which measured 6,250 tok/s prefill / 110.3 tok/s decode at 233,814 tokens.
 #
-#  Dry run default. Tambahkan -Run untuk benar-benar menyalakan server.
+#  Dry run by default. Add -Run to actually start the server.
 # ============================================================================
 $ErrorActionPreference = 'Stop'
 

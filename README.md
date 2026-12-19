@@ -4,6 +4,9 @@ An audit of Qwen4-35B-A3B (hybrid SSM + sparse-attention MoE, 41 blocks,
 1M native context) on a single 24 GB card, comparing **llama.cpp b12966**
 against **Strata q4-lite 0.1.74**. Every number here was measured on the
 machine below. Where something could not be proven, it is marked as such.
+The 2026-12-17/19 follow-up (T1–T6) extends the audit to llama.cpp v1.2.0
+(b13400), Strata 0.2.33 (main engine 0.1.83, GSQ-RCO quants, DFlash2), and
+Basalt-RTX40 v0.3.12 — see "2026-12-17/19 update — T1–T6" below.
 
 **Hardware:** RTX 4090 24,564 MiB (driver 616.92) · i9-13900K 24C/32T ·
 4×32 GB Corsair CMK64GX5M2B5200C40, DDR5-5200, 2 DIMMs per channel
@@ -22,6 +25,7 @@ the Intel UHD 770 iGPU**, so the RTX carries no desktop
 | 256K | **Pass with the right placement** — 248,041 tokens (llama.cpp), 233,816 (Strata) |
 | 512K | **Not pursued** — outside Qwen's own envelope (262,144 reasoning + 131,072 answer) |
 | Best measured | **7,538 tok/s prefill** (llama.cpp 64K), **262.2 tok/s decode** (Strata, vision on, 128K); 286.8 at 32K with MTP n-max 4 |
+| Follow-up T1–T6 (2026-12-17/19) | **Complete** — see the summary section below; includes Strata DFlash2 **263.0 tok/s** decode @128K, GSQ-RCO-Q4_K_S **242.7** decode @120K, and Basalt v0.3.12 **221.3 / 200.3** @120K / 233K |
 
 The short version: on 24 GB the quant decides everything. `UD-IQ4_XS` keeps all
 19.2 GB of weights in VRAM. `UD-Q4_K_XL` (33.75 GiB) cannot, and where the
@@ -296,7 +300,9 @@ in the per-buffer breakdown of the server logs.
 | Read a codebase, 64K–256K | `.\run-codebase.ps1 -Kb 128 -Run` |
 | llama.cpp daily 128K | `.\run-speed.ps1 -Run` |
 
-Default coding profile on this machine (2026-12-07): `qwen4-q4kxl-262k` = Q4_K_XL, 262K, vision, effort `high`, thinking capped at 8,192 tokens; chat: `qwen4-iq4xs-262k` with effort `off`.`n`nAll launchers are **dry-run by default**: they print the exact command and
+Default coding profile on this machine (2026-12-07): `qwen4-q4kxl-262k` = Q4_K_XL, 262K, vision, effort `high`, thinking capped at 8,192 tokens; chat: `qwen4-iq4xs-262k` with effort `off`.
+
+All launchers are **dry-run by default**: they print the exact command and
 exit. Add `-Run` to start. They refuse to start when the port is busy.
 
 Full configuration guide: **[PROFILES.md](PROFILES.md)**
@@ -311,7 +317,9 @@ Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISON
 * **Quality beyond retrieval** — one needle test at 256K plus the six-problem
   reasoning A/B above; still no scored codebase benchmark. The quant-quality
   claims come from upstream KLD tables.
-* **Basalt on other packs or contexts** — one NVFP4 pack, one day, thinking off;\n  the engine and the quant differ from the Strata rows at the same time.\n* **Expert count and attention scale** — the architecture has 256 experts with 8
+* **Basalt on other packs or contexts** — one NVFP4 pack, one day, thinking off;
+  the engine and the quant differ from the Strata rows at the same time.
+* **Expert count and attention scale** — the architecture has 256 experts with 8
   active and a sparse indexer (`top_k 2048`), but neither llama.cpp nor Strata
   exposes a knob to change them; the video-style "8 -> 16 experts" and "8x
   attention" tweaks could not be tested here.
@@ -336,12 +344,53 @@ Cross-read comparison tables and the test backlog: **[COMPARISONS.md](COMPARISON
 ```
 run-*.ps1, strata-*.ps1   launchers (llama.cpp and Strata profiles)
 scripts/                  benchmark clients, resource sampler, GGUF reader,
-                          VRAM estimator, preset drivers
-results/                  raw JSON for every run in this document
+                          VRAM estimator, preset drivers (incl. T1-T6 scripts)
+results/                  raw JSON for every run in this document and T1-T6
+T1-...md ... T6-...md     T1-T6 audit reports (2026-12-17/19)
+ADDITIONAL-TESTING-2026-12-17.md  upstream snapshot + backlog T1-T12
+AGENTS.md                 repo conventions, verification and language rules
+logs/                     local server/engine logs (gitignored)
 COMPARISONS.md            cross-read tables (quant, engine, spec type) and backlog
 llama-server-help.txt     the actual --help of the installed build
 model-meta.json           parsed GGUF metadata
 ```
+
+---
+
+## 2026-12-17/19 update — T1–T6
+
+Same machine, same prompt builder and protocol throughout: one 368-token
+sample per cell unless noted, temperature 1.0 for llama.cpp throughput arms,
+5% noise threshold, engine-log cross-checks. Full reports are linked below;
+the upstream snapshot and remaining backlog (T7–T12) are in
+[ADDITIONAL-TESTING-2026-12-17.md](ADDITIONAL-TESTING-2026-12-17.md).
+
+| Test | What was compared | Key measured result | Report |
+|---|---|---|---|
+| T1 | llama.cpp b13029 (Unsloth) vs b13400/v1.2.0 (upstream prebuilt), IQ4_XS 32K/128K n-max 2/3/4 + Q4_K_XL `--cpu-moe` | IQ4_XS **prefill +11–24%** (7/7 arms), MTP **decode −4–19%** (7/7 arms) on b13400; Q4_K_XL `--cpu-moe` **prefill −55%** (2,402 → 1,081 tok/s @32K). `--load-mode` hypothesis not proven: `none` still default, `dio` ≈ `none`, `auto` worst. **`--moe-cache-mib auto` rejected** by b13400 (`invalid stoi argument`). Keep b13029 as default. | [T1](T1-LLAMA-AB-2026-12-17.md) |
+| T2 | DFlash2 GGUF (`draft-dflash`) vs MTP in llama.cpp, both builds | **DFlash2 loses in every equivalent cell**: 32K b13029 151.8 vs 251.1, b13400 185.5 vs 216.4; 128K b13029 mean 147.7 vs 219.8 (one non-reproduced 288.9 outlier), b13400 123.9 vs 204.0. Q4_K_M no better; greedy output byte-identical (404/404 chars). Backlog #4 closed as tested/rejected. | [T2](T2-DFLASH-AB-2026-12-17.md) |
+| T3 | Strata 0.2.27/q4-lite 0.1.74 → 0.2.33/main engine 0.1.83 re-baseline (IQ4_XS & Q4_K_XL, 128K/256K) | IQ4_XS **prefill +11–15%**, decode −4–16%; Q4_K_XL prefill −19–25%, decode −9–11%; **VRAM +0.7–1.4 GB**. q4_0 and fp16 KV still not winners. Engine 0.1.74 remains installed (`strata components use 0.1.74` to revert). Missing `C:\StrataModels` packs/tokenizer were regenerated before testing. | [T3](T3-STRATA-REBASELINE-2026-12-17.md) |
+| T4 | Strata 0.1.83 DFlash2 vs MTP, IQ4_XS, 128K/256K, 2 passes × 3 runs per cell/arm | **128K decode 263.0 vs 218.6 (+20.3%)**, prefill 8,219 vs 7,861 (+4.6%, noise), VRAM 23,381 vs 23,922 MiB. **256K decode 238.4 vs 222.1 (+7.3%)** across all runs; full 368-token subset +4.9%, at the noise threshold), prefill on par, VRAM 23,564 vs 23,892 MiB. Log confirms no MTP fallback; greedy answers byte-identical incl. 4/4 needle. | [T4](T4-STRATA-DFLASH2-2026-12-19.md) |
+| T5 | GSQ-RCO-Q4_K_S and Q3_K_XXS on Strata 0.2.33/0.1.83, 16K/120K/233K prose, six-problem, needle | **Q4_K_S all 10,240 experts resident** (22.8 GB): 120K **7,455 / 242.7**, 233K **6,872 / 222.2** — prefill −5–7%, decode +2–5% vs IQ4_XS, quality near Q4_K_XL (upstream KLD 0.021 vs 0.053). Six-problem high/xhigh 6/6; needle 4/4 at 120K & 233K. **Q3_K_XXS**: prefill 4.1–4.7k, decode 248–292, VRAM only 16.7 GB, but weaker quality (off 0/6, high 5/6, xhigh 6/6). Upstream 406 tok/s claim did not reproduce on prose (262–271), but reasoning hit 368–375 / 421–458. | [T5](T5-GSQ-RCO-2026-12-17.md) |
+| T6 | Basalt-RTX40 v0.3.3 vs v0.3.12 fair A/B on the same RadixArk NVFP4 pack, 120K/233K | **120K decode 221.3 vs 193.4 (+14.4%)**, prefill 10,758 vs 9,394 (+14.5%); **233K decode 200.3 vs 167.1 (+19.9%)**, prefill 10,577 vs 9,608 (+10.1%). All v0.3.12 runs above all v0.3.3 runs; acceptance 59.5% vs 53.1% / 59.6% vs 56.0% with fewer drafts offered; VRAM ~same (~23.7 GiB); six-problem none 5/6, high 6/6 on both; MTP active on both. Old 241/186 and 183.9/155.9 baselines used different methods/packs and are not direct A/B comparators. Idle VRAM 1,636 MiB (final check 1,758). | [T6](T6-BASALT-2026-12-19.md) |
+
+### Practical takeaways from T1–T6
+
+* **llama.cpp:** stay on Unsloth b13029 for the daily/quality profiles; b13400
+  is only attractive for prefill-dominated IQ4_XS workloads, and any launcher
+  must pass an explicit `--moe-cache-mib` value. DFlash2 is not a replacement
+  for MTP in llama.cpp.
+* **Strata:** on engine 0.1.83 DFlash2 is the decode winner at 128K (and on par
+  to slightly faster at 256K with lower VRAM) for IQ4_XS; GSQ-RCO-Q4_K_S is a
+  strong quality alternative with all experts resident, and Q3_K_XXS trades
+  prefill and quality for large VRAM headroom. Q4_K_XL lost prefill on 0.1.83.
+* **Basalt:** v0.3.12 is a clear win over v0.3.3 on the same RadixArk NVFP4
+  pack at both context sizes; wait for load to finish (VRAM ≥ 15 GB), use a
+  unique nonce, and do not compare against the older mixed-method baseline.
+* **Still open:** T7–T12 in
+  [ADDITIONAL-TESTING-2026-12-17.md](ADDITIONAL-TESTING-2026-12-17.md)
+  (`ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency,
+  512K feasibility).
 
 ---
 

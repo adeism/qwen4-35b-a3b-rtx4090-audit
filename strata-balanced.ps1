@@ -1,21 +1,21 @@
 # ============================================================================
-#  strata-balanced.ps1 - titik seimbang
+#  strata-balanced.ps1 - balanced point
 #
-#  UD-IQ4_XS, 262.144 konteks, KV int8, MTP on, effort high (default model).
+#  UD-IQ4_XS, 262,144 context, KV int8, MTP on, effort high (model default).
 #
-#  Kenapa 256K: Qwen menyarankan maksimum 262.144 token untuk reasoning, jadi
-#  ini plafon yang masih sesuai desain model.
+#  Why 256K: Qwen recommends a maximum of 262,144 tokens for reasoning, so this
+#  is the ceiling that still matches the model design.
 #
-#  Peringatan jujur: 256K di 24 GB masih di tepi. Di llama.cpp kombinasi ini
-#  GAGAL (prefill runtuh ke 277-320 tok/s karena sisa VRAM ~456 MiB). Di Strata
-#  anggarannya lebih lega (IQ4_XS hanya 21,2 GB pada 128K, sisa 2,9 GB), tetapi
-#  256K menambah ~1,7 GB KV sehingga sisa menjadi ~1,2 GB. Karena itu
-#  --vram-reserve-mib dinaikkan ke 1024 dan parallel 1.
+#  Honest warning: 256K on 24 GB is still at the edge. In llama.cpp this
+#  combination FAILS (prefill collapses to 277-320 tok/s because only ~456 MiB
+#  VRAM remains). In Strata the budget is roomier (IQ4_XS only 21.2 GB at
+#  128K, 2.9 GB spare), but 256K adds ~1.7 GB KV so the spare becomes ~1.2 GB.
+#  Therefore --vram-reserve-mib is raised to 1024 and parallel 1.
 #
-#  Kalau start gagal atau decode jatuh di bawah 100 tok/s, turunkan konteks:
-#      .\strata-balanced.ps1 -Run   ->   tambahkan  --context 196608
+#  If start fails or decode falls below 100 tok/s, lower the context:
+#      .\strata-balanced.ps1 -Run   ->   add  --context 196608
 #
-#  Dry run default. Tambahkan -Run untuk benar-benar menjalankan.
+#  Dry run by default. Add -Run to actually run it.
 # ============================================================================
 $ErrorActionPreference = 'Stop'
 

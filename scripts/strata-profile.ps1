@@ -32,8 +32,8 @@ $GgufDirs = @{
 
 # Measured on this box (Strata 0.2.27 / q4-lite 0.1.74, cold prefix,
 # decode from two-point differencing, MTP off):
-#   UD-Q4_K_XL : 24.451 tok -> 6.150 prefill / 188,3 decode ; 91.282 -> 6.657 / 141,5
-#   UD-IQ4_XS  : 24.446 tok -> 5.786 prefill / 228,4 decode
+#   UD-Q4_K_XL : 24,451 tok -> 6,150 prefill / 188.3 decode ; 91,282 -> 6,657 / 141.5
+#   UD-IQ4_XS  : 24,446 tok -> 5,786 prefill / 228.4 decode
 # 2026-12-07: display moved to the Intel iGPU and RAM runs at 5200 MT/s, so the
 # RTX no longer carries the desktop. All presets now reserve 512 MiB, and the
 # serving config should carry --kv-resident 65536 (see scripts/tune-serving-config.ps1:
@@ -44,19 +44,19 @@ $Profiles = @{
         Model   = 'UD-IQ4_XS';  Context = 131072; KV = 'int8'
         Ple     = 'q4';         Effort  = 'off';  Mtp = 'on'
         Reserve = 512;          Parallel = 2
-        Why     = 'quant terkecil yang utuh di VRAM + thinking off + MTP'
+        Why     = 'smallest fully VRAM-resident quant + thinking off + MTP'
     }
     balanced = @{
         Model   = 'UD-IQ4_XS';  Context = 262144; KV = 'int8'
         Ple     = 'q4';         Effort  = 'high'; Mtp = 'on'
         Reserve = 512;          Parallel = 1
-        Why     = '256K sesuai budget reasoning Qwen + thinking default'
+        Why     = '256K within Qwen reasoning budget + default thinking'
     }
     quality = @{
         Model   = 'UD-Q4_K_XL'; Context = 262144; KV = 'int8'
         Ple     = 'q4';         Effort  = 'xhigh'; Mtp = 'on'
         Reserve = 512;          Parallel = 1
-        Why     = '256K terbukti muat (233.809 token): 4.7k prefill / 153 tok/s'
+        Why     = '256K proven to fit (233,809 tokens): 4.7k prefill / 153 tok/s'
     }
 }
 

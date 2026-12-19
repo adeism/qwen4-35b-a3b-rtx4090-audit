@@ -1,36 +1,36 @@
 # ============================================================================
-#  run-speed.ps1 - profil KECEPATAN MAKSIMAL (128K, single stream)
+#  run-speed.ps1 - MAXIMUM SPEED profile (128K, single stream)
 #
-#  Dasarnya: di RTX 4090, quant yang bobotnya MUAT di VRAM jauh lebih cepat
-#  daripada yang expert-nya harus lewat PCIe.
-#      UD-Q4_K_XL  : 2.324 MiB di GPU + 20.673 MiB expert di host  -> 77 tok/s
-#      UD-IQ4_XS   : 19.222 MiB SEMUA di GPU                       -> 119 tok/s
-#  Karena itu profil tercepat memakai IQ4_XS, bukan quant terbesar.
+#  The basis: on an RTX 4090, a quant whose weights FIT in VRAM is far faster
+#  than one whose experts must cross PCIe.
+#      UD-Q4_K_XL  : 2,324 MiB on GPU + 20,673 MiB experts on host  -> 77 tok/s
+#      UD-IQ4_XS   : 19,222 MiB ALL on GPU                         -> 119 tok/s
+#  So the fastest profile uses IQ4_XS, not the largest quant.
 #
-#  Terukur di mesin ini lewat chat API asli (110.056 token, MTP draft-mtp):
-#      prefill 7.083 tok/s | decode 145,0 tok/s | 79 token jawaban
-#      acceptance MTP 0,800 (pos-0 1,000, pos-1 0,600)
-#      uji isi dokumen: 4/4 fakta benar, termasuk urutan kemunculannya
+#  Measured on this machine via the real chat API (110,056 tokens, MTP draft-mtp):
+#      prefill 7,083 tok/s | decode 145.0 tok/s | 79 output tokens
+#      MTP acceptance 0.800 (pos-0 1.000, pos-1 0.600)
+#      document content test: 4/4 facts correct, including order of appearance
 #
-#  Yang membuatnya cepat:
-#    - IQ4_XS  : seluruh bobot resident di VRAM, nol expert streaming
-#    - ubatch 1024 : compute buffer hanya 850 MiB. ubatch 2048 menaikkannya ke
-#                ~1.590 MiB dan menyisakan <400 MiB VRAM -> prefill bisa runtuh
-#    - -ot per_layer_token_embd=CPU : engram eksplisit di CPU, tidak rebutan VRAM
-#    - q8_0 KV : 128K hanya 1,7 GB, setengah dari f16
-#    - MTP n-max 3 : 128K terukur 251,6 tok/s (n2: 212,0; n4: 260,2), VRAM sama
-#                dengan n-max 2
-#    - load-mode none : expert/host buffer jadi pinned CUDA_Host, bukan
-#                pageable CPU_Mapped (terukur 61,3 -> 75,8 tok/s)
+#  What makes it fast:
+#    - IQ4_XS  : all weights resident in VRAM, zero expert streaming
+#    - ubatch 1024 : compute buffer only 850 MiB. ubatch 2048 raises it to
+#                ~1,590 MiB and leaves <400 MiB VRAM -> prefill can collapse
+#    - -ot per_layer_token_embd=CPU : explicit engram on CPU, no VRAM contention
+#    - q8_0 KV : 128K only 1.7 GB, half of f16
+#    - MTP n-max 3 : 128K measured 251.6 tok/s (n2: 212.0; n4: 260.2), same VRAM
+#                as n-max 2
+#    - load-mode none : expert/host buffers become pinned CUDA_Host instead of
+#                pageable CPU_Mapped (measured 61.3 -> 75.8 tok/s)
 #
-#  Di 128K, --fit menempatkan sendiri dengan benar (19.222 MiB di GPU,
-#  333 MiB di host), jadi -ngl sengaja TIDAK dipaksa supaya proteksi --fit
-#  tetap hidup kalau suatu saat angkanya berubah.
+#  At 128K, --fit places everything correctly by itself (19,222 MiB on GPU,
+#  333 MiB on host), so -ngl is deliberately NOT forced to keep --fit's
+#  protection alive if the numbers ever change.
 #
-#  Trade-off: IQ4_XS sedikit di bawah Q4_K_XL pada KLD/top-1, tetapi
-#  RULER long-context 32K/64K/128K tetap 1.000 (setara Q8_K_XL).
+#  Trade-off: IQ4_XS is slightly below Q4_K_XL on KLD/top-1, but long-context
+#  RULER 32K/64K/128K still reads 1.000 (on par with Q8_K_XL).
 #
-#  Dry run default. Tambahkan -Run untuk benar-benar menyalakan server.
+#  Dry run by default. Add -Run to actually start the server.
 # ============================================================================
 $ErrorActionPreference = 'Stop'
 

@@ -58,27 +58,6 @@ yourself, and state which machine state a measurement came from.
   port 18098; served model id from `/v1/models` is
   `Qwen4-35B-A3B RadixArk NVFP4` (a single loaded Basalt model accepts any
   non-blank model name).
-- **DeepSeek-V4.1-Flash-1214 (tested 2026-12-19; not a daily driver):**
-  `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` `UD-IQ3_XXS` (394.7 GB / 367.63 GiB,
-  7 shards) in `D:\llm-models\DeepSeek-V4.1-Flash-1214-GGUF\UD-IQ3_XXS\`
-  (130.6 GiB free on D: after download). Tested on llama.cpp b13400 with
-  `--load-mode auto --lazy-mode on -ot per_layer_token_embd.weight=CPU -cmoe
-  --moe-cache-mib 8192 --parallel 1 --ctx-size 32768`, port 18097.
-  Measured: **decode 1.32–1.44 tok/s** (mean 1.39, 3×128 tok), **prefill
-  9.61 tok/s @419 tok / 16.84 tok/s @1,488 tok**, six-problem thinking-off
-  3/6, strict JSON valid, code 6/6, short thinking-on probe OK; peak VRAM
-  23,167 MiB, RAM peak **127.7 GiB used / 0.0 avail** during thinking
-  (near-OOM). Engine log: 8,149 MiB MoE cache, 60,952 MiB host experts pinned
-  in RAM, 149.37 GiB direct I/O from NVMe, 150 MiB KV at 32K. Feasibility
-  only; keep Swift + MTP for daily OpenCode. To test another quant, delete the
-  367.63 GiB IQ3_XXS set first (D: cannot hold two). See
-  `DEEPSEEK-V41-FLASH-2026-12.md`, `scripts/deepseek/`,
-  `results/deepseek-2026-12/`, `logs/deepseek/` (gitignored).
-- **CUDA 13 runtime for llama.cpp:** prepend
-  `C:\Users\MSI\.unsloth\studio\unsloth_studio\Lib\site-packages\torch\lib`
-  to PATH (has `cudart64_13.dll`, `cublas64_13.dll`); otherwise b13400 has no
-  CUDA backend and fails with "MoE cache requires a GPU backend". The
-  `scripts/deepseek/` launcher does this automatically.
 - **OpenCode:** CLI/desktop v2.6.4 (desktop `opencode-cli.exe`), user config at
   **`C:\Users\MSI\.config\opencode\opencode.jsonc`** (plus `opencode.json`
   for MCP/plugins). Latest backup before the Swift edit:
@@ -103,9 +82,6 @@ yourself, and state which machine state a measurement came from.
   (Tests A–E, best per-use-case recommendations, caveats).
 - `VISUAL-QA-2026-12.md` — 2-round autonomous visual QA loop (Three.js page,
   Playwright screenshots, local vision evaluation, metrics).
-- `DEEPSEEK-V41-FLASH-2026-12.md` — DeepSeek-V4.1-Flash-1214 `UD-IQ3_XXS`
-  feasibility/speed on 128 GB RAM + RTX 4090 (quant choice, ~1.4 tok/s decode,
-  near-OOM RAM, tuning probes, log evidence).
 - `results/` — raw per-run/aggregate JSON (263+ files); `results/swift-2026-12/`
   holds Swift/base benchmark JSON and CSV (`strata-0.1.83-dflash2-*`,
   `swift-gsq-rco-iq3_s-mtp-*`). Never overwrite/delete old results; add new
@@ -115,13 +91,6 @@ yourself, and state which machine state a measurement came from.
 - `scripts/swift/` — new Swift suite: `bench_swift_suite.py` (Tests A–E),
   `start_strata_swift.ps1` (Swift MTP), `start_strata_dflash2.ps1` (base
   UD-IQ4_XS + DFlash2), `visual_qa_eval.py` (image QA client).
-- `scripts/deepseek/` — DeepSeek-V4.1-Flash test tooling:
-  `start_deepseek_v41.ps1` (llama.cpp b13400, port 18097, dry run by default),
-  `stop_deepseek_v41.ps1`, `bench_deepseek_v41.py` (JSON/CSV/sampler suite).
-- `results/deepseek-2026-12/` — DeepSeek final suite + tuning probe JSON/CSV
-  (`deepseek-v41-iq3xxs-b13400-*`, `deepseek-v41-probe-*`).
-- `logs/deepseek/` (gitignored) — DeepSeek download log, launch JSON, server
-  logs (stderr has the llama.cpp log; stdout is empty).
 - `visual-qa/` — `round1.html`, `round2.html`, `vendor/three.min.js` (r128),
   `round1.png`/`round2.png`, vision/shot JSONs, `results.json`.
 - `logs/swift/` (gitignored) — generated configs, server/engine logs, PID files,

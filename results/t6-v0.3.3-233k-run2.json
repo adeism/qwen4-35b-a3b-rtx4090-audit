@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.3-233k-run2",
+  "engine": "basalt-rtx40 0.3.3",
+  "target_chars": 1200000,
+  "nonce": "t60.3.3233k2265d37fb",
+  "effort": "none",
+  "prompt_tokens": 233824,
+  "completion_tokens": 368,
+  "t_first_token_s": 23.819,
+  "total_s": 25.954,
+  "prefill_tok_s": 9816.9,
+  "decode_tok_s": 171.9,
+  "reasoning_chars": 0,
+  "answer_chars": 2014,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that differ significantly from training workloads or short-inference serving. The primary constraint is memory bandwidth and capacity, specifically the KV cache, which grows linearly with sequence length. When you attempt to"
+}

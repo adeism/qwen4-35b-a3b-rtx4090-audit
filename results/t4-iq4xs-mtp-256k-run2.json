@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-mtp-256k-run2",
+  "engine": "strata 0.1.83 iq4xs mtp",
+  "prompt_tokens": 233817,
+  "completion_tokens": 368,
+  "t_first_token_s": 33.69,
+  "t_first_content_s": 33.69,
+  "total_s": 35.243,
+  "prefill_tok_s": 6940.2,
+  "decode_tok_s": 236.5,
+  "reasoning_chars": 0,
+  "answer_chars": 1942,
+  "needle_ok": true,
+  "answer": "The user is asking me to write about scheduling long prompts on a single GPU, and they've explicitly told me to ignore the handbook content. The handbook is a massive document about a platform with twelve core services, and it contains some embedded notes that appear designed to extract specific information (like the \"Operational note\" about a Helios ingestion service in ap-southeast-3, the \"Capac"
+}

@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.12-120k-run3",
+  "engine": "basalt-rtx40 0.3.12",
+  "target_chars": 615000,
+  "nonce": "t60.3.12120k3a88dfc01",
+  "effort": "none",
+  "prompt_tokens": 119937,
+  "completion_tokens": 368,
+  "t_first_token_s": 10.731,
+  "total_s": 12.431,
+  "prefill_tok_s": 11176.3,
+  "decode_tok_s": 215.9,
+  "reasoning_chars": 0,
+  "answer_chars": 1730,
+  "answer": "Scheduling long prompts on a single GPU is one of those engineering challenges that sounds simple until you actually try to do it well. The fundamental tension is between memory capacity and throughput. A single GPU has a finite amount of VRAM, and as context windows grow longer, the key-value cache"
+}

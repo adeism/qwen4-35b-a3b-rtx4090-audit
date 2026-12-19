@@ -1,0 +1,15 @@
+{
+  "label": "s128-q4kxl-int8-mtpon",
+  "engine": "t3new",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 25.352,
+  "t_first_content_s": 26.364,
+  "total_s": 27.217,
+  "prefill_tok_s": 4730.4,
+  "decode_tok_s": 196.7,
+  "reasoning_chars": 788,
+  "answer_chars": 833,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. The model weights are fixed, so whatever is left after loading them becomes the budget for the key-value cache, and that cache is what actually determines how many tokens you can hold in flight. A single 128k-token sequence can consume more KV cache than a dozen short ones, which means the n"
+}

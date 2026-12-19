@@ -1,0 +1,98 @@
+﻿[
+    {
+        "name":  "s128-iq4-int8-mtpoff",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "off",
+        "prompt_tokens":  119930,
+        "prefill":  7758.0,
+        "decode":  167.3,
+        "vram_mib":  22411,
+        "ok":  true
+    },
+    {
+        "name":  "s128-iq4-int8-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  119929,
+        "prefill":  7724.0,
+        "decode":  226.1,
+        "vram_mib":  23364,
+        "ok":  true
+    },
+    {
+        "name":  "s128-iq4-fp16-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  131072,
+        "kv":  "fp16",
+        "mtp":  "on",
+        "prompt_tokens":  119927,
+        "prefill":  5160.7,
+        "decode":  206.0,
+        "vram_mib":  23608,
+        "ok":  true
+    },
+    {
+        "name":  "s128-q4kxl-int8-mtpon",
+        "model":  "UD-Q4_K_XL",
+        "ctx":  131072,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  119926,
+        "prefill":  4730.4,
+        "decode":  196.7,
+        "vram_mib":  23638,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-int8-mtpoff",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "int8",
+        "mtp":  "off",
+        "prompt_tokens":  233816,
+        "prefill":  7373.4,
+        "decode":  159.2,
+        "vram_mib":  22555,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-int8-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  233818,
+        "prefill":  7140.6,
+        "decode":  218.4,
+        "vram_mib":  23499,
+        "ok":  true
+    },
+    {
+        "name":  "s256-iq4-q4_0-mtpon",
+        "model":  "UD-IQ4_XS",
+        "ctx":  262144,
+        "kv":  "q4_0",
+        "mtp":  "on",
+        "prompt_tokens":  233815,
+        "prefill":  7021.8,
+        "decode":  211.8,
+        "vram_mib":  23183,
+        "ok":  true
+    },
+    {
+        "name":  "s256-q4kxl-int8-mtpon",
+        "model":  "UD-Q4_K_XL",
+        "ctx":  262144,
+        "kv":  "int8",
+        "mtp":  "on",
+        "prompt_tokens":  233813,
+        "prefill":  5350.1,
+        "decode":  172.3,
+        "vram_mib":  23636,
+        "ok":  true
+    }
+]

@@ -1,0 +1,15 @@
+{
+  "label": "t5-128k-120k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q4_K_S 128K cfg",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 16.234,
+  "t_first_content_s": 16.234,
+  "total_s": 17.747,
+  "prefill_tok_s": 7387.3,
+  "decode_tok_s": 242.7,
+  "reasoning_chars": 0,
+  "answer_chars": 2019,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When you're working with a single graphics processing unit, every millisecond of VRAM and every cycle of parallelism becomes a finite resource that must be allocated with surgical precision. The fundamental tension arises from the fact that long prompts—those "
+}

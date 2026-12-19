@@ -1,0 +1,15 @@
+{
+  "label": "t5-128k-16k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q4_K_S 128K cfg",
+  "prompt_tokens": 16453,
+  "completion_tokens": 368,
+  "t_first_token_s": 2.597,
+  "t_first_content_s": 2.597,
+  "total_s": 3.997,
+  "prefill_tok_s": 6335.6,
+  "decode_tok_s": 262.1,
+  "reasoning_chars": 0,
+  "answer_chars": 1946,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration between memory management, batch composition, and latency expectations. When a model must process sequences that stretch into the thousands or tens of thousands of tokens, the KV cache alone can consume the majority of available VRAM, leaving little room for concurrent requests. The first "
+}

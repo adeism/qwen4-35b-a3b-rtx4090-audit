@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-mtp-128k-run1",
+  "engine": "strata 0.1.83 iq4xs mtp",
+  "prompt_tokens": 119930,
+  "completion_tokens": 368,
+  "t_first_token_s": 15.367,
+  "t_first_content_s": 15.367,
+  "total_s": 17.024,
+  "prefill_tok_s": 7804.2,
+  "decode_tok_s": 221.6,
+  "reasoning_chars": 0,
+  "answer_chars": 1962,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency guarantees. When you are working with a single GPU, you are essentially managing a finite and non-negotiable resource pool. The primary constraint is always VRAM. Long prompts, particularly in the context of large language m"
+}

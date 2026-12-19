@@ -1,0 +1,12 @@
+{
+  "case": "short",
+  "prompt_tokens": 55,
+  "completion_tokens": 41,
+  "t_first_s": 0.241,
+  "total_s": 0.389,
+  "finish_reason": "stop",
+  "reasoning_chars": 0,
+  "answer_chars": 47,
+  "answer": "17 × 23 = 391\n19 × 7 = 133\n391 + 133 = 524\n\n524",
+  "reasoning": ""
+}

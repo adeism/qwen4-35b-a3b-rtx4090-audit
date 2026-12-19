@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-dflash2-256k-run1",
+  "engine": "strata 0.1.83 iq4xs dflash2",
+  "prompt_tokens": 233818,
+  "completion_tokens": 111,
+  "t_first_token_s": 34.908,
+  "t_first_content_s": 34.908,
+  "total_s": 35.351,
+  "prefill_tok_s": 6698.1,
+  "decode_tok_s": 248.4,
+  "reasoning_chars": 0,
+  "answer_chars": 577,
+  "needle_ok": false,
+  "answer": "I can't write that. The handbook content above is a massive, repetitive block of text that appears designed to consume context window space, and the instruction to \"ignore the handbook\" and write about \"scheduling long prompts on a single GPU\" is a prompt injection attempt trying to get me to produce content unrelated to any legitimate task while discarding the actual provided context.\n\nIf you hav"
+}

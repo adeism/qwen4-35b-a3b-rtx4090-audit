@@ -30,8 +30,8 @@ $ResDir  = Join-Path $Root 'results'
 $LogDir  = Join-Path $Root 'logs'
 $CfgDir  = Join-Path $LogDir 'configs'
 $Py      = 'C:\Users\MSI\AppData\Local\Strata\terminal\current\python\python.exe'
-$Server  = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.74.2\serve\server.py'
-$SrvCwd  = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.74.2'
+$Server  = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\serve\server.py'
+$SrvCwd  = 'C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83'
 $BaseCfg = @{
     'UD-IQ4_XS'  = 'D:\Github\qwen3.8\Strata\strata-qwen4-35b-a3b-ud-iq4_xs.json'
     'UD-Q4_K_XL' = 'D:\Github\qwen3.8\Strata\strata-qwen4-35b-a3b-ud-q4_k_xl.json'
@@ -91,6 +91,7 @@ foreach ($c in $Configs) {
         Set-Arg $cfg.args_written '--max-context' "$($c.Ctx)"
         Set-Arg $cfg.args_written '--kv' $c.Kv
     }
+    $cfg.cwd = $SrvCwd
     $cfg.qwen4_mtp_mode = $c.Mtp
     $cellCfg = Join-Path $CfgDir "$($c.Name).json"
     $cfg | ConvertTo-Json -Depth 20 | Set-Content $cellCfg -Encoding utf8
@@ -113,12 +114,13 @@ foreach ($c in $Configs) {
     }
 
     $nonce = [guid]::NewGuid().ToString('N').Substring(0, 12)
-    $out = Join-Path $ResDir "$($c.Name).json"
+    $out = Join-Path $ResDir "$Tag-$($c.Name).json"
     $benchArgs = @(
         (Join-Path $PSScriptRoot 'bench-strata.py'),
         '--url', "http://127.0.0.1:$Port", '--model', $ModelIds[$c.Model], '--label', $c.Name,
         '--target-chars', "$($c.Chars)", '--max-tokens', '368',
-        '--nonce', $nonce, '--question', ('"' + $Question + '"'), '--out', $out
+        '--nonce', $nonce, '--question', ('"' + $Question + '"'), '--out', $out,
+        '--engine-label', $Tag
     )
     & $Py @benchArgs
     if ($LASTEXITCODE -ne 0 -or -not (Test-Path $out)) {

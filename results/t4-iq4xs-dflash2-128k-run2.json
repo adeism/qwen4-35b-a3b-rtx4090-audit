@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-dflash2-128k-run2",
+  "engine": "strata 0.1.83 iq4xs dflash2",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.643,
+  "t_first_content_s": 14.643,
+  "total_s": 16.007,
+  "prefill_tok_s": 8189.8,
+  "decode_tok_s": 269.1,
+  "reasoning_chars": 0,
+  "answer_chars": 1950,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interlocking challenges that demand careful attention to memory management, batching strategy, and latency tradeoffs. When a prompt stretches into the thousands or tens of thousands of tokens, the key-value cache consumed during inference grows linearly with sequence length, and on a single GPU with finite VRAM, this becomes the dominant co"
+}

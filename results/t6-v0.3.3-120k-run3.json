@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.3-120k-run3",
+  "engine": "basalt-rtx40 0.3.3",
+  "target_chars": 615000,
+  "nonce": "t60.3.3120k355f8d743",
+  "effort": "none",
+  "prompt_tokens": 119937,
+  "completion_tokens": 368,
+  "t_first_token_s": 12.176,
+  "total_s": 14.112,
+  "prefill_tok_s": 9850.2,
+  "decode_tok_s": 189.6,
+  "reasoning_chars": 0,
+  "answer_chars": 2166,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that demand careful attention to memory management, batching strategies, and throughput optimization. When a model must process sequences that stretch into thousands or even tens of thousands of tokens, the KV ca"
+}

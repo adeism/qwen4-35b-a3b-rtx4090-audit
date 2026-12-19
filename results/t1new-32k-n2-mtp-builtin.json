@@ -1,0 +1,22 @@
+﻿{
+    "label":  "t1new-32k-n2-mtp-builtin",
+    "nonce":  "1797474503-3e6497a1",
+    "target_tokens":  30000,
+    "prompt_tokens":  30670,
+    "n_predict_requested":  368,
+    "prompt_n":  30670,
+    "prompt_ms":  4070.583,
+    "prefill_tok_s":  7534.547262640265,
+    "predicted_n":  368,
+    "predicted_ms":  1957.886,
+    "decode_tok_s":  187.44707301650863,
+    "wall_s":  6.059,
+    "stop_type":  "limit",
+    "tokens_cached":  31037,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  21811,
+    "peak_llama_vram_mib":  20627.2,
+    "peak_proc_ws_mib":  13437.9,
+    "ram_total_mib":  130763.9,
+    "ram_used_peak_mib":  61156.2
+}

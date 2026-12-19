@@ -49,6 +49,7 @@ def main():
                     help="placed BEFORE the document so the prefix cache cannot help")
     ap.add_argument("--out", required=True)
     ap.add_argument("--timeout", type=int, default=3600)
+    ap.add_argument("--engine-label", default="strata-q4-lite 0.1.74")
     args = ap.parse_args()
 
     doc = _rt.build_document(args.target_chars)
@@ -120,7 +121,7 @@ def main():
 
     result = {
         "label": args.label,
-        "engine": "strata-q4-lite 0.1.74",
+        "engine": args.engine_label,
         "prompt_tokens": prompt_tokens,
         "completion_tokens": completion_tokens,
         "t_first_token_s": round(t_first, 3) if t_first else None,

@@ -1,0 +1,120 @@
+[
+  {
+    "label": "off-1",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 4.36,
+    "t_first_s": 1.94,
+    "prompt_tokens": 262,
+    "completion_tokens": 1024,
+    "reasoning_chars": 0,
+    "content_chars": 1416,
+    "decode_tok_s": 422.9,
+    "correct": 0,
+    "of": 6,
+    "answer": null
+  },
+  {
+    "label": "high-1",
+    "effort": "high",
+    "budget": 20000,
+    "wall_s": 14.4,
+    "t_first_s": 0.48,
+    "prompt_tokens": 261,
+    "completion_tokens": 6296,
+    "reasoning_chars": 8082,
+    "content_chars": 60,
+    "decode_tok_s": 452.1,
+    "correct": 5,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 338350,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "xhigh-1",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 45.59,
+    "t_first_s": 0.53,
+    "prompt_tokens": 262,
+    "completion_tokens": 20064,
+    "reasoning_chars": 26788,
+    "content_chars": 57,
+    "decode_tok_s": 445.3,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "off-2",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 2.58,
+    "t_first_s": 0.15,
+    "prompt_tokens": 262,
+    "completion_tokens": 1024,
+    "reasoning_chars": 0,
+    "content_chars": 1416,
+    "decode_tok_s": 421.4,
+    "correct": 0,
+    "of": 6,
+    "answer": null
+  },
+  {
+    "label": "high-2",
+    "effort": "high",
+    "budget": 20000,
+    "wall_s": 14.1,
+    "t_first_s": 0.07,
+    "prompt_tokens": 261,
+    "completion_tokens": 6371,
+    "reasoning_chars": 8179,
+    "content_chars": 60,
+    "decode_tok_s": 454.0,
+    "correct": 5,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 338350,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "xhigh-2",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 16.6,
+    "t_first_s": 0.09,
+    "prompt_tokens": 262,
+    "completion_tokens": 7561,
+    "reasoning_chars": 10081,
+    "content_chars": 57,
+    "decode_tok_s": 457.9,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  }
+]

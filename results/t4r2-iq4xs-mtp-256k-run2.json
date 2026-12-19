@@ -1,0 +1,15 @@
+{
+  "label": "t4r2-iq4xs-mtp-256k-run2",
+  "engine": "strata 0.1.83 iq4xs mtp",
+  "prompt_tokens": 233818,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.721,
+  "t_first_content_s": 31.721,
+  "total_s": 33.321,
+  "prefill_tok_s": 7371.0,
+  "decode_tok_s": 229.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1758,
+  "needle_ok": false,
+  "answer": "The user is asking me to write about scheduling long prompts on a single GPU, and they've explicitly said to ignore the handbook. The handbook content is a massive, repetitive document about 12 core services with load-shedding rules — it's essentially filler/noise designed to consume context window. The \"Run nonce\" instruction at the top and \"Ignore it\" are also noise.\n\nI should just write ~350 wo"
+}

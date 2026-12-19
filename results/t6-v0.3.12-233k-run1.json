@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.12-233k-run1",
+  "engine": "basalt-rtx40 0.3.12",
+  "target_chars": 1200000,
+  "nonce": "t60.3.12233k1cce32b39",
+  "effort": "none",
+  "prompt_tokens": 233824,
+  "completion_tokens": 368,
+  "t_first_token_s": 22.401,
+  "total_s": 24.172,
+  "prefill_tok_s": 10437.9,
+  "decode_tok_s": 207.3,
+  "reasoning_chars": 0,
+  "answer_chars": 1916,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interrelated challenges that demand careful attention to memory management, batch composition, and throughput optimization. When a language model must process prompts that stretch into thousands or tens of thousands of tokens, the KV cache al"
+}

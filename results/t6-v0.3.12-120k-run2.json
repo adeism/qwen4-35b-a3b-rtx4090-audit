@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.12-120k-run2",
+  "engine": "basalt-rtx40 0.3.12",
+  "target_chars": 615000,
+  "nonce": "t60.3.12120k278a6ca1b",
+  "effort": "none",
+  "prompt_tokens": 119937,
+  "completion_tokens": 368,
+  "t_first_token_s": 10.791,
+  "total_s": 12.46,
+  "prefill_tok_s": 11114.7,
+  "decode_tok_s": 219.9,
+  "reasoning_chars": 0,
+  "answer_chars": 2094,
+  "answer": "Scheduling long prompts on a single GPU presents a set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency guarantees. When a large language model must process prompts that stretch into the tens or hundreds of thousands of tokens, the pri"
+}

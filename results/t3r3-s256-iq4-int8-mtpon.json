@@ -1,0 +1,15 @@
+{
+  "label": "s256-iq4-int8-mtpon",
+  "engine": "t3r3",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.61,
+  "t_first_content_s": 31.61,
+  "total_s": 33.346,
+  "prefill_tok_s": 7397.0,
+  "decode_tok_s": 211.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1841,
+  "needle_ok": false,
+  "answer": "The user is asking me to write roughly 350 words of continuous prose about scheduling long prompts on a single GPU. This is a straightforward creative/technical writing request. The handbook content is irrelevant filler — the user explicitly says to ignore it. The \"nonce\" at the start is also irrelevant.\n\nLet me write about scheduling long prompts on a single GPU — this is a real technical topic a"
+}

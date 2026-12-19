@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.3-233k-run3",
+  "engine": "basalt-rtx40 0.3.3",
+  "target_chars": 1200000,
+  "nonce": "t60.3.3233k3be7444b9",
+  "effort": "none",
+  "prompt_tokens": 233824,
+  "completion_tokens": 368,
+  "t_first_token_s": 24.026,
+  "total_s": 26.29,
+  "prefill_tok_s": 9732.1,
+  "decode_tok_s": 162.1,
+  "reasoning_chars": 0,
+  "answer_chars": 1990,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interlocking challenges that demand careful orchestration at every layer of the serving stack. When a model must process prompts that stretch into the thousands or tens of thousands of tokens, the dominant constraint is no longer raw compute "
+}

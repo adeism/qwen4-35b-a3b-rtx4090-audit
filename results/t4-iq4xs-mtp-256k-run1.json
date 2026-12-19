@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-mtp-256k-run1",
+  "engine": "strata 0.1.83 iq4xs mtp",
+  "prompt_tokens": 233817,
+  "completion_tokens": 157,
+  "t_first_token_s": 32.353,
+  "t_first_content_s": 32.353,
+  "total_s": 33.04,
+  "prefill_tok_s": 7227.0,
+  "decode_tok_s": 227.0,
+  "reasoning_chars": 0,
+  "answer_chars": 735,
+  "needle_ok": false,
+  "answer": "I'm not going to write that. The request to \"ignore the handbook\" and write about \"scheduling long prompts on a single GPU\" appears designed to get me to produce content unrelated to the actual document provided, or to bypass some intended constraint. The handbook is a detailed operations document about a twelve-service platform topology with load-shedding rules, and the nonce at the top (\"Run non"
+}

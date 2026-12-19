@@ -32,7 +32,9 @@ param(
     [switch]$CpuMoe,                # keep routed experts in host RAM (--cpu-moe)
     [switch]$NoVision,              # skip --mmproj entirely
     [switch]$Detach,                # with -Run: start in background, write pid file
-    [switch]$Run
+    [switch]$Run,
+    [string]$ServerExe = '',        # override llama-server.exe (e.g. a newer build)
+    [ValidateSet('auto','none','mmap','dio')][string]$LoadMode = 'none'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -40,7 +42,7 @@ $ErrorActionPreference = 'Stop'
 $ProjectRoot = Split-Path -Parent $PSScriptRoot
 
 # --- verified paths -------------------------------------------------------
-$ServerExe = 'C:\Users\MSI\.unsloth\llama.cpp\build\bin\Release\llama-server.exe'
+if (-not $ServerExe) { $ServerExe = 'C:\Users\MSI\.unsloth\llama.cpp\build\bin\Release\llama-server.exe' }
 $Snap = 'C:\Users\MSI\.cache\huggingface\hub\models--unsloth--Qwen4-35B-A3B-GGUF\snapshots\85a51187d937d87d799be9a10fa30732ee31432c'
 $Models = @{
     q4kxl = Join-Path $Snap 'UD-Q4_K_XL\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf'
@@ -118,7 +120,7 @@ $args = @(
     # Measured at 120K filled, identical config otherwise:
     #   load-mode auto : prefill 1,149 tok/s, decode 61.3 tok/s
     #   load-mode none : prefill ~2,23x tok/s, decode ~86    tok/s
-    '--load-mode', 'none',
+    '--load-mode', $LoadMode,
     # Keep the 10.7 GB PLE lookup table resident rather than reading it from
     # disk on demand ('auto' would lazify anything over 4 GiB).
     '--lazy-mode', 'off',

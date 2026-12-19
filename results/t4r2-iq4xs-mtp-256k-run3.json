@@ -1,0 +1,15 @@
+{
+  "label": "t4r2-iq4xs-mtp-256k-run3",
+  "engine": "strata 0.1.83 iq4xs mtp",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.94,
+  "t_first_content_s": 31.94,
+  "total_s": 33.62,
+  "prefill_tok_s": 7320.5,
+  "decode_tok_s": 218.4,
+  "reasoning_chars": 0,
+  "answer_chars": 2171,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration between memory management, batch composition, and latency expectations. When working with large language models, the sheer size of the model weights alone can consume a significant portion of available VRAM, leaving limited headroom for the key-value cache that grows proportionally with se"
+}

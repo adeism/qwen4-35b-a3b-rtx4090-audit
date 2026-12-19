@@ -1,0 +1,15 @@
+{
+  "label": "s128-iq4-fp16-mtpon",
+  "engine": "t3new",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 23.238,
+  "t_first_content_s": 23.238,
+  "total_s": 25.02,
+  "prefill_tok_s": 5160.7,
+  "decode_tok_s": 206.0,
+  "reasoning_chars": 0,
+  "answer_chars": 2001,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency control. When you're working with a single GPU, you don't have the luxury of distributing work across multiple devices, which means every scheduling decision has an outsized impact on overall system performance. The fundamen"
+}

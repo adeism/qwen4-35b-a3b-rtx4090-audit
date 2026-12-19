@@ -1,0 +1,26 @@
+{
+  "short": {
+    "answer_identical": true,
+    "reasoning_identical": true,
+    "dflash2_answer_chars": 47,
+    "mtp_answer_chars": 47,
+    "dflash2_completion_tokens": 41,
+    "mtp_completion_tokens": 41,
+    "dflash2_prompt_tokens": 55,
+    "mtp_prompt_tokens": 55,
+    "dflash2_reasoning_chars": 0,
+    "mtp_reasoning_chars": 0
+  },
+  "long": {
+    "answer_identical": true,
+    "reasoning_identical": true,
+    "dflash2_answer_chars": 51,
+    "mtp_answer_chars": 51,
+    "dflash2_completion_tokens": 36,
+    "mtp_completion_tokens": 36,
+    "dflash2_prompt_tokens": 119981,
+    "mtp_prompt_tokens": 119981,
+    "dflash2_reasoning_chars": 0,
+    "mtp_reasoning_chars": 0
+  }
+}

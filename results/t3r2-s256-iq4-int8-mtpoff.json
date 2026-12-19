@@ -1,0 +1,15 @@
+{
+  "label": "s256-iq4-int8-mtpoff",
+  "engine": "t3r2",
+  "prompt_tokens": 233814,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.154,
+  "t_first_content_s": 31.154,
+  "total_s": 33.524,
+  "prefill_tok_s": 7505.0,
+  "decode_tok_s": 154.9,
+  "reasoning_chars": 0,
+  "answer_chars": 1910,
+  "needle_ok": false,
+  "answer": "The fundamental constraint when scheduling long prompts on a single GPU is the tension between memory bandwidth and compute utilization. A 128K-token prompt doesn't just need more memory—it needs more time, and time is the scarcest resource when you're serving multiple requests. The KV cache grows linearly with sequence length, and at some point you're no longer compute-bound but memory-bound, mea"
+}

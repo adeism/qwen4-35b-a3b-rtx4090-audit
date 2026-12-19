@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.12-233k-run3",
+  "engine": "basalt-rtx40 0.3.12",
+  "target_chars": 1200000,
+  "nonce": "t60.3.12233k343b559db",
+  "effort": "none",
+  "prompt_tokens": 233825,
+  "completion_tokens": 368,
+  "t_first_token_s": 21.783,
+  "total_s": 23.62,
+  "prefill_tok_s": 10734.4,
+  "decode_tok_s": 199.7,
+  "reasoning_chars": 0,
+  "answer_chars": 1913,
+  "answer": "Scheduling long prompts on a single GPU presents a fundamentally different set of challenges than serving short requests at scale. When you're working with a single GPU, you're constrained not just by compute throughput but by the hard wall of VRAM. A single A100 gives you 80GB of memory, and a long"
+}

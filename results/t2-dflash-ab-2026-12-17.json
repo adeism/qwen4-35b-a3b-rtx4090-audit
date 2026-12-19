@@ -1,0 +1,211 @@
+[
+  {
+    "name": "t2new-128k-dflashq8-n6",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 131072,
+    "ok": true,
+    "prompt_tokens": 120042,
+    "prefill": 7358.507255677447,
+    "decode": 123.90096970233044,
+    "peak_gpu_used_mib": 23460,
+    "acceptance": [
+      "0.32.640.904 I slot print_timing: id  0 | task 0 | draft acceptance = 0.21481 (  206 accepted /   959 generated), mean len =  2.28",
+      "0.32.640.905 I slot print_timing: id  0 | task 0 |      acc per pos = (0.658, 0.404, 0.124, 0.056, 0.037, 0.000)",
+      "0.32.640.950 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    161    161, #gen drafts =    161, #acc drafts =   106, #gen tokens =    959, #acc tokens =   206, #mean acc len = 2.28, #acc rate/pos = (0.658, 0.404, 0.124, 0.056, 0.037), dur(b,g,a) = 0.001, 394.694, 0.048 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-128k-dflashq8-n6-summary.json"
+  },
+  {
+    "name": "t2new-32k-dflashq4km-n6",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+    "n_max": 6,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7399.8867940370465,
+    "decode": 122.73709747164924,
+    "peak_gpu_used_mib": 21992,
+    "acceptance": [
+      "0.20.479.722 I slot print_timing: id  0 | task 0 | draft acceptance = 0.18969 (  195 accepted /  1028 generated), mean len =  2.13",
+      "0.20.479.723 I slot print_timing: id  0 | task 0 |      acc per pos = (0.640, 0.372, 0.081, 0.029, 0.012, 0.000)",
+      "0.20.479.769 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    172    172, #gen drafts =    172, #acc drafts =   110, #gen tokens =   1028, #acc tokens =   195, #mean acc len = 2.13, #acc rate/pos = (0.640, 0.372, 0.081, 0.029, 0.012), dur(b,g,a) = 0.001, 395.010, 0.057 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-32k-dflashq4km-n6-summary.json"
+  },
+  {
+    "name": "t2new-32k-dflashq8-n3",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 3,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7382.2196579820275,
+    "decode": 124.7338784011224,
+    "peak_gpu_used_mib": 22146,
+    "acceptance": [
+      "0.20.482.781 I slot print_timing: id  0 | task 0 | draft acceptance = 0.31907 (  179 accepted /   561 generated), mean len =  1.95",
+      "0.20.482.782 I slot print_timing: id  0 | task 0 |      acc per pos = (0.495, 0.261, 0.197)",
+      "0.20.482.818 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    188    188, #gen drafts =    188, #acc drafts =    93, #gen tokens =    561, #acc tokens =   179, #mean acc len = 1.95, #acc rate/pos = (0.495, 0.261, 0.197), dur(b,g,a) = 0.000, 445.839, 0.052 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-32k-dflashq8-n3-summary.json"
+  },
+  {
+    "name": "t2new-32k-dflashq8-n6",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7418.831883512487,
+    "decode": 185.4508502188775,
+    "peak_gpu_used_mib": 22173,
+    "acceptance": [
+      "0.21.497.673 I slot print_timing: id  0 | task 0 | draft acceptance = 0.40000 (  258 accepted /   645 generated), mean len =  3.37",
+      "0.21.497.674 I slot print_timing: id  0 | task 0 |      acc per pos = (0.817, 0.587, 0.330, 0.239, 0.229, 0.165)",
+      "0.21.497.713 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    109    109, #gen drafts =    109, #acc drafts =    89, #gen tokens =    645, #acc tokens =   258, #mean acc len = 3.37, #acc rate/pos = (0.817, 0.587, 0.330, 0.239, 0.229, 0.165), dur(b,g,a) = 0.002, 286.015, 0.047 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-32k-dflashq8-n6-summary.json"
+  },
+  {
+    "name": "t2new-32k-dflashq8-n6r",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30664,
+    "prefill": 7408.38275033552,
+    "decode": 141.48361180289444,
+    "peak_gpu_used_mib": 22149,
+    "acceptance": [
+      "0.20.081.000 I slot print_timing: id  0 | task 0 | draft acceptance = 0.25668 (  221 accepted /   861 generated), mean len =  2.52",
+      "0.20.081.001 I slot print_timing: id  0 | task 0 |      acc per pos = (0.414, 0.338, 0.297, 0.214, 0.152, 0.110)",
+      "0.20.081.043 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    145    145, #gen drafts =    145, #acc drafts =    60, #gen tokens =    861, #acc tokens =   221, #mean acc len = 2.52, #acc rate/pos = (0.414, 0.338, 0.297, 0.214, 0.152, 0.110), dur(b,g,a) = 0.001, 393.988, 0.038 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-32k-dflashq8-n6r-summary.json"
+  },
+  {
+    "name": "t2new-32k-dflashq8-n8",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 8,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7508.235312550186,
+    "decode": 122.54533676593842,
+    "peak_gpu_used_mib": 22175,
+    "acceptance": [
+      "0.20.477.740 I slot print_timing: id  0 | task 0 | draft acceptance = 0.16277 (  195 accepted /  1198 generated), mean len =  2.13",
+      "0.20.477.741 I slot print_timing: id  0 | task 0 |      acc per pos = (0.616, 0.390, 0.070, 0.041, 0.012, 0.006, 0.000)",
+      "0.20.477.782 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    172    172, #gen drafts =    172, #acc drafts =   106, #gen tokens =   1198, #acc tokens =   195, #mean acc len = 2.13, #acc rate/pos = (0.616, 0.390, 0.070, 0.041, 0.012, 0.006), dur(b,g,a) = 0.001, 462.202, 0.056 ms"
+    ],
+    "server_exe": "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe",
+    "_file": "results/t2new-32k-dflashq8-n8-summary.json"
+  },
+  {
+    "name": "t2old-128k-dflashq8-n6",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 131072,
+    "ok": true,
+    "prompt_tokens": 120039,
+    "prefill": 5179.835067223203,
+    "decode": 288.88266168770446,
+    "peak_gpu_used_mib": 22600,
+    "acceptance": [
+      "0.45.891.317 I slot print_timing: id  0 | task 0 | draft acceptance = 0.91716 (  310 accepted /   338 generated), mean len =  6.44",
+      "0.45.891.317 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.930, 0.895, 0.877, 0.877, 0.860)",
+      "0.45.891.356 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1     57     57, #gen drafts =     57, #acc drafts =    57, #gen tokens =    338, #acc tokens =   310, #mean acc len = 6.44, #acc rate/pos = (1.000, 0.930, 0.895, 0.877, 0.877, 0.860), dur(b,g,a) = 0.001, 122.602, 0.024 ms"
+    ],
+    "server_exe": "",
+    "_file": "results/t2old-128k-dflashq8-n6-summary.json"
+  },
+  {
+    "name": "t2old-128k-dflashq8-n6r",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 131072,
+    "ok": true,
+    "prompt_tokens": 120036,
+    "prefill": 5240.452859368259,
+    "decode": 98.94066094518257,
+    "peak_gpu_used_mib": 22601,
+    "acceptance": [
+      "0.52.353.621 I slot print_timing: id  0 | task 0 | draft acceptance = 0.19880 (  199 accepted /  1001 generated), mean len =  2.18",
+      "0.52.353.621 I slot print_timing: id  0 | task 0 |      acc per pos = (0.601, 0.321, 0.167, 0.048, 0.036, 0.012)",
+      "0.52.353.669 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    168    168, #gen drafts =    168, #acc drafts =   101, #gen tokens =   1001, #acc tokens =   199, #mean acc len = 2.18, #acc rate/pos = (0.601, 0.321, 0.167, 0.048, 0.036, 0.012), dur(b,g,a) = 0.002, 331.427, 0.046 ms"
+    ],
+    "server_exe": "",
+    "_file": "results/t2old-128k-dflashq8-n6r-summary.json"
+  },
+  {
+    "name": "t2old-128k-dflashq8-n6r2",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 131072,
+    "ok": true,
+    "prompt_tokens": 120036,
+    "prefill": 5296.706882060902,
+    "decode": 103.9034575503415,
+    "peak_gpu_used_mib": 22765,
+    "acceptance": [
+      "0.47.626.273 I slot print_timing: id  0 | task 0 | draft acceptance = 0.20651 (  203 accepted /   983 generated), mean len =  2.24",
+      "0.47.626.274 I slot print_timing: id  0 | task 0 |      acc per pos = (0.530, 0.409, 0.165, 0.085, 0.037, 0.012)",
+      "0.47.626.314 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    164    164, #gen drafts =    164, #acc drafts =    87, #gen tokens =    983, #acc tokens =   203, #mean acc len = 2.24, #acc rate/pos = (0.530, 0.409, 0.165, 0.085, 0.037, 0.012), dur(b,g,a) = 0.001, 317.242, 0.040 ms"
+    ],
+    "server_exe": "",
+    "_file": "results/t2old-128k-dflashq8-n6r2-summary.json"
+  },
+  {
+    "name": "t2old-128k-dflashq8-n6r3",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 131072,
+    "ok": true,
+    "prompt_tokens": 120039,
+    "prefill": 5421.043696893573,
+    "decode": 99.06632017748797,
+    "peak_gpu_used_mib": 22599,
+    "acceptance": [
+      "0.45.205.477 I slot print_timing: id  0 | task 0 | draft acceptance = 0.18950 (  195 accepted /  1029 generated), mean len =  2.13",
+      "0.45.205.478 I slot print_timing: id  0 | task 0 |      acc per pos = (0.552, 0.314, 0.140, 0.064, 0.035, 0.029)",
+      "0.45.205.522 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    172    172, #gen drafts =    172, #acc drafts =    95, #gen tokens =   1029, #acc tokens =   195, #mean acc len = 2.13, #acc rate/pos = (0.552, 0.314, 0.140, 0.064, 0.035, 0.029), dur(b,g,a) = 0.002, 331.637, 0.047 ms"
+    ],
+    "server_exe": "",
+    "_file": "results/t2old-128k-dflashq8-n6r3-summary.json"
+  },
+  {
+    "name": "t2old-32k-dflashq8-n6",
+    "spec": "draft-dflash",
+    "draft_file": "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max": 6,
+    "ctx": 32768,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 6804.835671095024,
+    "decode": 151.78818475806742,
+    "peak_gpu_used_mib": 21602,
+    "acceptance": [
+      "0.20.359.313 I slot print_timing: id  0 | task 0 | draft acceptance = 0.23491 (  214 accepted /   911 generated), mean len =  2.41",
+      "0.20.359.314 I slot print_timing: id  0 | task 0 |      acc per pos = (0.493, 0.329, 0.263, 0.178, 0.079, 0.066)",
+      "0.20.359.339 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    152    152, #gen drafts =    152, #acc drafts =    75, #gen tokens =    911, #acc tokens =   214, #mean acc len = 2.41, #acc rate/pos = (0.493, 0.329, 0.263, 0.178, 0.079, 0.066), dur(b,g,a) = 0.002, 269.687, 0.027 ms"
+    ],
+    "server_exe": "",
+    "_file": "results/t2old-32k-dflashq8-n6-summary.json"
+  }
+]

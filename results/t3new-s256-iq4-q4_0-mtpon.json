@@ -1,0 +1,15 @@
+{
+  "label": "s256-iq4-q4_0-mtpon",
+  "engine": "t3new",
+  "prompt_tokens": 233815,
+  "completion_tokens": 368,
+  "t_first_token_s": 33.299,
+  "t_first_content_s": 33.299,
+  "total_s": 35.031,
+  "prefill_tok_s": 7021.8,
+  "decode_tok_s": 211.8,
+  "reasoning_chars": 0,
+  "answer_chars": 2036,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and latency tradeoffs. When a model must process sequences that stretch into the tens or hundreds of thousands of tokens, the KV cache alone can consume the majority of available VRAM, leaving little room for batching or concurrent requests. The first decision an engine"
+}

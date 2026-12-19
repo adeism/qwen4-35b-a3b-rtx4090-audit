@@ -1,0 +1,1564 @@
+{
+  "test": "T6",
+  "date": "2026-12-19",
+  "title": "Basalt-RTX40 v0.3.3 vs v0.3.12 - RadixArk NVFP4 pack - 120K/233K",
+  "engines": {
+    "0.3.3": {
+      "version": "Basalt-RTX40-v0.3.3",
+      "binary": "D:\\basalt-rtx40\\v0.3.3\\basalt-rtx40-v0.3.3-windows-x64\\bin\\basalt.exe",
+      "binary_bytes": 206982144
+    },
+    "0.3.12": {
+      "version": "Basalt-RTX40-v0.3.12",
+      "binary": "D:\\basalt-rtx40\\v0.3.12\\basalt-rtx40-v0.3.12-windows-x64\\bin\\basalt.exe",
+      "binary_bytes": 210572800
+    }
+  },
+  "pack": {
+    "path": "D:\\basalt-rtx40\\models\\Qwen4-35B-A3B-RadixArk-NVFP4.basalt",
+    "bytes": 45373380949,
+    "served_model_id": "Qwen4-35B-A3B RadixArk NVFP4",
+    "drafter": "MTP sidecar in pack (no DFlash2 section; --spec 8)"
+  },
+  "server_args_template": [
+    "serve",
+    "<pack>",
+    "--python",
+    "D:\\basalt-rtx40\\venv\\Scripts\\python.exe",
+    "--port",
+    "18098",
+    "--host",
+    "127.0.0.1",
+    "--max-context",
+    "<131072|262144>",
+    "--kv",
+    "int8",
+    "--ple-io",
+    "ram",
+    "--vision",
+    "dynamic",
+    "--max-running",
+    "1",
+    "--spec",
+    "8",
+    "--reasoning-effort",
+    "high",
+    "--reasoning-budget-tokens",
+    "8192",
+    "--resident-experts"
+  ],
+  "environment": {
+    "gpu": "NVIDIA GeForce RTX 4090 24 GB",
+    "path_prefix": [
+      "C:\\Users\\MSI\\AppData\\Local\\Strata\\components\\shapes\\q4_lite\\engine\\0.1.74-windows-x86_64-cuda-cuda13",
+      "C:\\Users\\MSI\\.unsloth\\studio\\unsloth_studio\\Lib\\site-packages\\torch\\lib"
+    ],
+    "bench_python": "C:\\Users\\MSI\\AppData\\Local\\Strata\\terminal\\0.1.83\\python\\python.exe",
+    "engine_python": "D:\\basalt-rtx40\\venv\\Scripts\\python.exe",
+    "port": 18098,
+    "date": "2026-12-19"
+  },
+  "method": {
+    "design": "Controlled A/B: same RadixArk NVFP4 pack, same server flags, same bench script/prompt builder/question/sampling, separate fresh server per cell per version; only binary version differs.",
+    "cells": {
+      "120k": {
+        "ctx": 131072,
+        "target_chars": 615000,
+        "prompt_tokens_observed": [
+          119935,
+          119937
+        ]
+      },
+      "233k": {
+        "ctx": 262144,
+        "target_chars": 1200000,
+        "prompt_tokens_observed": [
+          233823,
+          233825
+        ]
+      }
+    },
+    "prompt": "scripts/real-test.py build_document; user message = 'Run nonce <12-hex unique>. Ignore it.' + handbook 615000/1200000 chars + prose question ('Ignore the handbook. Write roughly 350 words of continuous prose about scheduling long prompts on a single GPU. Keep writing.')",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "reasoning_effort": "none",
+      "max_tokens": 368,
+      "stream": true
+    },
+    "runs": "3 runs per cell per version = 6 runs per version (12 total), plus six-problem smoke after the 120k cell of each version",
+    "metrics": {
+      "decode_tok_s": "(completion_tokens - 1) / (total_s - t_first_token_s) client-side (first delta of any kind)",
+      "prefill_tok_s": "prompt_tokens / t_first_token_s client-side",
+      "engine_pp_tg": "engine log line: basalt serve: prompt N tokens = 0 reused + N read in X ms (pp tok/s), 368 generated in Y ms (tg tok/s), drafts accepted a of b",
+      "server_pp_tg_ttft": "server log 's1 done' line (pp, tg, acc, dl, ttft, hit=expert cache hit)",
+      "vram": "nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits after load and after each generation; server stopped and VRAM <2000 MiB checked between cells"
+    },
+    "readiness": "Waited for server log 'weights loaded' AND nvidia-smi VRAM >= 15000 MiB, then 2 s, before first request. /v1/models alone may answer before weights/drafter/table finish loading (the old baseline's first request queued during load).",
+    "noise_rule": "|delta| < 5% treated as noise; ranges and Welch t reported alongside means.",
+    "cache_control": "Unique 12-hex nonce at the very start of every prompt; fixed nonce was NOT used (so prefix cache cannot help). Engine log confirms '0 reused + N read' on all 12 runs.",
+    "quality_smoke": "scripts/t6-six-problems.py after 120k cell: two requests (reasoning_effort none then high), max_tokens 32768, temp 0.7, top_p 0.9, same six problems/expected answers as D:\\basalt-rtx40\\ab-basalt.py; distinguishes effort via explicit reasoning_effort in payload."
+  },
+  "cells": {
+    "120k": {
+      "ctx": 131072,
+      "target_chars": 615000,
+      "versions": {
+        "0.3.3": {
+          "n": 3,
+          "prompt_tokens": [
+            119936,
+            119935,
+            119937
+          ],
+          "completion_tokens": [
+            368,
+            368,
+            368
+          ],
+          "prefill_tok_s": {
+            "n": 3,
+            "mean": 9394.3,
+            "sd": 649.0,
+            "min": 8651.2,
+            "max": 9850.2,
+            "median": 9681.5
+          },
+          "decode_tok_s": {
+            "n": 3,
+            "mean": 193.4,
+            "sd": 5.4,
+            "min": 189.6,
+            "max": 199.6,
+            "median": 191.0
+          },
+          "engine_pp_tok_s": {
+            "n": 3,
+            "mean": 9739.9,
+            "sd": 205.6,
+            "min": 9528.5,
+            "max": 9939.1,
+            "median": 9752.0
+          },
+          "engine_tg_tok_s": {
+            "n": 3,
+            "mean": 193.5,
+            "sd": 5.3,
+            "min": 189.8,
+            "max": 199.6,
+            "median": 191.2
+          },
+          "server_pp_tok_s": {
+            "n": 3,
+            "mean": 9740.0,
+            "sd": 205.3,
+            "min": 9529.0,
+            "max": 9939.0,
+            "median": 9752.0
+          },
+          "server_tg_tok_s": {
+            "n": 3,
+            "mean": 194.3,
+            "sd": 5.4,
+            "min": 190.5,
+            "max": 200.5,
+            "median": 192.0
+          },
+          "t_first_token_s": {
+            "n": 3,
+            "mean": 12.809,
+            "sd": 0.919,
+            "min": 12.176,
+            "max": 13.863,
+            "median": 12.388
+          },
+          "total_s": {
+            "n": 3,
+            "mean": 14.708,
+            "sd": 0.935,
+            "min": 14.112,
+            "max": 15.785,
+            "median": 14.226
+          },
+          "server_ttft_s": {
+            "n": 3,
+            "mean": 12.43,
+            "sd": 0.35,
+            "min": 12.1,
+            "max": 12.8,
+            "median": 12.4
+          },
+          "draft_tokens_per_window": {
+            "n": 3,
+            "mean": 1.93,
+            "sd": 0.06,
+            "min": 1.9,
+            "max": 2.0,
+            "median": 1.9
+          },
+          "expert_cache_hit_pct": {
+            "n": 3,
+            "mean": 100.0,
+            "sd": 0.0,
+            "min": 100.0,
+            "max": 100.0,
+            "median": 100.0
+          },
+          "vram_post_mib": {
+            "n": 3,
+            "mean": 23804.0,
+            "sd": 19.0,
+            "min": 23784.0,
+            "max": 23822.0,
+            "median": 23806.0,
+            "values": [
+              23784,
+              23806,
+              23822
+            ]
+          },
+          "vram_load_mib": 22738,
+          "acceptance": {
+            "accepted": 525,
+            "proposed": 988,
+            "pct": 53.1,
+            "per_run": [
+              {
+                "run": 1,
+                "accepted": 171,
+                "proposed": 313,
+                "pct": 54.6
+              },
+              {
+                "run": 2,
+                "accepted": 184,
+                "proposed": 345,
+                "pct": 53.3
+              },
+              {
+                "run": 3,
+                "accepted": 170,
+                "proposed": 330,
+                "pct": 51.5
+              }
+            ]
+          },
+          "all_368_tokens": true,
+          "all_ok": true,
+          "prompt_reused_tokens": [
+            0,
+            0,
+            0
+          ],
+          "per_run": [
+            {
+              "version": "0.3.3",
+              "cell": "120k",
+              "run": 1,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-120k-run1.json",
+              "nonce": "t60.3.3120k1e3aa300c",
+              "prompt_tokens": 119936,
+              "completion_tokens": 368,
+              "prefill_tok_s": 8651.2,
+              "decode_tok_s": 191.0,
+              "t_first_token_s": 13.863,
+              "total_s": 15.785,
+              "vram_post_mib": 23784,
+              "vram_load_mib": 22738,
+              "engine_line": "12-19 09:19:37 basalt serve: prompt 119936 tokens = 0 reused + 119936 read in 12587 ms (9528.5 tok/s), 368 generated in 1925 ms (191.2 tok/s), drafts accepted 171 of 313, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119936/0c 12.6s 9529t/s  tg=368 192.0t/s acc=55% dl=1.9  ttft=12.8s  end=length  hit=100.0%  pcie=0.0%",
+              "draft_accept_pct": 54.6,
+              "reused": 0,
+              "read_tokens": 119936,
+              "read_ms": 12587,
+              "engine_pp_tok_s": 9528.5,
+              "generated_tokens": 368,
+              "generated_ms": 1925,
+              "engine_tg_tok_s": 191.2,
+              "accepted": 171,
+              "proposed": 313,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9529.0,
+              "server_tg_tok_s": 192.0,
+              "server_acc_pct": 55,
+              "draft_tokens_per_window": 1.9,
+              "server_ttft_s": 12.8,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 100.0,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.3",
+              "cell": "120k",
+              "run": 2,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-120k-run2.json",
+              "nonce": "t60.3.3120k280ded20f",
+              "prompt_tokens": 119935,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9681.5,
+              "decode_tok_s": 199.6,
+              "t_first_token_s": 12.388,
+              "total_s": 14.226,
+              "vram_post_mib": 23806,
+              "vram_load_mib": 22738,
+              "engine_line": "12-19 09:19:51 basalt serve: prompt 119935 tokens = 0 reused + 119935 read in 12299 ms (9752.0 tok/s), 368 generated in 1843 ms (199.6 tok/s), drafts accepted 184 of 345, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119935/0c 12.3s 9752t/s  tg=368 200.5t/s acc=53% dl=2.0  ttft=12.4s  end=length  hit=100.0%  pcie=0.0%",
+              "draft_accept_pct": 53.3,
+              "reused": 0,
+              "read_tokens": 119935,
+              "read_ms": 12299,
+              "engine_pp_tok_s": 9752.0,
+              "generated_tokens": 368,
+              "generated_ms": 1843,
+              "engine_tg_tok_s": 199.6,
+              "accepted": 184,
+              "proposed": 345,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9752.0,
+              "server_tg_tok_s": 200.5,
+              "server_acc_pct": 53,
+              "draft_tokens_per_window": 2.0,
+              "server_ttft_s": 12.4,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 100.0,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.3",
+              "cell": "120k",
+              "run": 3,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-120k-run3.json",
+              "nonce": "t60.3.3120k355f8d743",
+              "prompt_tokens": 119937,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9850.2,
+              "decode_tok_s": 189.6,
+              "t_first_token_s": 12.176,
+              "total_s": 14.112,
+              "vram_post_mib": 23822,
+              "vram_load_mib": 22738,
+              "engine_line": "12-19 09:20:06 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 12067 ms (9939.1 tok/s), 368 generated in 1939 ms (189.8 tok/s), drafts accepted 170 of 330, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119937/0c 12.1s 9939t/s  tg=368 190.5t/s acc=52% dl=1.9  ttft=12.1s  end=length  hit=100.0%  pcie=0.0%",
+              "draft_accept_pct": 51.5,
+              "reused": 0,
+              "read_tokens": 119937,
+              "read_ms": 12067,
+              "engine_pp_tok_s": 9939.1,
+              "generated_tokens": 368,
+              "generated_ms": 1939,
+              "engine_tg_tok_s": 189.8,
+              "accepted": 170,
+              "proposed": 330,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9939.0,
+              "server_tg_tok_s": 190.5,
+              "server_acc_pct": 52,
+              "draft_tokens_per_window": 1.9,
+              "server_ttft_s": 12.1,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 100.0,
+              "pcie_pct": 0.0
+            }
+          ]
+        },
+        "0.3.12": {
+          "n": 3,
+          "prompt_tokens": [
+            119937,
+            119937,
+            119937
+          ],
+          "completion_tokens": [
+            368,
+            368,
+            368
+          ],
+          "prefill_tok_s": {
+            "n": 3,
+            "mean": 10757.8,
+            "sd": 672.2,
+            "min": 9982.5,
+            "max": 11176.3,
+            "median": 11114.7
+          },
+          "decode_tok_s": {
+            "n": 3,
+            "mean": 221.3,
+            "sd": 6.2,
+            "min": 215.9,
+            "max": 228.1,
+            "median": 219.9
+          },
+          "engine_pp_tok_s": {
+            "n": 3,
+            "mean": 11108.8,
+            "sd": 163.1,
+            "min": 10924.8,
+            "max": 11235.7,
+            "median": 11165.8
+          },
+          "engine_tg_tok_s": {
+            "n": 3,
+            "mean": 221.0,
+            "sd": 5.8,
+            "min": 215.9,
+            "max": 227.3,
+            "median": 219.9
+          },
+          "server_pp_tok_s": {
+            "n": 3,
+            "mean": 11109.0,
+            "sd": 163.1,
+            "min": 10925.0,
+            "max": 11236.0,
+            "median": 11166.0
+          },
+          "server_tg_tok_s": {
+            "n": 3,
+            "mean": 222.5,
+            "sd": 6.0,
+            "min": 217.2,
+            "max": 229.0,
+            "median": 221.4
+          },
+          "t_first_token_s": {
+            "n": 3,
+            "mean": 11.179,
+            "sd": 0.725,
+            "min": 10.731,
+            "max": 12.015,
+            "median": 10.791
+          },
+          "total_s": {
+            "n": 3,
+            "mean": 12.838,
+            "sd": 0.68,
+            "min": 12.431,
+            "max": 13.623,
+            "median": 12.46
+          },
+          "server_ttft_s": {
+            "n": 3,
+            "mean": 10.87,
+            "sd": 0.21,
+            "min": 10.7,
+            "max": 11.1,
+            "median": 10.8
+          },
+          "draft_tokens_per_window": {
+            "n": 3,
+            "mean": 1.73,
+            "sd": 0.06,
+            "min": 1.7,
+            "max": 1.8,
+            "median": 1.7
+          },
+          "expert_cache_hit_pct": {
+            "n": 3,
+            "mean": 99.87,
+            "sd": 0.12,
+            "min": 99.8,
+            "max": 100.0,
+            "median": 99.8
+          },
+          "vram_post_mib": {
+            "n": 3,
+            "mean": 23736.0,
+            "sd": 20.0,
+            "min": 23721.0,
+            "max": 23759.0,
+            "median": 23728.0,
+            "values": [
+              23721,
+              23759,
+              23728
+            ]
+          },
+          "vram_load_mib": 22728,
+          "acceptance": {
+            "accepted": 481,
+            "proposed": 808,
+            "pct": 59.5,
+            "per_run": [
+              {
+                "run": 1,
+                "accepted": 169,
+                "proposed": 277,
+                "pct": 61.0
+              },
+              {
+                "run": 2,
+                "accepted": 156,
+                "proposed": 266,
+                "pct": 58.6
+              },
+              {
+                "run": 3,
+                "accepted": 156,
+                "proposed": 265,
+                "pct": 58.9
+              }
+            ]
+          },
+          "all_368_tokens": true,
+          "all_ok": true,
+          "prompt_reused_tokens": [
+            0,
+            0,
+            0
+          ],
+          "per_run": [
+            {
+              "version": "0.3.12",
+              "cell": "120k",
+              "run": 1,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-120k-run1.json",
+              "nonce": "t60.3.12120k15d422ca7",
+              "prompt_tokens": 119937,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9982.5,
+              "decode_tok_s": 228.1,
+              "t_first_token_s": 12.015,
+              "total_s": 13.623,
+              "vram_post_mib": 23721,
+              "vram_load_mib": 22728,
+              "engine_line": "12-19 09:23:23 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10978 ms (10924.8 tok/s), 368 generated in 1619 ms (227.3 tok/s), drafts accepted 169 of 277, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119937/0c 11.0s 10925t/s  tg=368 229.0t/s acc=61% dl=1.8  ttft=11.1s  end=length  hit=100.0%  pcie=0.0%",
+              "draft_accept_pct": 61.0,
+              "reused": 0,
+              "read_tokens": 119937,
+              "read_ms": 10978,
+              "engine_pp_tok_s": 10924.8,
+              "generated_tokens": 368,
+              "generated_ms": 1619,
+              "engine_tg_tok_s": 227.3,
+              "accepted": 169,
+              "proposed": 277,
+              "checkpoints": 1,
+              "server_pp_tok_s": 10925.0,
+              "server_tg_tok_s": 229.0,
+              "server_acc_pct": 61,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 11.1,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 100.0,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.12",
+              "cell": "120k",
+              "run": 2,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-120k-run2.json",
+              "nonce": "t60.3.12120k278a6ca1b",
+              "prompt_tokens": 119937,
+              "completion_tokens": 368,
+              "prefill_tok_s": 11114.7,
+              "decode_tok_s": 219.9,
+              "t_first_token_s": 10.791,
+              "total_s": 12.46,
+              "vram_post_mib": 23759,
+              "vram_load_mib": 22728,
+              "engine_line": "12-19 09:23:35 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10742 ms (11165.8 tok/s), 368 generated in 1673 ms (219.9 tok/s), drafts accepted 156 of 266, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119937/0c 10.7s 11166t/s  tg=368 221.4t/s acc=59% dl=1.7  ttft=10.8s  end=length  hit=99.8%  pcie=0.0%",
+              "draft_accept_pct": 58.6,
+              "reused": 0,
+              "read_tokens": 119937,
+              "read_ms": 10742,
+              "engine_pp_tok_s": 11165.8,
+              "generated_tokens": 368,
+              "generated_ms": 1673,
+              "engine_tg_tok_s": 219.9,
+              "accepted": 156,
+              "proposed": 266,
+              "checkpoints": 1,
+              "server_pp_tok_s": 11166.0,
+              "server_tg_tok_s": 221.4,
+              "server_acc_pct": 59,
+              "draft_tokens_per_window": 1.7,
+              "server_ttft_s": 10.8,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 99.8,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.12",
+              "cell": "120k",
+              "run": 3,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-120k-run3.json",
+              "nonce": "t60.3.12120k3a88dfc01",
+              "prompt_tokens": 119937,
+              "completion_tokens": 368,
+              "prefill_tok_s": 11176.3,
+              "decode_tok_s": 215.9,
+              "t_first_token_s": 10.731,
+              "total_s": 12.431,
+              "vram_post_mib": 23728,
+              "vram_load_mib": 22728,
+              "engine_line": "12-19 09:23:48 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10675 ms (11235.7 tok/s), 368 generated in 1705 ms (215.9 tok/s), drafts accepted 156 of 265, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=119937/0c 10.7s 11236t/s  tg=368 217.2t/s acc=59% dl=1.7  ttft=10.7s  end=length  hit=99.8%  pcie=0.0%",
+              "draft_accept_pct": 58.9,
+              "reused": 0,
+              "read_tokens": 119937,
+              "read_ms": 10675,
+              "engine_pp_tok_s": 11235.7,
+              "generated_tokens": 368,
+              "generated_ms": 1705,
+              "engine_tg_tok_s": 215.9,
+              "accepted": 156,
+              "proposed": 265,
+              "checkpoints": 1,
+              "server_pp_tok_s": 11236.0,
+              "server_tg_tok_s": 217.2,
+              "server_acc_pct": 59,
+              "draft_tokens_per_window": 1.7,
+              "server_ttft_s": 10.7,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 99.8,
+              "pcie_pct": 0.0
+            }
+          ]
+        }
+      },
+      "delta_v0.3.12_vs_v0.3.3": {
+        "prefill_pct": 14.51,
+        "decode_pct": 14.43,
+        "engine_pp_pct": 14.05,
+        "engine_tg_pct": 14.21,
+        "server_pp_pct": 14.06,
+        "server_tg_pct": 14.51,
+        "t_first_token_s_pct": -12.73,
+        "server_ttft_s_pct": -12.55,
+        "vram_post_mean_delta_mib": -68.0,
+        "vram_load_delta_mib": -10,
+        "acceptance_delta_pp": 6.4,
+        "draft_proposed_delta": -180,
+        "all_v0312_runs_above_all_v033_decode": true,
+        "all_v0312_runs_above_all_v033_prefill": true,
+        "all_v0312_runs_above_all_v033_engine_tg": true,
+        "welch_t": {
+          "decode": {
+            "t": 5.86,
+            "df": 3.93
+          },
+          "prefill": {
+            "t": 2.53,
+            "df": 4.0
+          },
+          "engine_tg": {
+            "t": 6.07,
+            "df": 3.97
+          },
+          "engine_pp": {
+            "t": 9.04,
+            "df": 3.8
+          }
+        }
+      }
+    },
+    "233k": {
+      "ctx": 262144,
+      "target_chars": 1200000,
+      "versions": {
+        "0.3.3": {
+          "n": 3,
+          "prompt_tokens": [
+            233824,
+            233824,
+            233824
+          ],
+          "completion_tokens": [
+            368,
+            368,
+            368
+          ],
+          "prefill_tok_s": {
+            "n": 3,
+            "mean": 9607.8,
+            "sd": 291.9,
+            "min": 9274.3,
+            "max": 9816.9,
+            "median": 9732.1
+          },
+          "decode_tok_s": {
+            "n": 3,
+            "mean": 167.1,
+            "sd": 4.9,
+            "min": 162.1,
+            "max": 171.9,
+            "median": 167.3
+          },
+          "engine_pp_tok_s": {
+            "n": 3,
+            "mean": 9813.8,
+            "sd": 50.9,
+            "min": 9773.1,
+            "max": 9870.9,
+            "median": 9797.3
+          },
+          "engine_tg_tok_s": {
+            "n": 3,
+            "mean": 167.4,
+            "sd": 4.9,
+            "min": 162.4,
+            "max": 172.2,
+            "median": 167.6
+          },
+          "server_pp_tok_s": {
+            "n": 3,
+            "mean": 9813.7,
+            "sd": 51.1,
+            "min": 9773.0,
+            "max": 9871.0,
+            "median": 9797.0
+          },
+          "server_tg_tok_s": {
+            "n": 3,
+            "mean": 168.0,
+            "sd": 4.9,
+            "min": 163.0,
+            "max": 172.8,
+            "median": 168.3
+          },
+          "t_first_token_s": {
+            "n": 3,
+            "mean": 24.352,
+            "sd": 0.752,
+            "min": 23.819,
+            "max": 25.212,
+            "median": 24.026
+          },
+          "total_s": {
+            "n": 3,
+            "mean": 26.55,
+            "sd": 0.76,
+            "min": 25.954,
+            "max": 27.406,
+            "median": 26.29
+          },
+          "server_ttft_s": {
+            "n": 3,
+            "mean": 24.03,
+            "sd": 0.25,
+            "min": 23.8,
+            "max": 24.3,
+            "median": 24.0
+          },
+          "draft_tokens_per_window": {
+            "n": 3,
+            "mean": 1.87,
+            "sd": 0.12,
+            "min": 1.8,
+            "max": 2.0,
+            "median": 1.8
+          },
+          "expert_cache_hit_pct": {
+            "n": 3,
+            "mean": 99.93,
+            "sd": 0.06,
+            "min": 99.9,
+            "max": 100.0,
+            "median": 99.9
+          },
+          "vram_post_mib": {
+            "n": 3,
+            "mean": 23694.0,
+            "sd": 13.0,
+            "min": 23686.0,
+            "max": 23709.0,
+            "median": 23686.0,
+            "values": [
+              23709,
+              23686,
+              23686
+            ]
+          },
+          "vram_load_mib": 22745,
+          "acceptance": {
+            "accepted": 510,
+            "proposed": 911,
+            "pct": 56.0,
+            "per_run": [
+              {
+                "run": 1,
+                "accepted": 162,
+                "proposed": 290,
+                "pct": 55.9
+              },
+              {
+                "run": 2,
+                "accepted": 186,
+                "proposed": 321,
+                "pct": 57.9
+              },
+              {
+                "run": 3,
+                "accepted": 162,
+                "proposed": 300,
+                "pct": 54.0
+              }
+            ]
+          },
+          "all_368_tokens": true,
+          "all_ok": true,
+          "prompt_reused_tokens": [
+            0,
+            0,
+            0
+          ],
+          "per_run": [
+            {
+              "version": "0.3.3",
+              "cell": "233k",
+              "run": 1,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-233k-run1.json",
+              "nonce": "t60.3.3233k1ec269465",
+              "prompt_tokens": 233824,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9274.3,
+              "decode_tok_s": 167.3,
+              "t_first_token_s": 25.212,
+              "total_s": 27.406,
+              "vram_post_mib": 23709,
+              "vram_load_mib": 22745,
+              "engine_line": "12-19 09:21:28 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23866 ms (9797.3 tok/s), 368 generated in 2195 ms (167.6 tok/s), drafts accepted 162 of 290, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233824/0c 23.9s 9797t/s  tg=368 168.3t/s acc=56% dl=1.8  ttft=24.3s  end=length  hit=100.0%  pcie=0.6%",
+              "draft_accept_pct": 55.9,
+              "reused": 0,
+              "read_tokens": 233824,
+              "read_ms": 23866,
+              "engine_pp_tok_s": 9797.3,
+              "generated_tokens": 368,
+              "generated_ms": 2195,
+              "engine_tg_tok_s": 167.6,
+              "accepted": 162,
+              "proposed": 290,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9797.0,
+              "server_tg_tok_s": 168.3,
+              "server_acc_pct": 56,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 24.3,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 100.0,
+              "pcie_pct": 0.6
+            },
+            {
+              "version": "0.3.3",
+              "cell": "233k",
+              "run": 2,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-233k-run2.json",
+              "nonce": "t60.3.3233k2265d37fb",
+              "prompt_tokens": 233824,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9816.9,
+              "decode_tok_s": 171.9,
+              "t_first_token_s": 23.819,
+              "total_s": 25.954,
+              "vram_post_mib": 23686,
+              "vram_load_mib": 22745,
+              "engine_line": "12-19 09:21:54 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23688 ms (9870.9 tok/s), 368 generated in 2137 ms (172.2 tok/s), drafts accepted 186 of 321, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233824/0c 23.7s 9871t/s  tg=368 172.8t/s acc=58% dl=2.0  ttft=23.8s  end=length  hit=99.9%  pcie=1.0%",
+              "draft_accept_pct": 57.9,
+              "reused": 0,
+              "read_tokens": 233824,
+              "read_ms": 23688,
+              "engine_pp_tok_s": 9870.9,
+              "generated_tokens": 368,
+              "generated_ms": 2137,
+              "engine_tg_tok_s": 172.2,
+              "accepted": 186,
+              "proposed": 321,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9871.0,
+              "server_tg_tok_s": 172.8,
+              "server_acc_pct": 58,
+              "draft_tokens_per_window": 2.0,
+              "server_ttft_s": 23.8,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 99.9,
+              "pcie_pct": 1.0
+            },
+            {
+              "version": "0.3.3",
+              "cell": "233k",
+              "run": 3,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.3-233k-run3.json",
+              "nonce": "t60.3.3233k3be7444b9",
+              "prompt_tokens": 233824,
+              "completion_tokens": 368,
+              "prefill_tok_s": 9732.1,
+              "decode_tok_s": 162.1,
+              "t_first_token_s": 24.026,
+              "total_s": 26.29,
+              "vram_post_mib": 23686,
+              "vram_load_mib": 22745,
+              "engine_line": "12-19 09:22:20 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23925 ms (9773.1 tok/s), 368 generated in 2266 ms (162.4 tok/s), drafts accepted 162 of 300, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233824/0c 23.9s 9773t/s  tg=368 163.0t/s acc=54% dl=1.8  ttft=24.0s  end=length  hit=99.9%  pcie=0.8%",
+              "draft_accept_pct": 54.0,
+              "reused": 0,
+              "read_tokens": 233824,
+              "read_ms": 23925,
+              "engine_pp_tok_s": 9773.1,
+              "generated_tokens": 368,
+              "generated_ms": 2266,
+              "engine_tg_tok_s": 162.4,
+              "accepted": 162,
+              "proposed": 300,
+              "checkpoints": 1,
+              "server_pp_tok_s": 9773.0,
+              "server_tg_tok_s": 163.0,
+              "server_acc_pct": 54,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 24.0,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 99.9,
+              "pcie_pct": 0.8
+            }
+          ]
+        },
+        "0.3.12": {
+          "n": 3,
+          "prompt_tokens": [
+            233824,
+            233823,
+            233825
+          ],
+          "completion_tokens": [
+            368,
+            368,
+            368
+          ],
+          "prefill_tok_s": {
+            "n": 3,
+            "mean": 10577.4,
+            "sd": 149.0,
+            "min": 10437.9,
+            "max": 10734.4,
+            "median": 10559.8
+          },
+          "decode_tok_s": {
+            "n": 3,
+            "mean": 200.3,
+            "sd": 6.7,
+            "min": 193.9,
+            "max": 207.3,
+            "median": 199.7
+          },
+          "engine_pp_tok_s": {
+            "n": 3,
+            "mean": 10785.1,
+            "sd": 200.4,
+            "min": 10592.1,
+            "max": 10992.1,
+            "median": 10771.2
+          },
+          "engine_tg_tok_s": {
+            "n": 3,
+            "mean": 200.3,
+            "sd": 6.5,
+            "min": 194.0,
+            "max": 206.9,
+            "median": 199.9
+          },
+          "server_pp_tok_s": {
+            "n": 3,
+            "mean": 10785.0,
+            "sd": 200.4,
+            "min": 10592.0,
+            "max": 10992.0,
+            "median": 10771.0
+          },
+          "server_tg_tok_s": {
+            "n": 3,
+            "mean": 201.5,
+            "sd": 6.7,
+            "min": 194.8,
+            "max": 208.2,
+            "median": 201.4
+          },
+          "t_first_token_s": {
+            "n": 3,
+            "mean": 22.109,
+            "sd": 0.31,
+            "min": 21.783,
+            "max": 22.401,
+            "median": 22.143
+          },
+          "total_s": {
+            "n": 3,
+            "mean": 23.942,
+            "sd": 0.287,
+            "min": 23.62,
+            "max": 24.172,
+            "median": 24.035
+          },
+          "server_ttft_s": {
+            "n": 3,
+            "mean": 21.77,
+            "sd": 0.31,
+            "min": 21.5,
+            "max": 22.1,
+            "median": 21.7
+          },
+          "draft_tokens_per_window": {
+            "n": 3,
+            "mean": 1.8,
+            "sd": 0.0,
+            "min": 1.8,
+            "max": 1.8,
+            "median": 1.8
+          },
+          "expert_cache_hit_pct": {
+            "n": 3,
+            "mean": 98.77,
+            "sd": 0.15,
+            "min": 98.6,
+            "max": 98.9,
+            "median": 98.8
+          },
+          "vram_post_mib": {
+            "n": 3,
+            "mean": 23694.0,
+            "sd": 26.0,
+            "min": 23667.0,
+            "max": 23719.0,
+            "median": 23697.0,
+            "values": [
+              23719,
+              23697,
+              23667
+            ]
+          },
+          "vram_load_mib": 22780,
+          "acceptance": {
+            "accepted": 484,
+            "proposed": 812,
+            "pct": 59.6,
+            "per_run": [
+              {
+                "run": 1,
+                "accepted": 166,
+                "proposed": 272,
+                "pct": 61.0
+              },
+              {
+                "run": 2,
+                "accepted": 158,
+                "proposed": 277,
+                "pct": 57.0
+              },
+              {
+                "run": 3,
+                "accepted": 160,
+                "proposed": 263,
+                "pct": 60.8
+              }
+            ]
+          },
+          "all_368_tokens": true,
+          "all_ok": true,
+          "prompt_reused_tokens": [
+            0,
+            0,
+            0
+          ],
+          "per_run": [
+            {
+              "version": "0.3.12",
+              "cell": "233k",
+              "run": 1,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-233k-run1.json",
+              "nonce": "t60.3.12233k1cce32b39",
+              "prompt_tokens": 233824,
+              "completion_tokens": 368,
+              "prefill_tok_s": 10437.9,
+              "decode_tok_s": 207.3,
+              "t_first_token_s": 22.401,
+              "total_s": 24.172,
+              "vram_post_mib": 23719,
+              "vram_load_mib": 22780,
+              "engine_line": "12-19 09:25:12 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 21272 ms (10992.1 tok/s), 368 generated in 1779 ms (206.9 tok/s), drafts accepted 166 of 272, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233824/0c 21.3s 10992t/s  tg=368 208.2t/s acc=61% dl=1.8  ttft=21.5s  end=length  hit=98.9%  pcie=0.0%",
+              "draft_accept_pct": 61.0,
+              "reused": 0,
+              "read_tokens": 233824,
+              "read_ms": 21272,
+              "engine_pp_tok_s": 10992.1,
+              "generated_tokens": 368,
+              "generated_ms": 1779,
+              "engine_tg_tok_s": 206.9,
+              "accepted": 166,
+              "proposed": 272,
+              "checkpoints": 1,
+              "server_pp_tok_s": 10992.0,
+              "server_tg_tok_s": 208.2,
+              "server_acc_pct": 61,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 21.5,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 98.9,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.12",
+              "cell": "233k",
+              "run": 2,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-233k-run2.json",
+              "nonce": "t60.3.12233k29bafdeef",
+              "prompt_tokens": 233823,
+              "completion_tokens": 368,
+              "prefill_tok_s": 10559.8,
+              "decode_tok_s": 193.9,
+              "t_first_token_s": 22.143,
+              "total_s": 24.035,
+              "vram_post_mib": 23697,
+              "vram_load_mib": 22780,
+              "engine_line": "12-19 09:25:36 basalt serve: prompt 233823 tokens = 0 reused + 233823 read in 22075 ms (10592.1 tok/s), 368 generated in 1897 ms (194.0 tok/s), drafts accepted 158 of 277, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233823/0c 22.1s 10592t/s  tg=368 194.8t/s acc=57% dl=1.8  ttft=22.1s  end=length  hit=98.8%  pcie=0.0%",
+              "draft_accept_pct": 57.0,
+              "reused": 0,
+              "read_tokens": 233823,
+              "read_ms": 22075,
+              "engine_pp_tok_s": 10592.1,
+              "generated_tokens": 368,
+              "generated_ms": 1897,
+              "engine_tg_tok_s": 194.0,
+              "accepted": 158,
+              "proposed": 277,
+              "checkpoints": 1,
+              "server_pp_tok_s": 10592.0,
+              "server_tg_tok_s": 194.8,
+              "server_acc_pct": 57,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 22.1,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 98.8,
+              "pcie_pct": 0.0
+            },
+            {
+              "version": "0.3.12",
+              "cell": "233k",
+              "run": 3,
+              "file": "D:/Github/qwen4-35b-a3b-rtx4090-audit/results/t6-v0.3.12-233k-run3.json",
+              "nonce": "t60.3.12233k343b559db",
+              "prompt_tokens": 233825,
+              "completion_tokens": 368,
+              "prefill_tok_s": 10734.4,
+              "decode_tok_s": 199.7,
+              "t_first_token_s": 21.783,
+              "total_s": 23.62,
+              "vram_post_mib": 23667,
+              "vram_load_mib": 22780,
+              "engine_line": "12-19 09:26:00 basalt serve: prompt 233825 tokens = 0 reused + 233825 read in 21708 ms (10771.2 tok/s), 368 generated in 1841 ms (199.9 tok/s), drafts accepted 160 of 263, 1 checkpoints",
+              "server_done_line": "[server] s1 done  pp=233825/0c 21.7s 10771t/s  tg=368 201.4t/s acc=61% dl=1.8  ttft=21.7s  end=length  hit=98.6%  pcie=0.0%",
+              "draft_accept_pct": 60.8,
+              "reused": 0,
+              "read_tokens": 233825,
+              "read_ms": 21708,
+              "engine_pp_tok_s": 10771.2,
+              "generated_tokens": 368,
+              "generated_ms": 1841,
+              "engine_tg_tok_s": 199.9,
+              "accepted": 160,
+              "proposed": 263,
+              "checkpoints": 1,
+              "server_pp_tok_s": 10771.0,
+              "server_tg_tok_s": 201.4,
+              "server_acc_pct": 61,
+              "draft_tokens_per_window": 1.8,
+              "server_ttft_s": 21.7,
+              "end_reason": "length",
+              "expert_cache_hit_pct": 98.6,
+              "pcie_pct": 0.0
+            }
+          ]
+        }
+      },
+      "delta_v0.3.12_vs_v0.3.3": {
+        "prefill_pct": 10.09,
+        "decode_pct": 19.87,
+        "engine_pp_pct": 9.9,
+        "engine_tg_pct": 19.65,
+        "server_pp_pct": 9.9,
+        "server_tg_pct": 19.94,
+        "t_first_token_s_pct": -9.21,
+        "server_ttft_s_pct": -9.4,
+        "vram_post_mean_delta_mib": 0.0,
+        "vram_load_delta_mib": 35,
+        "acceptance_delta_pp": 3.6,
+        "draft_proposed_delta": -99,
+        "all_v0312_runs_above_all_v033_decode": true,
+        "all_v0312_runs_above_all_v033_prefill": true,
+        "all_v0312_runs_above_all_v033_engine_tg": true,
+        "welch_t": {
+          "decode": {
+            "t": 6.91,
+            "df": 3.66
+          },
+          "prefill": {
+            "t": 5.12,
+            "df": 2.98
+          },
+          "engine_tg": {
+            "t": 7.02,
+            "df": 3.73
+          },
+          "engine_pp": {
+            "t": 8.14,
+            "df": 2.26
+          }
+        }
+      }
+    }
+  },
+  "six_problem_smoke": {
+    "0.3.3": [
+      {
+        "label": "none",
+        "effort": "none",
+        "wall_s": 2.75,
+        "completion_tokens": 809,
+        "decode_tok_s": 330.1,
+        "reasoning_chars": 0,
+        "correct": 5,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 136,
+          "F": 89
+        }
+      },
+      {
+        "label": "high",
+        "effort": "high",
+        "wall_s": 5.0,
+        "completion_tokens": 1906,
+        "decode_tok_s": 398.7,
+        "reasoning_chars": 2868,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      }
+    ],
+    "0.3.12": [
+      {
+        "label": "none",
+        "effort": "none",
+        "wall_s": 3.08,
+        "completion_tokens": 823,
+        "decode_tok_s": 311.2,
+        "reasoning_chars": 0,
+        "correct": 5,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 109,
+          "F": 89
+        }
+      },
+      {
+        "label": "high",
+        "effort": "high",
+        "wall_s": 6.26,
+        "completion_tokens": 1986,
+        "decode_tok_s": 327.0,
+        "reasoning_chars": 3174,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      }
+    ],
+    "expected": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    },
+    "summary": "Both versions: effort none 5/6 (E wrong: 136 for 0.3.3, 109 for 0.3.12), reasoning_chars 0; effort high 6/6 with reasoning (2868 vs 3174 chars). Single smoke run per effort/version, not the 368-token speed cell.",
+    "note": "Same wrong problem E at effort none for both versions; high effort answers all 6 correctly for both versions. Differences in short-prompt tok/s are one-shot and not part of the 368-token controlled cells."
+  },
+  "historical_comparison": {
+    "old_pack_v0.3.3_prose_single_run": {
+      "pack": "D:\\basalt-rtx40\\models\\Qwen4-35B-A3B-NVFP4.basalt",
+      "method": "scripts/basalt-bench.py (same prompt builder/question, temp 0.7, top_p 0.9, reasoning_effort none, 368 tokens, time-based nonce, 1 run per cell)",
+      "120k": {
+        "file": "results/basalt-120k-prose.json",
+        "prompt_tokens": 119935,
+        "completion_tokens": 368,
+        "prefill_tok_s": 10481.1,
+        "decode_tok_s": 183.9,
+        "vram": null
+      },
+      "233k": {
+        "file": "results/basalt-233k-prose.json",
+        "prompt_tokens": 233823,
+        "completion_tokens": 368,
+        "prefill_tok_s": 10391.5,
+        "decode_tok_s": 155.9,
+        "vram": null
+      }
+    },
+    "radixark_v0.3.3_old_method": {
+      "files": [
+        "results/basalt-ab-radix-spec8-summary.json",
+        "results/basalt-ab-radix-262k-summary.json"
+      ],
+      "method": "basalt-arm.ps1 + bench-strata.py (temp 0.0, server-default effort high -> thinking budget 168 tokens, fixed nonce, question 'Read the handbook and answer: which region is the Helios ingestion service deployed in? One line.', 2 runs where run 2 reused prompt cache; /v1/models readiness answered before load finished so first request queued during loading)",
+      "120k": {
+        "prompt_tokens": 119923,
+        "completion_tokens": 368,
+        "bench_decode_tok_s": 241.0,
+        "bench_decode_per_run": [
+          239.8,
+          242.1
+        ],
+        "engine_tg_tok_s_summary": 263.2,
+        "server_done": "[server] s1 done  pp=119923/0c 11.6s 10300t/s  tg=368 263.3t/s acc=56% dl=2.3  ttft=11.8s  end=length",
+        "prompt_reuse": "run 2: pp=119923/119919c 0.0s ... (119919 reused)"
+      },
+      "233k": {
+        "prompt_tokens": 233811,
+        "completion_tokens": 368,
+        "bench_decode_tok_s": 186.0,
+        "bench_decode_per_run": [
+          192.3,
+          179.8
+        ],
+        "engine_tg_tok_s_summary": 207.2,
+        "server_done": [
+          "[server] s1 done  pp=233811/0c 22.7s 10307t/s  tg=368 214.2t/s acc=53% dl=2.3  ttft=23.1s  end=length  hit=99.9%  pcie=0.4%",
+          "[server] s1 done  pp=233811/233807c 0.0s  tg=368 200.3t/s acc=50% dl=2.1  ttft=0.1s  end=length  hit=100.0%  pcie=0.4%"
+        ],
+        "prompt_reuse": "run 2: 233807 of 233811 reused"
+      },
+      "context_note": "These numbers use different sampling (temp 0), different question, server-side thinking budget, cached second run and a readiness race; they are NOT a controlled baseline for T6."
+    },
+    "t6_v0.3.12_vs_old_pack_prose_probe_pct": {
+      "120k_decode": 20.32,
+      "233k_decode": 28.48
+    },
+    "t6_v0.3.3_radix_vs_old_pack_prose_probe_pct": {
+      "120k_decode": 5.17,
+      "233k_decode": 7.18
+    },
+    "t6_v0.3.12_vs_radixark_old_method_decode_pct": {
+      "120k": -8.17,
+      "233k": 7.69
+    },
+    "fork_release_notes_context": [
+      "Basalt-RTX40 v0.3.8 release notes: 'Decode speed restored. 0.7.3's 16-bit expert tiles are ~18% slower on Ada ... The v0.3.6 path is back below 10.0: 266-308 t/s ...'",
+      "Basalt-RTX40 v0.3.11 release notes: seven KV cache formats and Qwen4-35B-A3B KV prefill improvements (new formats; int8 table on RTX 4080: prefill 8K/16K/32K 8079/11984/11929 t/s).",
+      "Basalt-RTX40 v0.3.12 release notes: bug-fix release after v0.3.11 (#23-#30), including #24 700 MiB minimum VRAM reserve; #26 prefix reuse; no pack/config change."
+    ],
+    "note": "Release notes are context only; T6 does not isolate which kernel/change produced the measured gain."
+  },
+  "evidence": {
+    "engine_log": "C:\\Users\\MSI\\.cache\\basalt\\6bfcb9bb3f8ad8a0\\engine.log",
+    "drafter_confirmed": {
+      "summary": "MTP drafter (basalt mtp: draft layer loaded) in both versions; no DFlash2 lines and no draft flags in server args. RadixArk pack carries no DFlash2 section.",
+      "0.3.3": {
+        "120k": [
+          "12-19 09:18:50 basalt mtp: draft layer loaded, 423 MiB of VRAM (experts 216, dense 42), files read in 0.01 s (18503 MiB/s)",
+          "12-19 09:18:51 basalt generate: session is up (engine Basalt-RTX40-v0.3.3)",
+          "12-19 09:19:18 basalt mtp: draft head over 106568 tokens (221.1 MiB)"
+        ],
+        "233k": [
+          "12-19 09:20:28 basalt mtp: draft layer loaded, 571 MiB of VRAM (experts 216, dense 42), files read in 0.02 s (15474 MiB/s)",
+          "12-19 09:20:29 basalt generate: session is up (engine Basalt-RTX40-v0.3.3)",
+          "12-19 09:20:57 basalt mtp: draft head over 106568 tokens (221.1 MiB)"
+        ]
+      },
+      "0.3.12": {
+        "120k": [
+          "12-19 09:22:28 basalt mtp: draft layer loaded, 429 MiB of VRAM (experts 216, dense 42), files read in 0.15 s (1689 MiB/s)",
+          "12-19 09:22:29 basalt generate: session is up (engine Basalt-RTX40-v0.3.12)",
+          "12-19 09:23:03 basalt mtp: draft head over 106568 tokens (221.1 MiB)"
+        ],
+        "233k": [
+          "12-19 09:24:04 basalt mtp: draft layer loaded, 577 MiB of VRAM (experts 216, dense 42), files read in 0.04 s (7251 MiB/s)",
+          "12-19 09:24:05 basalt generate: session is up (engine Basalt-RTX40-v0.3.12)",
+          "12-19 09:24:41 basalt mtp: draft head over 106568 tokens (221.1 MiB)"
+        ]
+      }
+    },
+    "server_start_lines": {
+      "0.3.3": {
+        "120k": [
+          "[server] Qwen4-35B-A3B RadixArk NVFP4  ctx=131072 kv=int8 ple-io=ram resident-experts max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+          "[server] loaded   19.7GiB 37.6s  cuda0=19.2GiB ram=0.5GiB",
+          "[server] kv       0.3/1.7GiB cuda0 elastic slots=1",
+          "[server] slots    slots 1 - up to 131072 ctx, others queue",
+          "[server] weights  loaded, ctx=131072 images=on"
+        ],
+        "233k": [
+          "[server] Qwen4-35B-A3B RadixArk NVFP4  ctx=262144 kv=int8 ple-io=ram resident-experts max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+          "[server] loaded   19.7GiB 39.0s  cuda0=19.2GiB ram=0.5GiB",
+          "[server] kv       0.4/3.3GiB cuda0 elastic slots=1",
+          "[server] slots    slots 1 - up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ]
+      },
+      "0.3.12": {
+        "120k": [
+          "[server] Qwen4-35B-A3B RadixArk NVFP4  ctx=131072 kv=int8 ple-io=ram resident-experts max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+          "[server] loaded   39.9GiB 33.4s  cuda0=19.2GiB ram=0.5GiB n-gram table=20.2GiB",
+          "[server] kv       0.3/1.8GiB cuda0 elastic slots=1 ceiling=131072",
+          "[server] slots    slots 1 - up to 131072 ctx, others queue",
+          "[server] weights  loaded, ctx=131072 images=on"
+        ],
+        "233k": [
+          "[server] Qwen4-35B-A3B RadixArk NVFP4  ctx=262144 kv=int8 ple-io=ram resident-experts max-running=1 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+          "[server] loaded   39.9GiB 34.7s  cuda0=19.2GiB ram=0.5GiB n-gram table=20.2GiB",
+          "[server] kv       0.4/3.5GiB cuda0 elastic slots=1 ceiling=262144",
+          "[server] slots    slots 1 - up to 262144 ctx, others queue",
+          "[server] weights  loaded, ctx=262144 images=on"
+        ]
+      }
+    },
+    "runtime_lines": {
+      "0.3.3": {
+        "ram_table": "12-19 09:18:49 / 09:20:26 basalt: PLE table 20.27 GiB staged in anonymous RAM (large pages refused for 21762146304 B (GetLargePageMinimum=2097152, VirtualAlloc error 1314); using 4 KB pages, unbuffered)",
+        "prompt_chunk": "basalt serve: prompt chunk auto: 65536 tokens, a 384-slot ring",
+        "vram_free_with_everything_loaded_mib": {
+          "120k": 1991,
+          "233k": 1853
+        }
+      },
+      "0.3.12": {
+        "ram_table": "12-19 09:22:26 / 09:24:03 basalt: n-gram table 20.27 GiB: its RAM taken in 1.2 s / 1.1 s (... locked 20752 MiB via working-set minimum + VirtualLock), read in the start's pass",
+        "prompt_chunk": "basalt serve: prompt chunk auto: 16384 tokens, a 384-slot ring",
+        "prompt_path_warmed": "basalt serve: prompt path warmed by two internal prompts of 16385 and 8449 tokens (both read) in 2.9 s",
+        "verify_window": "basalt verify: window up to 8 tokens, 115.6 MiB of device buffers (100% VRAM resident: zero-doorbell graph)",
+        "vram_free_with_everything_loaded_mib": {
+          "120k": 1848,
+          "233k": 1716
+        }
+      },
+      "note": "Both versions stage the same 20.27 GiB table in system RAM (v0.3.3 calls it PLE table, v0.3.12 calls it n-gram table and shows it in the server 'loaded' line). GPU weight placement is unchanged (cuda0=19.2GiB, ram=0.5GiB)."
+    },
+    "prompt_cache": "All 12 engine finish lines report '0 reused + N read' and all 12 nonces are unique, so prefix cache did not contribute. The 'hit=' field in s1 done is the expert-cache hit rate (98.6-100.0%).",
+    "engine_finish_lines": {
+      "0.3.3": {
+        "120k": [
+          "12-19 09:19:37 basalt serve: prompt 119936 tokens = 0 reused + 119936 read in 12587 ms (9528.5 tok/s), 368 generated in 1925 ms (191.2 tok/s), drafts accepted 171 of 313, 1 checkpoints",
+          "12-19 09:19:51 basalt serve: prompt 119935 tokens = 0 reused + 119935 read in 12299 ms (9752.0 tok/s), 368 generated in 1843 ms (199.6 tok/s), drafts accepted 184 of 345, 1 checkpoints",
+          "12-19 09:20:06 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 12067 ms (9939.1 tok/s), 368 generated in 1939 ms (189.8 tok/s), drafts accepted 170 of 330, 1 checkpoints"
+        ],
+        "233k": [
+          "12-19 09:21:28 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23866 ms (9797.3 tok/s), 368 generated in 2195 ms (167.6 tok/s), drafts accepted 162 of 290, 1 checkpoints",
+          "12-19 09:21:54 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23688 ms (9870.9 tok/s), 368 generated in 2137 ms (172.2 tok/s), drafts accepted 186 of 321, 1 checkpoints",
+          "12-19 09:22:20 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 23925 ms (9773.1 tok/s), 368 generated in 2266 ms (162.4 tok/s), drafts accepted 162 of 300, 1 checkpoints"
+        ]
+      },
+      "0.3.12": {
+        "120k": [
+          "12-19 09:23:23 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10978 ms (10924.8 tok/s), 368 generated in 1619 ms (227.3 tok/s), drafts accepted 169 of 277, 1 checkpoints",
+          "12-19 09:23:35 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10742 ms (11165.8 tok/s), 368 generated in 1673 ms (219.9 tok/s), drafts accepted 156 of 266, 1 checkpoints",
+          "12-19 09:23:48 basalt serve: prompt 119937 tokens = 0 reused + 119937 read in 10675 ms (11235.7 tok/s), 368 generated in 1705 ms (215.9 tok/s), drafts accepted 156 of 265, 1 checkpoints"
+        ],
+        "233k": [
+          "12-19 09:25:12 basalt serve: prompt 233824 tokens = 0 reused + 233824 read in 21272 ms (10992.1 tok/s), 368 generated in 1779 ms (206.9 tok/s), drafts accepted 166 of 272, 1 checkpoints",
+          "12-19 09:25:36 basalt serve: prompt 233823 tokens = 0 reused + 233823 read in 22075 ms (10592.1 tok/s), 368 generated in 1897 ms (194.0 tok/s), drafts accepted 158 of 277, 1 checkpoints",
+          "12-19 09:26:00 basalt serve: prompt 233825 tokens = 0 reused + 233825 read in 21708 ms (10771.2 tok/s), 368 generated in 1841 ms (199.9 tok/s), drafts accepted 160 of 263, 1 checkpoints"
+        ]
+      }
+    },
+    "server_done_lines": {
+      "0.3.3": {
+        "120k": [
+          "[server] s1 done  pp=119936/0c 12.6s 9529t/s  tg=368 192.0t/s acc=55% dl=1.9  ttft=12.8s  end=length  hit=100.0%  pcie=0.0%",
+          "[server] s1 done  pp=119935/0c 12.3s 9752t/s  tg=368 200.5t/s acc=53% dl=2.0  ttft=12.4s  end=length  hit=100.0%  pcie=0.0%",
+          "[server] s1 done  pp=119937/0c 12.1s 9939t/s  tg=368 190.5t/s acc=52% dl=1.9  ttft=12.1s  end=length  hit=100.0%  pcie=0.0%"
+        ],
+        "233k": [
+          "[server] s1 done  pp=233824/0c 23.9s 9797t/s  tg=368 168.3t/s acc=56% dl=1.8  ttft=24.3s  end=length  hit=100.0%  pcie=0.6%",
+          "[server] s1 done  pp=233824/0c 23.7s 9871t/s  tg=368 172.8t/s acc=58% dl=2.0  ttft=23.8s  end=length  hit=99.9%  pcie=1.0%",
+          "[server] s1 done  pp=233824/0c 23.9s 9773t/s  tg=368 163.0t/s acc=54% dl=1.8  ttft=24.0s  end=length  hit=99.9%  pcie=0.8%"
+        ]
+      },
+      "0.3.12": {
+        "120k": [
+          "[server] s1 done  pp=119937/0c 11.0s 10925t/s  tg=368 229.0t/s acc=61% dl=1.8  ttft=11.1s  end=length  hit=100.0%  pcie=0.0%",
+          "[server] s1 done  pp=119937/0c 10.7s 11166t/s  tg=368 221.4t/s acc=59% dl=1.7  ttft=10.8s  end=length  hit=99.8%  pcie=0.0%",
+          "[server] s1 done  pp=119937/0c 10.7s 11236t/s  tg=368 217.2t/s acc=59% dl=1.7  ttft=10.7s  end=length  hit=99.8%  pcie=0.0%"
+        ],
+        "233k": [
+          "[server] s1 done  pp=233824/0c 21.3s 10992t/s  tg=368 208.2t/s acc=61% dl=1.8  ttft=21.5s  end=length  hit=98.9%  pcie=0.0%",
+          "[server] s1 done  pp=233823/0c 22.1s 10592t/s  tg=368 194.8t/s acc=57% dl=1.8  ttft=22.1s  end=length  hit=98.8%  pcie=0.0%",
+          "[server] s1 done  pp=233825/0c 21.7s 10771t/s  tg=368 201.4t/s acc=61% dl=1.8  ttft=21.7s  end=length  hit=98.6%  pcie=0.0%"
+        ]
+      }
+    },
+    "stale_raw_summary_note": "results/t6-v0.3.3-summary.json stores the last 6 drafter lines at readiness; for the 120k block this includes one line from the previous server start (09:17:30). The current 120k server lines are 09:18:50 draft layer loaded / 09:18:51 session up / 09:19:18 draft head over; all measured runs are 09:19:37-09:20:06 (120k) and 09:21:28-09:22:20 (233k).",
+    "quality_six_problem_engine_lines": {
+      "0.3.3": [
+        "12-19 09:20:09 basalt serve: prompt 262 tokens = 0 reused + 262 read in 236 ms (1110.0 tok/s), 809 generated in 2458 ms (329.1 tok/s), drafts accepted 590 of 1033, 1 checkpoints",
+        "12-19 09:20:14 basalt serve: prompt 261 tokens = 0 reused + 261 read in 150 ms (1744.5 tok/s), 1906 generated in 4784 ms (398.4 tok/s), drafts accepted 1496 of 2203, 1 checkpoints"
+      ],
+      "0.3.12": [
+        "12-19 09:23:51 basalt serve: prompt 262 tokens = 0 reused + 262 read in 388 ms (676.1 tok/s), 823 generated in 2643 ms (311.4 tok/s), drafts accepted 589 of 887, 1 checkpoints",
+        "12-19 09:23:57 basalt serve: prompt 261 tokens = 0 reused + 261 read in 168 ms (1549.8 tok/s), 1986 generated in 6074 ms (326.9 tok/s), drafts accepted 1467 of 2112, 1 checkpoints"
+      ]
+    }
+  },
+  "artifacts": {
+    "aggregate_json": "results/t6-basalt-2026-12-19.json",
+    "summaries": [
+      "results/t6-v0.3.3-summary.json",
+      "results/t6-v0.3.12-summary.json"
+    ],
+    "per_run_glob": "results/t6-v0.3.3-{120k,233k}-run{1,2,3}.json, results/t6-v0.3.12-{120k,233k}-run{1,2,3}.json",
+    "six_problems": [
+      "results/t6-v0.3.3-six-problems.json",
+      "results/t6-v0.3.12-six-problems.json"
+    ],
+    "scripts": [
+      "scripts/t6-basalt.ps1",
+      "scripts/t6-bench-basalt.py",
+      "scripts/t6-six-problems.py",
+      "scripts/real-test.py"
+    ],
+    "console_logs": [
+      "logs/t6-v033-console.log",
+      "logs/t6-v0312-console.log"
+    ],
+    "server_logs": [
+      "logs/t6-v0.3.3-120k-server.log",
+      "logs/t6-v0.3.3-233k-server.log",
+      "logs/t6-v0.3.12-120k-server.log",
+      "logs/t6-v0.3.12-233k-server.log"
+    ],
+    "engine_log": "C:\\Users\\MSI\\.cache\\basalt\\6bfcb9bb3f8ad8a0\\engine.log",
+    "report": "T6-BASALT-2026-12-19.md"
+  },
+  "idle_vram_mib_after": 1636,
+  "idle_vram_mib_recheck": 1758,
+  "notes": [
+    "All 12 timed runs: ok=true, completion_tokens=368, reasoning_chars=0, prompt_tokens match engine log, nonce unique.",
+    "v0.3.12 loads/runs the same MTP drafter (draft layer loaded 429/577 MiB vs 423/571 MiB in v0.3.3); no DFlash2 path active.",
+    "v0.3.12 server line reports total loaded 39.9GiB including n-gram table=20.2GiB; v0.3.3 reports 19.7GiB (cuda0=19.2GiB ram=0.5GiB) but its engine log shows the same 20.27 GiB PLE table staged in anonymous RAM. GPU VRAM post-run is effectively unchanged (-68 MiB @120k, ~0 @233k).",
+    "VRAM idle after stopping all servers/engines: 1636 MiB (nvidia-smi)."
+  ]
+}

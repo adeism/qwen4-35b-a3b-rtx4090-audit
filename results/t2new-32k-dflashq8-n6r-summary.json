@@ -1,0 +1,18 @@
+﻿{
+    "name":  "t2new-32k-dflashq8-n6r",
+    "spec":  "draft-dflash",
+    "draft_file":  "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max":  6,
+    "ctx":  32768,
+    "ok":  true,
+    "prompt_tokens":  30664,
+    "prefill":  7408.38275033552,
+    "decode":  141.48361180289444,
+    "peak_gpu_used_mib":  22149,
+    "acceptance":  [
+                       "0.20.081.000 I slot print_timing: id  0 | task 0 | draft acceptance = 0.25668 (  221 accepted /   861 generated), mean len =  2.52",
+                       "0.20.081.001 I slot print_timing: id  0 | task 0 |      acc per pos = (0.414, 0.338, 0.297, 0.214, 0.152, 0.110)",
+                       "0.20.081.043 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    145    145, #gen drafts =    145, #acc drafts =    60, #gen tokens =    861, #acc tokens =   221, #mean acc len = 2.52, #acc rate/pos = (0.414, 0.338, 0.297, 0.214, 0.152, 0.110), dur(b,g,a) = 0.001, 393.988, 0.038 ms"
+                   ],
+    "server_exe":  "C:\\Users\\MSI\\qwen4-a3b-bench\\llama-b13400\\llama-server.exe"
+}

@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.3-120k-run1",
+  "engine": "basalt-rtx40 0.3.3",
+  "target_chars": 615000,
+  "nonce": "t60.3.3120k1e3aa300c",
+  "effort": "none",
+  "prompt_tokens": 119936,
+  "completion_tokens": 368,
+  "t_first_token_s": 13.863,
+  "total_s": 15.785,
+  "prefill_tok_s": 8651.2,
+  "decode_tok_s": 191.0,
+  "reasoning_chars": 0,
+  "answer_chars": 2082,
+  "answer": "Scheduling long prompts on a single GPU presents a set of unique challenges that demand careful orchestration of memory, compute, and temporal resources. When you're working with a single graphics processing unit, the fundamental constraint is that you can only execute one batch of operations at a t"
+}

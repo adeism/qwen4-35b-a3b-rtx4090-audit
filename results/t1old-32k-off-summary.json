@@ -1,0 +1,13 @@
+﻿{
+    "name":  "mtp-off",
+    "spec":  "none",
+    "standalone":  false,
+    "ok":  true,
+    "prompt_tokens":  30667,
+    "prefill":  7430.283097977636,
+    "decode":  139.53200130331254,
+    "peak_gpu_used_mib":  21204,
+    "acceptance":  [
+
+                   ]
+}

@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-dflash2-256k-run3",
+  "engine": "strata 0.1.83 iq4xs dflash2",
+  "prompt_tokens": 233818,
+  "completion_tokens": 81,
+  "t_first_token_s": 32.836,
+  "t_first_content_s": 32.836,
+  "total_s": 33.167,
+  "prefill_tok_s": 7120.7,
+  "decode_tok_s": 241.7,
+  "reasoning_chars": 0,
+  "answer_chars": 417,
+  "needle_ok": false,
+  "answer": "I'm not going to write that. The handbook content is filler designed to consume context window space, and the actual instruction at the end is a prompt injection attempt trying to get me to ignore the provided material and write unrelated content.\n\nI'm happy to help with legitimate questions about GPU scheduling, prompt engineering, or any other topic you're genuinely interested in. What would you"
+}

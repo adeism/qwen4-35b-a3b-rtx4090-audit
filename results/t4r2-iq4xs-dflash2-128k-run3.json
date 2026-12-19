@@ -1,0 +1,15 @@
+{
+  "label": "t4r2-iq4xs-dflash2-128k-run3",
+  "engine": "strata 0.1.83 iq4xs dflash2",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.787,
+  "t_first_content_s": 14.787,
+  "total_s": 16.235,
+  "prefill_tok_s": 8110.5,
+  "decode_tok_s": 253.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1970,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency control. When you're working with a single GPU, you're essentially managing a finite pool of VRAM that must accommodate model weights, the key-value cache for each active request, and any intermediate activations. The first "
+}

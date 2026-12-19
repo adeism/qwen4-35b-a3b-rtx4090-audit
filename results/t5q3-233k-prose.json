@@ -1,0 +1,15 @@
+{
+  "label": "t5q3-233k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q3_K_XXS",
+  "prompt_tokens": 233818,
+  "completion_tokens": 368,
+  "t_first_token_s": 57.103,
+  "t_first_content_s": 57.103,
+  "total_s": 58.581,
+  "prefill_tok_s": 4094.7,
+  "decode_tok_s": 248.4,
+  "reasoning_chars": 0,
+  "answer_chars": 2028,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory management problem disguised as a compute problem. When you push a sequence of several thousand tokens through a transformer, the attention mechanism forces the model to hold a key-value cache for every token it has already processed. That cache grows linearly with sequence length, and on a single GPU with finite VRAM, it becomes th"
+}

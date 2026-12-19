@@ -1,0 +1,587 @@
+{
+  "date": "2026-12-17",
+  "engine": "strata 0.1.83 (terminal 0.2.33, main route)",
+  "quant_models": {
+    "GSQ-RCO-Q4_K_S": {
+      "shard1_bytes": 20924383520,
+      "shard2_q8_bytes": 21760487616,
+      "pack_dense_bytes": 1868714496,
+      "vram_after_load_mib": 22788,
+      "config": "D:\\\\Github\\\\qwen3.8\\\\Strata\\\\strata-qwen4-35b-a3b-gsq-rco-q4_k_s.json",
+      "config_128k": "logs/configs/t5-q4ks-128k.json"
+    },
+    "GSQ-RCO-Q3_K_XXS": {
+      "shard1_bytes": 14460526880,
+      "vram_after_load_mib": 16682,
+      "config": "D:\\\\Github\\\\qwen3.8\\\\Strata\\\\strata-qwen4-35b-a3b-gsq-rco-q3_k_xxs.json"
+    }
+  },
+  "q4ks": {
+    "prose_runs": [
+      {
+        "file": "results/t5-120k-prose-r2.json",
+        "label": "t5-120k-prose-r2",
+        "prompt_tokens": 119928,
+        "completion_tokens": 368,
+        "prefill_tok_s": 7385.3,
+        "decode_tok_s": 237.6
+      },
+      {
+        "file": "results/t5-120k-prose.json",
+        "label": "t5-120k-prose",
+        "prompt_tokens": 119928,
+        "completion_tokens": 368,
+        "prefill_tok_s": 7591.8,
+        "decode_tok_s": 247.7
+      },
+      {
+        "file": "results/t5-128k-120k-prose.json",
+        "label": "t5-128k-120k-prose",
+        "prompt_tokens": 119929,
+        "completion_tokens": 368,
+        "prefill_tok_s": 7387.3,
+        "decode_tok_s": 242.7
+      },
+      {
+        "file": "results/t5-128k-16k-prose-r2.json",
+        "label": "t5-128k-16k-prose-r2",
+        "prompt_tokens": 16452,
+        "completion_tokens": 368,
+        "prefill_tok_s": 6861.1,
+        "decode_tok_s": 262.2
+      },
+      {
+        "file": "results/t5-128k-16k-prose.json",
+        "label": "t5-128k-16k-prose",
+        "prompt_tokens": 16453,
+        "completion_tokens": 368,
+        "prefill_tok_s": 6335.6,
+        "decode_tok_s": 262.1
+      },
+      {
+        "file": "results/t5-16k-prose-r2.json",
+        "label": "t5-16k-prose-r2",
+        "prompt_tokens": 16454,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4061.4,
+        "decode_tok_s": 266.0
+      },
+      {
+        "file": "results/t5-16k-prose.json",
+        "label": "t5-16k-prose",
+        "prompt_tokens": 16451,
+        "completion_tokens": 368,
+        "prefill_tok_s": 6845.9,
+        "decode_tok_s": 271.5
+      },
+      {
+        "file": "results/t5-233k-prose.json",
+        "label": "t5-233k-prose",
+        "prompt_tokens": 233818,
+        "completion_tokens": 368,
+        "prefill_tok_s": 6871.9,
+        "decode_tok_s": 222.2
+      },
+      {
+        "file": "results/t5-2k-prose.json",
+        "label": "t5-2k-prose",
+        "prompt_tokens": 569,
+        "completion_tokens": 127,
+        "prefill_tok_s": 835.5,
+        "decode_tok_s": 273.3
+      }
+    ],
+    "summary_16k": {
+      "n": 4,
+      "prefill_mean": 6026.0,
+      "decode_mean": 265.4,
+      "prefill_min": 4061.4,
+      "prefill_max": 6861.1
+    },
+    "summary_120k": {
+      "n": 3,
+      "prefill_mean": 7454.8,
+      "decode_mean": 242.7,
+      "prefill_min": 7385.3,
+      "prefill_max": 7591.8
+    },
+    "summary_233k": {
+      "n": 1,
+      "prefill_mean": 6871.9,
+      "decode_mean": 222.2,
+      "prefill_min": 6871.9,
+      "prefill_max": 6871.9
+    },
+    "reasoning": [
+      {
+        "label": "off-1",
+        "effort": "off",
+        "budget": null,
+        "wall_s": 4.45,
+        "t_first_s": 1.91,
+        "prompt_tokens": 262,
+        "completion_tokens": 821,
+        "reasoning_chars": 0,
+        "content_chars": 1368,
+        "decode_tok_s": 323.5,
+        "correct": 4,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 126,
+          "D": 385,
+          "E": 136,
+          "F": 89
+        }
+      },
+      {
+        "label": "high-1",
+        "effort": "high",
+        "budget": 20000,
+        "wall_s": 5.5,
+        "t_first_s": 0.24,
+        "prompt_tokens": 261,
+        "completion_tokens": 1975,
+        "reasoning_chars": 2912,
+        "content_chars": 57,
+        "decode_tok_s": 375.2,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "xhigh-1",
+        "effort": "xhigh",
+        "budget": 20000,
+        "wall_s": 5.29,
+        "t_first_s": 0.24,
+        "prompt_tokens": 262,
+        "completion_tokens": 1845,
+        "reasoning_chars": 2887,
+        "content_chars": 57,
+        "decode_tok_s": 365.6,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "off-2",
+        "effort": "off",
+        "budget": null,
+        "wall_s": 1.57,
+        "t_first_s": 0.09,
+        "prompt_tokens": 262,
+        "completion_tokens": 516,
+        "reasoning_chars": 0,
+        "content_chars": 797,
+        "decode_tok_s": 348.3,
+        "correct": 2,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 5,
+          "C": 776,
+          "D": 385,
+          "E": 136,
+          "F": 55
+        }
+      },
+      {
+        "label": "high-2",
+        "effort": "high",
+        "budget": 20000,
+        "wall_s": 4.92,
+        "t_first_s": 0.08,
+        "prompt_tokens": 261,
+        "completion_tokens": 1782,
+        "reasoning_chars": 2535,
+        "content_chars": 57,
+        "decode_tok_s": 368.4,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "xhigh-2",
+        "effort": "xhigh",
+        "budget": 20000,
+        "wall_s": 6.54,
+        "t_first_s": 0.1,
+        "prompt_tokens": 262,
+        "completion_tokens": 2054,
+        "reasoning_chars": 3079,
+        "content_chars": 57,
+        "decode_tok_s": 319.0,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      }
+    ],
+    "needle_120k": {
+      "kind": "t5-needle",
+      "chars": 615000,
+      "effort": "high",
+      "prompt_tokens": 119980,
+      "completion_tokens": 105,
+      "t_first_s": 16.3,
+      "total_s": 16.603,
+      "prefill_tok_s": 7360.8,
+      "decode_tok_s": 343.1,
+      "reasoning_chars": 199,
+      "answer_chars": 66,
+      "needles_ok": 4,
+      "needles_total": 4,
+      "needles": [
+        {
+          "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+          "expected": "ap-southeast-3",
+          "ok": true
+        },
+        {
+          "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+          "expected": "47",
+          "ok": true
+        },
+        {
+          "question": "Who signed off on the rollback of the billing pipeline?",
+          "expected": "Rahmawati",
+          "ok": true
+        },
+        {
+          "question": "What checksum was recorded for the compaction job?",
+          "expected": "0x9F3A-B71C",
+          "ok": true
+        }
+      ],
+      "answer": "1: ap-southeast-3\n2: 47 retry attempts\n3: Rahmawati\n4: 0x9F3A-B71C"
+    },
+    "needle_233k": {
+      "kind": "t5-needle",
+      "chars": 1200000,
+      "effort": "high",
+      "prompt_tokens": 233868,
+      "completion_tokens": 112,
+      "t_first_s": 36.045,
+      "total_s": 36.413,
+      "prefill_tok_s": 6488.1,
+      "decode_tok_s": 301.9,
+      "reasoning_chars": 227,
+      "answer_chars": 74,
+      "needles_ok": 4,
+      "needles_total": 4,
+      "needles": [
+        {
+          "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+          "expected": "ap-southeast-3",
+          "ok": true
+        },
+        {
+          "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+          "expected": "47",
+          "ok": true
+        },
+        {
+          "question": "Who signed off on the rollback of the billing pipeline?",
+          "expected": "Rahmawati",
+          "ok": true
+        },
+        {
+          "question": "What checksum was recorded for the compaction job?",
+          "expected": "0x9F3A-B71C",
+          "ok": true
+        }
+      ],
+      "answer": "1: ap-southeast-3\n2: 47 retry attempts per job\n3: Rahmawati\n4: 0x9F3A-B71C"
+    }
+  },
+  "q3xxs": {
+    "prose_runs": [
+      {
+        "file": "results/t5q3-120k-prose-r2.json",
+        "label": "t5q3-120k-prose-r2",
+        "prompt_tokens": 119930,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4338.2,
+        "decode_tok_s": 267.8
+      },
+      {
+        "file": "results/t5q3-120k-prose.json",
+        "label": "t5q3-120k-prose",
+        "prompt_tokens": 119927,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4690.8,
+        "decode_tok_s": 279.9
+      },
+      {
+        "file": "results/t5q3-16k-prose-r2.json",
+        "label": "t5q3-16k-prose-r2",
+        "prompt_tokens": 16451,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4441.5,
+        "decode_tok_s": 289.8
+      },
+      {
+        "file": "results/t5q3-16k-prose.json",
+        "label": "t5q3-16k-prose",
+        "prompt_tokens": 16452,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4661.8,
+        "decode_tok_s": 291.5
+      },
+      {
+        "file": "results/t5q3-233k-prose.json",
+        "label": "t5q3-233k-prose",
+        "prompt_tokens": 233818,
+        "completion_tokens": 368,
+        "prefill_tok_s": 4094.7,
+        "decode_tok_s": 248.4
+      }
+    ],
+    "summary_16k": {
+      "n": 2,
+      "prefill_mean": 4551.6,
+      "decode_mean": 290.6,
+      "prefill_min": 4441.5,
+      "prefill_max": 4661.8
+    },
+    "summary_120k": {
+      "n": 2,
+      "prefill_mean": 4514.5,
+      "decode_mean": 273.9,
+      "prefill_min": 4338.2,
+      "prefill_max": 4690.8
+    },
+    "summary_233k": {
+      "n": 1,
+      "prefill_mean": 4094.7,
+      "decode_mean": 248.4,
+      "prefill_min": 4094.7,
+      "prefill_max": 4094.7
+    },
+    "reasoning": [
+      {
+        "label": "off-1",
+        "effort": "off",
+        "budget": null,
+        "wall_s": 4.36,
+        "t_first_s": 1.94,
+        "prompt_tokens": 262,
+        "completion_tokens": 1024,
+        "reasoning_chars": 0,
+        "content_chars": 1416,
+        "decode_tok_s": 422.9,
+        "correct": 0,
+        "of": 6,
+        "answer": null
+      },
+      {
+        "label": "high-1",
+        "effort": "high",
+        "budget": 20000,
+        "wall_s": 14.4,
+        "t_first_s": 0.48,
+        "prompt_tokens": 261,
+        "completion_tokens": 6296,
+        "reasoning_chars": 8082,
+        "content_chars": 60,
+        "decode_tok_s": 452.1,
+        "correct": 5,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 338350,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "xhigh-1",
+        "effort": "xhigh",
+        "budget": 20000,
+        "wall_s": 45.59,
+        "t_first_s": 0.53,
+        "prompt_tokens": 262,
+        "completion_tokens": 20064,
+        "reasoning_chars": 26788,
+        "content_chars": 57,
+        "decode_tok_s": 445.3,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "off-2",
+        "effort": "off",
+        "budget": null,
+        "wall_s": 2.58,
+        "t_first_s": 0.15,
+        "prompt_tokens": 262,
+        "completion_tokens": 1024,
+        "reasoning_chars": 0,
+        "content_chars": 1416,
+        "decode_tok_s": 421.4,
+        "correct": 0,
+        "of": 6,
+        "answer": null
+      },
+      {
+        "label": "high-2",
+        "effort": "high",
+        "budget": 20000,
+        "wall_s": 14.1,
+        "t_first_s": 0.07,
+        "prompt_tokens": 261,
+        "completion_tokens": 6371,
+        "reasoning_chars": 8179,
+        "content_chars": 60,
+        "decode_tok_s": 454.0,
+        "correct": 5,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 338350,
+          "E": 115,
+          "F": 89
+        }
+      },
+      {
+        "label": "xhigh-2",
+        "effort": "xhigh",
+        "budget": 20000,
+        "wall_s": 16.6,
+        "t_first_s": 0.09,
+        "prompt_tokens": 262,
+        "completion_tokens": 7561,
+        "reasoning_chars": 10081,
+        "content_chars": 57,
+        "decode_tok_s": 457.9,
+        "correct": 6,
+        "of": 6,
+        "answer": {
+          "A": 401,
+          "B": 4,
+          "C": 269,
+          "D": 385,
+          "E": 115,
+          "F": 89
+        }
+      }
+    ],
+    "needle_120k": {
+      "kind": "t5-needle",
+      "chars": 615000,
+      "effort": "high",
+      "prompt_tokens": 119980,
+      "completion_tokens": 118,
+      "t_first_s": 27.192,
+      "total_s": 27.517,
+      "prefill_tok_s": 4412.3,
+      "decode_tok_s": 360.0,
+      "reasoning_chars": 314,
+      "answer_chars": 51,
+      "needles_ok": 4,
+      "needles_total": 4,
+      "needles": [
+        {
+          "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+          "expected": "ap-southeast-3",
+          "ok": true
+        },
+        {
+          "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+          "expected": "47",
+          "ok": true
+        },
+        {
+          "question": "Who signed off on the rollback of the billing pipeline?",
+          "expected": "Rahmawati",
+          "ok": true
+        },
+        {
+          "question": "What checksum was recorded for the compaction job?",
+          "expected": "0x9F3A-B71C",
+          "ok": true
+        }
+      ],
+      "answer": "1: ap-southeast-3\n2: 47\n3: Rahmawati\n4: 0x9F3A-B71C"
+    },
+    "needle_233k": {
+      "kind": "t5-needle",
+      "chars": 1200000,
+      "effort": "high",
+      "prompt_tokens": 233868,
+      "completion_tokens": 112,
+      "t_first_s": 57.038,
+      "total_s": 57.366,
+      "prefill_tok_s": 4100.2,
+      "decode_tok_s": 338.5,
+      "reasoning_chars": 227,
+      "answer_chars": 74,
+      "needles_ok": 4,
+      "needles_total": 4,
+      "needles": [
+        {
+          "question": "Which AWS-style region is the Helios ingestion service deployed in?",
+          "expected": "ap-southeast-3",
+          "ok": true
+        },
+        {
+          "question": "Exactly how many retry attempts is the dispatch worker budgeted for?",
+          "expected": "47",
+          "ok": true
+        },
+        {
+          "question": "Who signed off on the rollback of the billing pipeline?",
+          "expected": "Rahmawati",
+          "ok": true
+        },
+        {
+          "question": "What checksum was recorded for the compaction job?",
+          "expected": "0x9F3A-B71C",
+          "ok": true
+        }
+      ],
+      "answer": "1: ap-southeast-3\n2: 47 retry attempts per job\n3: Rahmawati\n4: 0x9F3A-B71C"
+    }
+  }
+}

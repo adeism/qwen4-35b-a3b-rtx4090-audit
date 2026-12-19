@@ -1,0 +1,15 @@
+{
+  "label": "t4-iq4xs-dflash2-128k-run3",
+  "engine": "strata 0.1.83 iq4xs dflash2",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.783,
+  "t_first_content_s": 14.783,
+  "total_s": 16.199,
+  "prefill_tok_s": 8112.2,
+  "decode_tok_s": 259.3,
+  "reasoning_chars": 0,
+  "answer_chars": 1776,
+  "needle_ok": false,
+  "answer": "## Scheduling Long Prompts on a Single GPU\n\nWhen you're working with large language models on constrained hardware, the fundamental challenge is that a single GPU can only hold so much in memory at once, and long prompts eat that memory alive. A model like Llama 3 70B in full precision demands hundreds of gigabytes, so you're already quantizing down to 4-bit or 8-bit just to get the weights loaded"
+}

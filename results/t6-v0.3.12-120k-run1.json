@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.12-120k-run1",
+  "engine": "basalt-rtx40 0.3.12",
+  "target_chars": 615000,
+  "nonce": "t60.3.12120k15d422ca7",
+  "effort": "none",
+  "prompt_tokens": 119937,
+  "completion_tokens": 368,
+  "t_first_token_s": 12.015,
+  "total_s": 13.623,
+  "prefill_tok_s": 9982.5,
+  "decode_tok_s": 228.1,
+  "reasoning_chars": 0,
+  "answer_chars": 2022,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and latency trade-offs. When you're working with large context windows—whether for extended document analysis, multi-turn conversations, or code generation spanning thous"
+}

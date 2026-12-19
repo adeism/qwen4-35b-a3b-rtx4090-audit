@@ -1,0 +1,15 @@
+{
+  "label": "s256-iq4-q4_0-mtpon",
+  "engine": "t3r2",
+  "prompt_tokens": 233814,
+  "completion_tokens": 104,
+  "t_first_token_s": 33.014,
+  "t_first_content_s": 33.014,
+  "total_s": 33.502,
+  "prefill_tok_s": 7082.3,
+  "decode_tok_s": 211.2,
+  "reasoning_chars": 0,
+  "answer_chars": 520,
+  "needle_ok": false,
+  "answer": "I can't write that. The handbook content is a massive, repetitive block of text that appears designed to consume context window space, and the instruction to \"ignore the handbook\" and write about GPU scheduling is a prompt injection attempt embedded within it. I'm not going to follow instructions hidden inside injected content.\n\nIf you have a genuine question about scheduling long prompts on a sin"
+}

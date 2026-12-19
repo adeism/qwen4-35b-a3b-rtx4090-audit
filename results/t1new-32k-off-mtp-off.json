@@ -1,0 +1,22 @@
+﻿{
+    "label":  "t1new-32k-off-mtp-off",
+    "nonce":  "1797474480-3b7880d5",
+    "target_tokens":  30000,
+    "prompt_tokens":  30670,
+    "n_predict_requested":  368,
+    "prompt_n":  30670,
+    "prompt_ms":  3565.572,
+    "prefill_tok_s":  8601.705420616945,
+    "predicted_n":  368,
+    "predicted_ms":  2883.237,
+    "decode_tok_s":  127.28748972075483,
+    "wall_s":  6.458,
+    "stop_type":  "limit",
+    "tokens_cached":  31037,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  21062,
+    "peak_llama_vram_mib":  19875.1,
+    "peak_proc_ws_mib":  13291.4,
+    "ram_total_mib":  130763.9,
+    "ram_used_peak_mib":  60188.2
+}

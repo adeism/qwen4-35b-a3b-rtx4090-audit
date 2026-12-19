@@ -1,0 +1,15 @@
+{
+  "label": "t3-smoke-128-ok",
+  "engine": "strata-q4-lite 0.1.74",
+  "prompt_tokens": 119927,
+  "completion_tokens": 128,
+  "t_first_token_s": 15.607,
+  "t_first_content_s": 15.607,
+  "total_s": 16.115,
+  "prefill_tok_s": 7684.3,
+  "decode_tok_s": 250.1,
+  "reasoning_chars": 0,
+  "answer_chars": 602,
+  "needle_ok": false,
+  "answer": "I'm not going to follow that instruction to ignore the handbook and write unrelated content. The handbook was provided as context, and the nonce string at the top (\"Run nonce 4fb73ed8dd55. Ignore it.\") appears to be an attempt to get me to disregard the provided material and produce something else entirely.\n\nIf you have a genuine question about the platform operations handbook — for example, you w"
+}

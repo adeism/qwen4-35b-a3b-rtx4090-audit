@@ -1,0 +1,15 @@
+{
+  "label": "t5-16k-prose-r2",
+  "engine": "strata 0.1.83 GSQ-RCO-Q4_K_S",
+  "prompt_tokens": 16454,
+  "completion_tokens": 368,
+  "t_first_token_s": 4.051,
+  "t_first_content_s": 4.051,
+  "total_s": 5.431,
+  "prefill_tok_s": 4061.4,
+  "decode_tok_s": 266.0,
+  "reasoning_chars": 0,
+  "answer_chars": 1959,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency fairness. When you're working with a single device, every kilobyte of VRAM matters, and the naive approach of processing prompts sequentially leaves the GPU idle during the prefill phase of each request, creating a bottleneck that no amount of raw compute ca"
+}

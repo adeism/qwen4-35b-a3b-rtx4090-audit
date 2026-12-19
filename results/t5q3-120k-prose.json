@@ -1,0 +1,15 @@
+{
+  "label": "t5q3-120k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q3_K_XXS",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 25.567,
+  "t_first_content_s": 25.567,
+  "total_s": 26.878,
+  "prefill_tok_s": 4690.8,
+  "decode_tok_s": 279.9,
+  "reasoning_chars": 0,
+  "answer_chars": 2056,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a resource contention problem that demands careful orchestration. When you're running inference or training workloads that involve lengthy context windows, the GPU's memory becomes the primary bottleneck. A single GPU has finite VRAM, and long prompts consume significant portions of that memory through their key-value cache allocations. The "
+}

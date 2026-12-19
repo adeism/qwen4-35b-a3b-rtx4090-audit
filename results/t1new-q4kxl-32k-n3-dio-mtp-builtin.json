@@ -1,0 +1,22 @@
+﻿{
+    "label":  "t1new-q4kxl-32k-n3-dio-mtp-builtin",
+    "nonce":  "1797475631-1a02afed",
+    "target_tokens":  30000,
+    "prompt_tokens":  30664,
+    "n_predict_requested":  368,
+    "prompt_n":  30664,
+    "prompt_ms":  26057.862,
+    "prefill_tok_s":  1176.7657684272024,
+    "predicted_n":  368,
+    "predicted_ms":  2309.184,
+    "decode_tok_s":  158.93060059310992,
+    "wall_s":  28.407,
+    "stop_type":  "limit",
+    "tokens_cached":  31031,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  17121,
+    "peak_llama_vram_mib":  16260.1,
+    "peak_proc_ws_mib":  34327,
+    "ram_total_mib":  130763.9,
+    "ram_used_peak_mib":  75671.1
+}

@@ -1,0 +1,22 @@
+﻿{
+    "label":  "t2smoke-new-dflashq8-32k-n6",
+    "nonce":  "1797477201-1ca049b0",
+    "target_tokens":  30000,
+    "prompt_tokens":  30667,
+    "n_predict_requested":  368,
+    "prompt_n":  30667,
+    "prompt_ms":  4232.159,
+    "prefill_tok_s":  7246.183331013793,
+    "predicted_n":  368,
+    "predicted_ms":  1726.549,
+    "decode_tok_s":  212.56274800193916,
+    "wall_s":  5.967,
+    "stop_type":  "limit",
+    "tokens_cached":  31034,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  22158,
+    "peak_llama_vram_mib":  21151.1,
+    "peak_proc_ws_mib":  13486.8,
+    "ram_total_mib":  130763.9,
+    "ram_used_peak_mib":  53499.3
+}

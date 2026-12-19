@@ -1,0 +1,15 @@
+{
+  "label": "t5-120k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q4_K_S",
+  "prompt_tokens": 119928,
+  "completion_tokens": 368,
+  "t_first_token_s": 15.797,
+  "t_first_content_s": 15.797,
+  "total_s": 17.279,
+  "prefill_tok_s": 7591.8,
+  "decode_tok_s": 247.7,
+  "reasoning_chars": 0,
+  "answer_chars": 1740,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration between memory management, batch composition, and latency expectations. When you're working with a single device—say, an A100 with 80 GB of HBM—the fundamental constraint is that all model weights, key-value cache entries, and intermediate activations must coexist in that finite memory spa"
+}

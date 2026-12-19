@@ -1,0 +1,16 @@
+{
+  "label": "t6-v0.3.3-233k-run1",
+  "engine": "basalt-rtx40 0.3.3",
+  "target_chars": 1200000,
+  "nonce": "t60.3.3233k1ec269465",
+  "effort": "none",
+  "prompt_tokens": 233824,
+  "completion_tokens": 368,
+  "t_first_token_s": 25.212,
+  "total_s": 27.406,
+  "prefill_tok_s": 9274.3,
+  "decode_tok_s": 167.3,
+  "reasoning_chars": 0,
+  "answer_chars": 2010,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interlocking challenges that demand careful architectural thought from the outset. When a model must process context windows exceeding tens of thousands of tokens, the dominant constraint shifts from compute throughput to memory bandwidth and"
+}

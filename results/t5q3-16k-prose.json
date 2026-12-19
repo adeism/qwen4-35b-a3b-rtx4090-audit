@@ -1,0 +1,15 @@
+{
+  "label": "t5q3-16k-prose",
+  "engine": "strata 0.1.83 GSQ-RCO-Q3_K_XXS",
+  "prompt_tokens": 16452,
+  "completion_tokens": 368,
+  "t_first_token_s": 3.529,
+  "t_first_content_s": 3.529,
+  "total_s": 4.788,
+  "prefill_tok_s": 4661.8,
+  "decode_tok_s": 291.5,
+  "reasoning_chars": 0,
+  "answer_chars": 1947,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a resource contention problem, and the constraints are unforgiving. When you push a sequence of lengthy inputs through a model that already consumes most of its context window, you are not just dealing with token throughput — you are managing memory pressure, batch scheduling trade-offs, and latency budgets simultaneously. The GPU's VRAM bec"
+}

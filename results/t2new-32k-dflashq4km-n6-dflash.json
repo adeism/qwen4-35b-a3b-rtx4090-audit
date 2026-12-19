@@ -1,0 +1,22 @@
+﻿{
+    "label":  "t2new-32k-dflashq4km-n6-dflash",
+    "nonce":  "1797477355-05c17d32",
+    "target_tokens":  30000,
+    "prompt_tokens":  30670,
+    "n_predict_requested":  368,
+    "prompt_n":  30670,
+    "prompt_ms":  4144.658,
+    "prefill_tok_s":  7399.8867940370465,
+    "predicted_n":  368,
+    "predicted_ms":  2990.131,
+    "decode_tok_s":  122.73709747164924,
+    "wall_s":  7.144,
+    "stop_type":  "limit",
+    "tokens_cached":  31037,
+    "model":  "qwen4-35b-a3b",
+    "peak_gpu_used_mib":  21992,
+    "peak_llama_vram_mib":  20969.1,
+    "peak_proc_ws_mib":  13481.5,
+    "ram_total_mib":  130763.9,
+    "ram_used_peak_mib":  53234.8
+}

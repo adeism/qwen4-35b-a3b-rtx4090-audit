@@ -1,0 +1,15 @@
+{
+  "label": "t5q3-16k-prose-r2",
+  "engine": "strata 0.1.83 GSQ-RCO-Q3_K_XXS",
+  "prompt_tokens": 16451,
+  "completion_tokens": 368,
+  "t_first_token_s": 3.704,
+  "t_first_content_s": 3.704,
+  "total_s": 4.97,
+  "prefill_tok_s": 4441.5,
+  "decode_tok_s": 289.8,
+  "reasoning_chars": 0,
+  "answer_chars": 1967,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a resource contention problem, and the constraints are unforgiving. When you push a large context window through a model, the key-value cache grows linearly with sequence length, and that cache lives in VRAM alongside the model weights themselves. On a single GPU, you are competing for the same finite memory pool, which means the moment you "
+}

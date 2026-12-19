@@ -1,0 +1,15 @@
+{
+  "label": "t5q3-120k-prose-r2",
+  "engine": "strata 0.1.83 GSQ-RCO-Q3_K_XXS",
+  "prompt_tokens": 119930,
+  "completion_tokens": 368,
+  "t_first_token_s": 27.645,
+  "t_first_content_s": 27.645,
+  "total_s": 29.016,
+  "prefill_tok_s": 4338.2,
+  "decode_tok_s": 267.8,
+  "reasoning_chars": 0,
+  "answer_chars": 1998,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a resource contention problem that demands careful orchestration. When multiple inference requests arrive simultaneously, each carrying thousands of tokens of context, the GPU's memory and compute bandwidth become the bottleneck. The key insight is that a single GPU cannot naively batch all incoming prompts because the KV cache for each sequ"
+}

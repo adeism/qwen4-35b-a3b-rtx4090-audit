@@ -1,0 +1,18 @@
+﻿{
+    "name":  "t2old-128k-dflashq8-n6r2",
+    "spec":  "draft-dflash",
+    "draft_file":  "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+    "n_max":  6,
+    "ctx":  131072,
+    "ok":  true,
+    "prompt_tokens":  120036,
+    "prefill":  5296.706882060902,
+    "decode":  103.9034575503415,
+    "peak_gpu_used_mib":  22765,
+    "acceptance":  [
+                       "0.47.626.273 I slot print_timing: id  0 | task 0 | draft acceptance = 0.20651 (  203 accepted /   983 generated), mean len =  2.24",
+                       "0.47.626.274 I slot print_timing: id  0 | task 0 |      acc per pos = (0.530, 0.409, 0.165, 0.085, 0.037, 0.012)",
+                       "0.47.626.314 I spec common_specu: statistics    draft-dflash2: #calls(b,g,a) =    1    164    164, #gen drafts =    164, #acc drafts =    87, #gen tokens =    983, #acc tokens =   203, #mean acc len = 2.24, #acc rate/pos = (0.530, 0.409, 0.165, 0.085, 0.037, 0.012), dur(b,g,a) = 0.001, 317.242, 0.040 ms"
+                   ],
+    "server_exe":  ""
+}

@@ -23,7 +23,9 @@ param(
     [int]$MoeCacheMiB = 0,
     [string]$MtpFile = '',
     [string[]]$Only = @(),
-    [string]$Tag = 'mtp-ab'
+    [string]$Tag = 'mtp-ab',
+    [string]$ServerExe = '',         # override llama-server.exe (e.g. a newer build)
+    [ValidateSet('auto','none','mmap','dio')][string]$LoadMode = 'none'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -86,6 +88,9 @@ try {
             Run          = $true
         }
         if ($a.UseMtpFile) { $launch.MtpFile = $MtpFile }
+        if ($ServerExe) { $launch.ServerExe = $ServerExe }
+        $launch.LoadMode = $LoadMode
+        if ($MoeCacheMiB -gt 0) { $launch.MoeCacheMiB = $MoeCacheMiB }
         if ($CpuMoe) { $launch.CpuMoe = $true }
         if ($MoeCacheMiB -gt 0) { $launch.MoeCacheMiB = $MoeCacheMiB }
         & (Join-Path $PSScriptRoot 'launch-profile.ps1') @launch

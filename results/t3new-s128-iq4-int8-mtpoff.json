@@ -1,0 +1,15 @@
+{
+  "label": "s128-iq4-int8-mtpoff",
+  "engine": "t3new",
+  "prompt_tokens": 119930,
+  "completion_tokens": 368,
+  "t_first_token_s": 15.459,
+  "t_first_content_s": 15.459,
+  "total_s": 17.653,
+  "prefill_tok_s": 7758.0,
+  "decode_tok_s": 167.3,
+  "reasoning_chars": 0,
+  "answer_chars": 1958,
+  "needle_ok": false,
+  "answer": "## Scheduling Long Prompts on a Single GPU\n\nWhen you need to schedule long prompts on a single GPU, the fundamental challenge is balancing throughput against latency while respecting the hard ceiling of VRAM. Unlike distributed inference where you can shard work across devices, a single GPU forces you into a more intimate negotiation with memory, compute, and time.\n\nThe first consideration is cont"
+}

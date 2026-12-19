@@ -1,0 +1,134 @@
+[
+  {
+    "label": "off-1",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 4.45,
+    "t_first_s": 1.91,
+    "prompt_tokens": 262,
+    "completion_tokens": 821,
+    "reasoning_chars": 0,
+    "content_chars": 1368,
+    "decode_tok_s": 323.5,
+    "correct": 4,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 126,
+      "D": 385,
+      "E": 136,
+      "F": 89
+    }
+  },
+  {
+    "label": "high-1",
+    "effort": "high",
+    "budget": 20000,
+    "wall_s": 5.5,
+    "t_first_s": 0.24,
+    "prompt_tokens": 261,
+    "completion_tokens": 1975,
+    "reasoning_chars": 2912,
+    "content_chars": 57,
+    "decode_tok_s": 375.2,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "xhigh-1",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 5.29,
+    "t_first_s": 0.24,
+    "prompt_tokens": 262,
+    "completion_tokens": 1845,
+    "reasoning_chars": 2887,
+    "content_chars": 57,
+    "decode_tok_s": 365.6,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "off-2",
+    "effort": "off",
+    "budget": null,
+    "wall_s": 1.57,
+    "t_first_s": 0.09,
+    "prompt_tokens": 262,
+    "completion_tokens": 516,
+    "reasoning_chars": 0,
+    "content_chars": 797,
+    "decode_tok_s": 348.3,
+    "correct": 2,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 5,
+      "C": 776,
+      "D": 385,
+      "E": 136,
+      "F": 55
+    }
+  },
+  {
+    "label": "high-2",
+    "effort": "high",
+    "budget": 20000,
+    "wall_s": 4.92,
+    "t_first_s": 0.08,
+    "prompt_tokens": 261,
+    "completion_tokens": 1782,
+    "reasoning_chars": 2535,
+    "content_chars": 57,
+    "decode_tok_s": 368.4,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  },
+  {
+    "label": "xhigh-2",
+    "effort": "xhigh",
+    "budget": 20000,
+    "wall_s": 6.54,
+    "t_first_s": 0.1,
+    "prompt_tokens": 262,
+    "completion_tokens": 2054,
+    "reasoning_chars": 3079,
+    "content_chars": 57,
+    "decode_tok_s": 319.0,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  }
+]

@@ -1,0 +1,281 @@
+[
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120033,
+    "prefill": 6886.118956897519,
+    "decode": 166.9642755592962,
+    "peak_gpu_used_mib": 23802,
+    "acceptance": [
+      "0.52.148.195 I slot print_timing: id  0 | task 0 | draft acceptance = 0.89354 (  235 accepted /   263 generated), mean len =  2.78",
+      "0.52.148.195 I slot print_timing: id  0 | task 0 |      acc per pos = (0.909, 0.871)"
+    ],
+    "_file": "t1new-128k-n2-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120036,
+    "prefill": 7095.999169071243,
+    "decode": 204.02921564942997,
+    "peak_gpu_used_mib": 23814,
+    "acceptance": [
+      "0.38.522.948 I slot print_timing: id  0 | task 0 | draft acceptance = 0.99275 (  274 accepted /   276 generated), mean len =  3.98",
+      "0.38.522.949 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.989, 0.989)"
+    ],
+    "_file": "t1new-128k-n3-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120039,
+    "prefill": 7066.955367895963,
+    "decode": 201.652672777054,
+    "peak_gpu_used_mib": 23716,
+    "acceptance": [
+      "0.32.105.907 I slot print_timing: id  0 | task 0 | draft acceptance = 0.86322 (  284 accepted /   329 generated), mean len =  4.42",
+      "0.32.105.908 I slot print_timing: id  0 | task 0 |      acc per pos = (0.964, 0.916, 0.831, 0.711)"
+    ],
+    "_file": "t1new-128k-n4-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7534.547262640265,
+    "decode": 187.44707301650863,
+    "peak_gpu_used_mib": 21811,
+    "acceptance": [
+      "0.19.500.588 I slot print_timing: id  0 | task 0 | draft acceptance = 0.99592 (  244 accepted /   245 generated), mean len =  2.98",
+      "0.19.500.589 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.984)"
+    ],
+    "_file": "t1new-32k-n2-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30664,
+    "prefill": 7348.31929722231,
+    "decode": 216.40669363003653,
+    "peak_gpu_used_mib": 21885,
+    "acceptance": [
+      "0.27.442.920 I slot print_timing: id  0 | task 0 | draft acceptance = 0.96809 (  273 accepted /   282 generated), mean len =  3.90",
+      "0.27.442.920 I slot print_timing: id  0 | task 0 |      acc per pos = (0.979, 0.968, 0.957)"
+    ],
+    "_file": "t1new-32k-n3-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 7704.798931628012,
+    "decode": 239.8895070237948,
+    "peak_gpu_used_mib": 21811,
+    "acceptance": [
+      "0.18.801.602 I slot print_timing: id  0 | task 0 | draft acceptance = 0.92308 (  288 accepted /   312 generated), mean len =  4.69",
+      "0.18.801.603 I slot print_timing: id  0 | task 0 |      acc per pos = (0.949, 0.936, 0.910, 0.897)"
+    ],
+    "_file": "t1new-32k-n4-summary.json"
+  },
+  {
+    "name": "mtp-off",
+    "spec": "none",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 8601.705420616945,
+    "decode": 127.28748972075483,
+    "peak_gpu_used_mib": 21062,
+    "acceptance": [],
+    "_file": "t1new-32k-off-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 926.582015680535,
+    "decode": 135.51981820404114,
+    "peak_gpu_used_mib": 17107,
+    "acceptance": [
+      "0.45.027.474 I slot print_timing: id  0 | task 0 | draft acceptance = 0.97500 (  273 accepted /   280 generated), mean len =  3.90",
+      "0.45.027.474 I slot print_timing: id  0 | task 0 |      acc per pos = (0.979, 0.968, 0.957)"
+    ],
+    "_file": "t1new-q4kxl-32k-n3-auto-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30664,
+    "prefill": 1176.7657684272024,
+    "decode": 158.93060059310992,
+    "peak_gpu_used_mib": 17121,
+    "acceptance": [
+      "0.45.728.421 I slot print_timing: id  0 | task 0 | draft acceptance = 0.99638 (  275 accepted /   276 generated), mean len =  3.99",
+      "0.45.728.422 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 1.000, 0.989)"
+    ],
+    "_file": "t1new-q4kxl-32k-n3-dio-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30667,
+    "prefill": 1081.4416890393363,
+    "decode": 147.55702656911015,
+    "peak_gpu_used_mib": 17121,
+    "acceptance": [
+      "0.56.300.595 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98917 (  274 accepted /   277 generated), mean len =  3.95",
+      "0.56.300.595 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.978, 0.968)"
+    ],
+    "_file": "t1new-q4kxl-32k-n3-none-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120036,
+    "prefill": 221.2418972546591,
+    "decode": 189.13684540356235,
+    "peak_gpu_used_mib": 24010,
+    "acceptance": [
+      "9.17.835.117 I slot print_timing: id  0 | task 0 | draft acceptance = 0.94094 (  239 accepted /   254 generated), mean len =  2.88",
+      "9.17.835.117 I slot print_timing: id  0 | task 0 |      acc per pos = (0.961, 0.921)"
+    ],
+    "_file": "t1old-128k-n2-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120042,
+    "prefill": 5876.646237616304,
+    "decode": 178.7791575653299,
+    "peak_gpu_used_mib": 24012,
+    "acceptance": [
+      "0.35.789.298 I slot print_timing: id  0 | task 0 | draft acceptance = 0.92248 (  238 accepted /   258 generated), mean len =  2.84",
+      "0.35.789.298 I slot print_timing: id  0 | task 0 |      acc per pos = (0.946, 0.899)"
+    ],
+    "_file": "t1old-128k-n2r-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120042,
+    "prefill": 5711.230459439045,
+    "decode": 219.76653249131414,
+    "peak_gpu_used_mib": 23961,
+    "acceptance": [
+      "0.36.049.107 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98917 (  274 accepted /   277 generated), mean len =  3.95",
+      "0.36.049.107 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.978, 0.968)"
+    ],
+    "_file": "t1old-128k-n3-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 120036,
+    "prefill": 5901.134900191592,
+    "decode": 210.70943628049042,
+    "peak_gpu_used_mib": 23998,
+    "acceptance": [
+      "0.35.392.603 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98986 (  293 accepted /   296 generated), mean len =  4.96",
+      "0.35.392.604 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.986, 0.986, 0.986)"
+    ],
+    "_file": "t1old-128k-n4-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30670,
+    "prefill": 6797.257338799508,
+    "decode": 231.17280198443268,
+    "peak_gpu_used_mib": 22156,
+    "acceptance": [
+      "0.19.531.557 I slot print_timing: id  0 | task 0 | draft acceptance = 1.00000 (  244 accepted /   244 generated), mean len =  3.00",
+      "0.19.531.557 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 1.000)"
+    ],
+    "_file": "t1old-32k-n2-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30667,
+    "prefill": 6573.36166993009,
+    "decode": 251.07304652171473,
+    "peak_gpu_used_mib": 22214,
+    "acceptance": [
+      "0.19.458.604 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98917 (  274 accepted /   277 generated), mean len =  3.95",
+      "0.19.458.604 I slot print_timing: id  0 | task 0 |      acc per pos = (0.989, 0.978, 0.978)"
+    ],
+    "_file": "t1old-32k-n3-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30667,
+    "prefill": 6722.323981513226,
+    "decode": 282.73549285726943,
+    "peak_gpu_used_mib": 22202,
+    "acceptance": [
+      "0.27.680.808 I slot print_timing: id  0 | task 0 | draft acceptance = 0.98986 (  293 accepted /   296 generated), mean len =  4.96",
+      "0.27.680.808 I slot print_timing: id  0 | task 0 |      acc per pos = (1.000, 0.986, 0.986, 0.986)"
+    ],
+    "_file": "t1old-32k-n4-summary.json"
+  },
+  {
+    "name": "mtp-off",
+    "spec": "none",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30667,
+    "prefill": 7430.283097977636,
+    "decode": 139.53200130331254,
+    "peak_gpu_used_mib": 21204,
+    "acceptance": [],
+    "_file": "t1old-32k-off-summary.json"
+  },
+  {
+    "name": "mtp-builtin",
+    "spec": "draft-mtp",
+    "standalone": false,
+    "ok": true,
+    "prompt_tokens": 30667,
+    "prefill": 2402.427950859079,
+    "decode": 146.39314417371244,
+    "peak_gpu_used_mib": 17611,
+    "acceptance": [
+      "0.30.631.871 I slot print_timing: id  0 | task 0 | draft acceptance = 0.96809 (  273 accepted /   282 generated), mean len =  3.90",
+      "0.30.631.872 I slot print_timing: id  0 | task 0 |      acc per pos = (0.989, 0.968, 0.947)"
+    ],
+    "_file": "t1old-q4kxl-32k-n3-none-summary.json"
+  }
+]

@@ -99,23 +99,68 @@ yourself, and state which machine state a measurement came from.
   **dry run by default** and start only with `-Run`.
 - `llama-server-help.txt`, `model-meta.json` — raw evidence.
 
-## Current recommendations / quick results
+## Use-case playbook and current recommendations
 
-- **Primary daily/local choice for long context and multi-agent work:** Swift
-  `UkisAI-GSQ-RCO-IQ3_S` + native MTP on Strata 0.1.83 (`reasoning_effort` per
-  need; peak VRAM 19.1–19.7 GiB, ~4.7 GiB less than base; 10-turn cache hit
-  90.3%, median TTFT 1.69–1.71 s; 6-problem 6/6 with 1,399 reasoning tokens vs
-  1,732 base and 1,783 README baseline; 350K/450K four-needle 4/4 with prefill
-  5,620–6,263 tok/s).
-- **Structured JSON/code bursts ≤256K when raw decode matters:** base
-  `UD-IQ4_XS` + DFlash2 at 23.8 GiB peak; JSON/code decode ~10–15% faster than
-  Swift; long-context 524K was ~1,000 tok/s prefill with base (near-full VRAM).
-- **Basalt v0.3.12** on the RadixArk NVFP4 pack is validated by T6; needs the
-  whole GPU, so only one engine (Strata or Basalt) at a time.
-- All Swift-vs-base figures are **cross-config** (different quant, drafter,
-  kv-resident), not a pure A/B; see `SWIFT-BENCHMARK-2026-12.md`.
-- 512K / 350K–450K is outside Qwen's documented reasoning envelope; treat
-  Test E as feasibility, not a production profile.
+Measured data lives in `SWIFT-BENCHMARK-2026-12.md`, `VISUAL-QA-2026-12.md`,
+and `results/swift-2026-12/`. This is the decision guide for future sessions.
+
+| Use case | Recommended stack / model | OpenCode option / variant | Key settings | Measured evidence | Caveats |
+|---|---|---|---|---|---|
+| **Daily OpenCode multi-agent, long context, general coding** | **Swift `UkisAI-GSQ-RCO-IQ3_S` + native MTP**, Strata 0.1.83 | `strata-qwen4/qwen4-swift-iq3s-262k`; default `#high`, quick `#off` | `--kv int8 --kv-resident 32768 --expert-cache auto --prefill 4096 --vram-reserve-mib 512 --vision`; 262,144 context default, 524,288 for deliberate long-context runs | Peak VRAM **19.1–19.7 GiB** (~4.7 GiB below base); 10-turn cache hit **90.3%**, median TTFT **1.69–1.71 s**; six-problem **6/6**, **1,399** reasoning tokens; 350K/450K 4/4 with **5,620–6,263 tok/s** prefill | Native MTP, not DFlash2; Swift-vs-base is cross-config; 350K–450K is feasibility outside the documented envelope |
+| **Structured JSON / JSON Schema / code bursts ≤256K** | **Base Qwen4 `UD-IQ4_XS` + DFlash2** | `strata-qwen4/qwen4-iq4xs-262k` (launch base DFlash2 config; use `reasoning_effort=off`) | modelID `qwen4-35b-a3b-ud-iq4_xs`; DFlash2 (`--spec 6 --draft-conf 0.35`); `--kv int8 --kv-resident 65536`; peak ~23.8 GiB | JSON decode **396.6–419.2** vs Swift 339.2–367.4 tok/s (**+10–15%**); code decode **~+10%**; strict JSON schema **4/4** on both models | Uses ~4.7 GiB more VRAM (only ~0.35–0.9 GiB free at load); base prefill at 350K/450K collapsed to **977–1,003 tok/s**; all code runs hit the 800-token test cap (raise output limit for real files) |
+| **Chat / prose, 128K–256K** | **Swift IQ3_S + MTP** | `strata-qwen4/qwen4-swift-iq3s-262k#off` for short replies, `#high` for thoughtful replies | Same Swift server config; context 262,144 | Prose decode **+4–8%** vs base at 32K/128K (242.9 vs 232.7 tok/s @128K); lower VRAM; cache hit 90.3% | Within-noise differences below 5%; keep stable prefix for repeated turns |
+| **Hard reasoning / thinking ON** | **Swift IQ3_S + MTP, effort high** | `strata-qwen4/qwen4-swift-iq3s-262k` default `#high`; `#xhigh` for deepest reasoning, `#off` for speed | Benchmark used `reasoning_effort=high`, `reasoning_budget_tokens=20000`, temp 0.7/top_p 0.9/seed 42; OpenCode default body budget is 8192 (a cap, not a floor) | 6/6 on both runs; **1,399** reasoning tokens vs 1,732 base and 1,783 README baseline (**−21.5%**); mean wall 3.96 s vs 4.15 s base / ~5.15 s baseline | One six-problem suite is not general quality; upstream 54.2% claim is a different benchmark (Terminal-Bench) and not reproduced here |
+| **384K–512K long context / retrieval** | **Swift IQ3_S + MTP at 524,288 only** | `strata-qwen4/qwen4-swift-iq3s-262k` after raising OpenCode `limit.context` to 524288 (or adding a separate 524K alias) while the 524K server config runs | `start_strata_swift.ps1 -Label swift-mtp-524k -MaxContext 524288 -Run`; `--kv int8 --kv-resident 32768`; engine warns past trained 262,144 without rope scaling | 4/4 at 350K (350,270 tokens) and 450K (450,515 tokens); prefill **6,263 / 5,620 tok/s**, decode **268 / 228 tok/s**, VRAM **19.6 / 19.7 GiB**, RAM peak 78–82 GiB | Feasibility only, outside the documented reasoning envelope; base DFlash2 also got 4/4 but only ~977–1,003 tok/s prefill near-full VRAM |
+| **Multi-agent concurrency / shared context** | **Swift primary, but keep one active request unless `--parallel` is benchmarked** | One active request per server (OpenCode subagents inherit and serialize on the single slot) | Default server `concurrency.serving=1`; stable system/handbook prefix + append turns; unique nonce only for cold benchmark cells | Test C: **90.3%** cache hit, flat ~1.7 s TTFT over 64K→160K; shared-prefix conc=2 median TTFT **3.48 s** vs 7.41 s conc=1; short conc=2 aggregate rose (Swift 182→221, base 140→198 tok/s) | Conc=4 mostly queued with high variance (Swift short wave outlier TTFT 16.9 s; conc=4 median TTFT 5.3 s short / 7.3 s shared); true parallelism requires explicit `--parallel N` config and a fresh benchmark |
+| **Vision / screenshot QA / image tasks** | **Swift IQ3_S + MTP, vision on** | `strata-qwen4/qwen4-swift-iq3s-262k` with image attachment; script `scripts/swift/visual_qa_eval.py` for local evaluation | Config has `--vision`, BF16 mmproj, vision runner on CPU; server `/v1/status` `vision.enabled=true` | 2-round visual QA: 2 vision requests HTTP 200, 4.847 s total; Round 2 passed all 4 requirement checks | Vision adds small CPU/VRAM overhead; no dedicated vision benchmark; only screenshot QA loop tested |
+| **Basalt fallback / prefill-heavy experiments** | **Basalt-RTX40 v0.3.12 + RadixArk NVFP4** | `basalt-qwen4/qwen4-basalt-coding` or `qwen4-basalt-fast` | Port 18098; `serve <pack> ... --max-context 131072/262144 --kv int8 --ple-io ram --vision dynamic --max-running 1 --spec 8 --resident-experts`; stop Strata first | T6: 120K/233K decode **221.3/200.3 tok/s**, prefill **10,758/10,577 tok/s**; v0.3.12 +14.4%/+19.9% decode vs v0.3.3 | Not primary; old `D:\basalt-rtx40\run-basalt.ps1` defaults to v0.3.3, use v0.3.12 binary for T6 parity; needs GPU exclusively; pack/quant differs from Strata |
+
+### Quick rules of thumb
+
+- **Default local model in OpenCode:** Swift
+  `strata-qwen4/qwen4-swift-iq3s-262k`; default `#high`, `#off` for quick
+  chat/structured bursts, `#xhigh` for hardest reasoning.
+- **Switch to base `qwen4-iq4xs-262k` + DFlash2 only** when structured
+  JSON/code decode at ≤256K matters more than VRAM headroom or long context.
+  Launch the base DFlash2 config (`scripts/swift/start_strata_dflash2.ps1 -Run`)
+  and stop the Swift server first.
+- **Structured output pattern:** ask for the strict JSON Schema in the prompt
+  and validate client-side; Test A had no server-side `response_format` so
+  streaming timings stayed intact (Strata `structured_output` is
+  prompt-and-validate with `stream_buffered=true`). Both models produced valid
+  20-object arrays 4/4.
+- **Code-generation pattern:** raise requested `max_tokens` above 800 (e.g.
+  1600–2400) for complete Go/TS files; every Swift-suite code run hit the
+  800-token cap by test design, so brace-balance validation marked them
+  truncated, not necessarily wrong.
+- **Prefix-cache pattern:** keep system instructions + handbook prefix stable,
+  append tool results/turns, and do not put per-request nonces in the shared
+  prefix. Use a unique nonce at the start only for cold throughput cells.
+- **Thinking pattern:** use `reasoning_effort=off` for Test A/C-style quick
+  turns and structured bursts; use `high` for correctness on reasoning tasks;
+  `reasoning_budget_tokens` is a cap, not a floor.
+- **Concurrency pattern:** the tested server is single-slot; do not assume
+  multiple simultaneous OpenCode subagents scale. Concurrency 2 helps
+  short/shared-prefix bursts, while concurrency 4 queues and has high variance.
+  Test an explicit `--parallel` config before enabling real multi-agent
+  parallelism.
+- **Long-context pattern:** default OpenCode entry advertises 262,144 context;
+  for >262K, run the 524K config and update the OpenCode limit/alias so the
+  client knows the larger context. Do not mix old 262K build numbers with 524K
+  runs without labelling provenance.
+- **One model per :18099 server:** OpenCode options are static, and our Strata
+  configs use `strict_model: true`; the loaded model must match the selected
+  modelID. Stop the current server before switching Swift ↔ base.
+- **Basalt** is a separate engine on :18098 and needs the whole GPU; see T6.
+
+### OpenCode option ↔ required server
+
+| OpenCode option | API modelID | Required server / launch |
+|---|---|---|
+| `strata-qwen4/qwen4-swift-iq3s-262k` | `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s` | `.\scripts\swift\start_strata_swift.ps1 -Label swift-mtp-262k -MaxContext 262144 -Run` (or `-MaxContext 524288` with an updated OpenCode limit for long context) |
+| `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs` | `.\scripts\swift\start_strata_dflash2.ps1 -Label strata-dflash2-262k -MaxContext 262144 -Run` for benchmarked DFlash2; legacy MTP config also serves this ID |
+| `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl` | Legacy config `D:\Github\qwen3.8\Strata\strata-qwen4-35b-a3b-ud-q4_k_xl.json` launched through `serve\server.py` on :18099 (not part of the Swift A/B; quality/legacy option) |
+| `basalt-qwen4/qwen4-basalt-coding` / `qwen4-basalt-fast` | `Qwen4-35B-A3B` (accepted as any non-blank name when one Basalt model is loaded) | Basalt-RTX40 v0.3.12 on `D:\basalt-rtx40\models\Qwen4-35B-A3B-RadixArk-NVFP4.basalt`, port 18098; stop Strata first |
 
 ## OpenCode integration
 

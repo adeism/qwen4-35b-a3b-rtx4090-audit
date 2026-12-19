@@ -6,7 +6,10 @@
 > Basalt-RTX40 v0.3.12 is **+14.4% / +19.9%** faster to decode than v0.3.3 on
 > the same pack. llama.cpp b13029 stays the daily default; DFlash2 was rejected
 > in llama.cpp. See [Latest update](#latest-update-2026-12-19) and the
-> [T1–T6 reports](#t1-t6-reports).
+> [T1–T6 reports](#t1-t6-reports). A DeepSeek-V4.1-Flash-1214 feasibility test
+> (`UD-IQ3_XXS`, llama.cpp b13400, 128 GB RAM + RTX 4090) is also included: it
+> loads and answers correctly but decodes at only **1.32–1.44 tok/s**; see
+> [DeepSeek report](DEEPSEEK-V41-FLASH-2026-12.md).
 
 An audit of Qwen4-35B-A3B (hybrid SSM + sparse-attention MoE, 41 blocks,
 1M native context) on a single 24 GB card. The baseline audit compared
@@ -101,6 +104,30 @@ baseline MTP profiles unless reconfigured.
 * Raw JSON aggregates: `results/t1-*.json` through `results/t6-*.json`;
   per-run files and configs are listed in each report. Logs stay local
   (gitignored).
+
+### DeepSeek-V4.1-Flash-1214 feasibility (2026-12-19)
+
+A separate test ran `unsloth/DeepSeek-V4.1-Flash-1214-GGUF` `UD-IQ3_XXS`
+(394.7 GB, 7 shards; the highest-quality quant fitting 128 GB RAM + 24 GB
+VRAM) on llama.cpp b13400, 32K context, 8,192 MiB VRAM MoE cache, RAM-pinned
+host experts (`--load-mode auto`), Engram lazy on NVMe. Machine state:
+DDR5-4000, display on the RTX 4090 (not the 5200 + iGPU audit baseline).
+
+| Cell | Measured | Note |
+|---|---|---|
+| Decode (3 × 128 tok, thinking off) | **1.32–1.44 tok/s** (mean 1.39) | 115–124 s wall per 128 tokens |
+| Prefill + needle | **9.61 tok/s** @419 tok, **16.84 tok/s** @1,488 tok | both retrieved `48217` |
+| Six-problem reasoning, thinking off | **3/6** | short thinking-on probe (17×23) returned 391 |
+| Strict JSON / Python code task | valid / **6/6** cases | thinking off, finish stop |
+| Peak VRAM / RAM | 23,167 MiB / **127.7 GiB used (0.0 GiB avail)** | near-OOM during thinking probe |
+| Engine log | 8,149 MiB MoE cache, 60,952 MiB pinned, 149.37 GiB direct I/O | GPU avg util 12–37%, peak 119 W |
+
+Verdict: **correctness/feasibility demo only** — keep Swift IQ3_S + MTP for
+daily OpenCode work; DeepSeek-V4.1-Flash at ~1.4 tok/s is not interactive on
+this machine. A smaller 1-bit/2-bit quant was not tested (it would need
+deleting the 367.63 GiB IQ3_XXS set first; D: has 130.6 GiB free). Full
+tables, probes, log evidence, and artifacts:
+[DEEPSEEK-V41-FLASH-2026-12.md](DEEPSEEK-V41-FLASH-2026-12.md).
 
 ---
 

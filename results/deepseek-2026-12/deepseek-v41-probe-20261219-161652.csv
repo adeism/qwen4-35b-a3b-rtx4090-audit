@@ -1,0 +1,4 @@
+test,run,status,prompt_tokens,completion_tokens,reasoning_tokens,ttft_ms,total_s,prefill_tok_s,decode_tok_s,finish_reason,peak_vram_mib,ram_peak_gib,correct,of,note
+smoke,1,OK,15,8,,12821.2,19.6157,1.172076175887377,1.0302500549344047,stop,23061.0,53.3,1,1,thinking off; expects exact DEEPSEEK_V41_OK
+identity,1,OK,19,17,,12429.3,29.6484,1.5291925267878312,0.9291820961709277,stop,23061.0,53.3,,,identity
+decode,1,OK,48,64,,37270.5,115.0564,1.2886589980896435,0.8099242720805605,length,23135.0,53.9,,,thinking off; nonce in prompt; cache_prompt=false

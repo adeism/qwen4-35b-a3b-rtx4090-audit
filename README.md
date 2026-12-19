@@ -507,6 +507,21 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 | `logs/` | Local server/engine logs and launch configs (gitignored) |
 | [`LICENSE`](LICENSE) | MIT for scripts/patches; CC BY 4.0 for reports and measurement data |
 
+## Related audit repositories
+
+All three audits run on the same RTX 4090 24 GB + 128 GB machine and share the
+context standard:
+
+| Repository | Focus / when to use |
+|---|---|
+| [`muse-glimmer-1.5-30b-rtx4090-audit`](https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit) | Muse Glimmer 1.5 30B multimodal image/video audit: Q4/Q5 llama.cpp baseline (53.40 / 41.02 tok/s, 6,075 / 891 MiB free), Q4-DFlash (103.14 / 97.42 tok/s), Basalt-RTX40 NVFP4 native DFlash 2 (143.80-152.23 tok/s short-prompt decode, 546.66-547.09 tok/s structured fixture); 32K Q4 daily / 262K Q4 long context. Pick Muse for image/video input or NVFP4/structured speed. |
+| [`deepseek-v4.1-flash-1214-rtx4090-audit`](https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit) | Memory-bound DeepSeek-V4.1-Flash-1214 feasibility (`UD-IQ3_XXS` 394.7 GB; official ISTA-DAS-Coder 178.51 GiB); Strata-only context <=32K; patched Strata 5.97 tok/s mean or official Coder 20.93 tok/s mean. Feasibility/quality work, not a daily driver. |
+
+This Qwen4/Swift audit remains the daily 262K-context coding/agent driver on
+this machine (Swift IQ3_S + MTP on Strata 0.1.83); stop one server before
+starting another (`:18099` Qwen4 Swift, `:18097` Muse/DeepSeek, `:18098`
+Basalt).
+
 ## License
 
 Scripts and patches are licensed under the **MIT License** (Copyright 2026

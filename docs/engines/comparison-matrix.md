@@ -19,6 +19,7 @@ Sources:
 - [Swift benchmark](../swift-benchmark.md), [Visual QA](../visual-qa.md)
 - [Additional testing backlog](../additional-testing.md)
 - Raw data: `results/` and `results/swift-2026-12/`
+- Sibling audits on the same RTX 4090: [Muse Glimmer 1.5 30B](https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit), [DeepSeek-V4.1-Flash-1214](https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit)
 
 ---
 

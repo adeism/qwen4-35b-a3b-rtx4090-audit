@@ -1,7 +1,10 @@
 # PolyStrata Qwen4 bring-up — implementation plan & AI-agent handoff
 
-**Status:** PLANNED — not executed yet. No PolyStrata files, measurements, or
-headline claims exist in this repository.
+**Status:** PHASE 0 SMOKE PASSED (2026-12-20) — PolyStrata `strata-poly` 0.1.66
+(`v0.2.20-poly.16`) is installed isolated at `D:\polystrata`, loaded the existing
+`UD-IQ4_XS` GGUF files on this RTX 4090, and answered a chat request on
+`127.0.0.1:18096`. **Phase 1–3 (throughput, quality, experimental switches)
+have not been run yet; no tok/s headline rows exist.**
 **Date:** 2026-12-20
 **Repo:** `D:\Github\qwen4-35b-a3b-rtx4090-audit` (branch `main`, synced with
 `origin/main`; `docs/`, `docs/engines/`, `scripts/`, `results/qwen4-2026-12/`
@@ -17,6 +20,46 @@ work in it.
 > is a claim from PolyStrata's documentation or release notes, not a
 > measurement by this audit. Do not copy upstream tok/s into `README.md`
 > headline or comparison tables as measured data.
+
+### Phase 0 result (2026-12-20)
+
+- Release archive `strata-poly-windows-x64-5b8b827ef8390f97.zip` (121,854,879 B,
+  SHA-256 `0c88edbc…`) and source archive at `v0.2.20-poly.16` were downloaded
+  and verified; source tag commit `bb3381bd…`; engine `BUILD.json`: version
+  `0.1.66`, CUDA 13.0, commit `fceeef8f…`.
+- Setup ran in a private Python 3.12.9 venv inside
+  `D:\polystrata\src\PolyStrata-0.2.20-poly.16\terminal` (`--family qwen4
+  --model UD-IQ4_XS --gguf-dir C:\Users\MSI\polystrata-models\UD-IQ4_XS
+  --context 131072 --kv q8_0 --vision no --port 18096 --host 127.0.0.1
+  --no-browser --data-dir D:\polystrata\PolyStrata-data --yes --no-start
+  --output jsonl`), exit 0 in 64.6 s; it verified both local shard SHA-256
+  values against the pinned `3260a77d…` revision (no 32 GB re-download).
+  Model files were exposed through hardlinks in
+  `C:\Users\MSI\polystrata-models\UD-IQ4_XS`; the HF cache snapshot was not
+  modified.
+- Smoke load: server PID 58996, engine `strata-poly.exe` PID 64144; `/health`
+  returned `loaded=true`, `max_context=131072`, `model=qwen4-35b-a3b-ud-iq4_xs`,
+  `api_key=false`, `images=false`; ready in ~15.7 s wall (engine log: loaded in
+  11.1 s; 8,849 of 10,496 routed experts in VRAM, 14.1 GiB; MTP window 8;
+  `--kv q8_0`; `--vram-reserve-mib 1280`; 15 CPU threads).
+- Chat smoke: `POST /v1/chat/completions` (prompt "Reply with exactly: OK",
+  `max_tokens 64`, `temperature 0`, `reasoning_effort off`) -> HTTP 200 in
+  0.458 s, `content="OK"`, 15 prompt tokens, 2 completion tokens, engine log
+  `prompt 15 tokens = 0 reused + 15 read ... 2 generated ... drafts accepted 0 of 1`.
+- VRAM: peak during startup poll 18,251 MiB; after load 18,253 MiB used /
+  5,886 MiB free; post-smoke 17,823 MiB used / 6,316 MiB free (VRAM pressure
+  guard shrank the expert cache 8,849 → 8,574 experts, 13.62 GiB). After
+  stopping the server: idle 972 MiB used / 23,167 MiB free; ports 18096/18097
+  clear.
+- Muse Glimmer (`:18097`, PID 63828) was stopped with explicit user approval
+  for Phase 0 and **has not been restarted**; PolyStrata server was stopped
+  after the smoke test.
+- Raw evidence: `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json`
+  and `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json` (local logs:
+  `D:\polystrata\logs\` and `...\terminal\strata-qwen4-ud-iq4_xs.log`).
+- Not done yet: Phase 1 throughput cells, Phase 2 quality/lossless harnesses,
+  Phase 3 experimental switches; DFlash2, `UD-Q4_K_XL` and vision are not wired
+  or tested yet.
 
 ## 1. Objective
 
@@ -238,26 +281,30 @@ as a hypothesis to test, not as data.
 
 ## 6. Execution plan
 
-### Phase 0 — Smoke load (no benchmark headline)
+### Phase 0 — Smoke load (no benchmark headline) — PASSED 2026-12-20
 
-- [ ] Stop/confirm the conflicting Muse Glimmer server only with user approval;
-      verify VRAM free with `nvidia-smi`; record idle baseline (normally
-      `< 2,000 MiB`; `AGENTS.md` expects ~1.9 GiB when the RTX drives the
-      display).
-- [ ] Install/extract PolyStrata isolated under `D:\polystrata`; start
+- [x] Stop/confirm the conflicting Muse Glimmer server only with user approval;
+      verify VRAM free with `nvidia-smi`; record idle baseline (Muse PID 63828
+      stopped with approval; idle VRAM 972 MiB used / 23,167 MiB free).
+- [x] Install/extract PolyStrata isolated under `D:\polystrata`; start
       `strata-poly` on `127.0.0.1:18096` with `--family qwen4`, a single model
-      (`UD-IQ4_XS` tier folder first), `--max-context 131072`, `--kv q8_0`, MTP
-      default on. Confirm listening on loopback only and whether an API key /
-      `Authorization: Bearer local` is required.
-- [ ] Capture: engine version, config JSON path, startup log, port, PID,
+      (`UD-IQ4_XS` first), `--max-context 131072`, `--kv q8_0`, MTP default on.
+      Confirm listening on loopback only and whether an API key /
+      `Authorization: Bearer local` is required. (Done: api_key=false; no
+      Authorization header needed; vision off; `--vram-reserve-mib 1280` set by
+      setup.)
+- [x] Capture: engine version, config JSON path, startup log, port, PID,
       actual context from `/props` or `/v1/status` (whichever exists), peak
       VRAM with `nvidia-smi` polling or `scripts/sample-resources.ps1` (takes
-      `-LlamaPid`; pass the server PID).
-- [ ] Run one short chat completion (`/v1/models` then a "Reply with exactly:
-      OK" chat request) and confirm API/template/tokenizer works.
+      `-LlamaPid`; pass the server PID). (Done: `/health` + `/v1/models`
+      captured; peak poll 18,251 MiB; post-smoke 17,823 MiB.)
+- [x] Run one short chat completion (`/v1/models` then a "Reply with exactly:
+      OK" chat request) and confirm API/template/tokenizer works. (Done:
+      HTTP 200, `content="OK"`, 15 prompt / 2 completion tokens, 0.458 s.)
 - [ ] If smoke fails (GGUF hash/revision rejection, OOM, unsupported CUDA),
       stop and record the exact error in `results/polystrata-2026-12/` + plan
       status; do not download 30+ GB or change system state without approval.
+      (Not triggered: smoke passed. Keep this step for future reruns.)
 
 ### Phase 1 — Core throughput matrix (same prompt builder as the audit)
 
@@ -447,20 +494,24 @@ with evidence; do not promote upstream claims.
 
 ## 10. Quick handoff checklist
 
-- [ ] Read `AGENTS.md`, this plan, `README.md`, `docs/additional-testing.md`,
+- [x] Read `AGENTS.md`, this plan, `README.md`, `docs/additional-testing.md`,
       `docs/comparisons.md`, `docs/engines/strata-rebaseline.md`,
       `docs/engines/strata-dflash2.md`, `docs/engines/comparison-matrix.md`,
       `docs/engines/dspine.md`, `scripts/bench-strata.py`,
       `scripts/run_cross_engine_eval.py`, `scripts/run_context_sweep.py`.
-- [ ] Check live state: `git status -s`, `Get-NetTCPConnection` on 18096–18099,
+- [x] Check live state: `git status -s`, `Get-NetTCPConnection` on 18096–18099,
       `nvidia-smi`; record current git HEAD.
-- [ ] Confirm explicit user approval to stop Muse Glimmer (`:18097`) / use the
-      GPU; record idle VRAM after stop.
-- [ ] Complete Phase 0 pre-flight; record exact PolyStrata
+- [x] Confirm explicit user approval to stop Muse Glimmer (`:18097`) / use the
+      GPU; record idle VRAM after stop (approved for Phase 0; Muse stopped;
+      PolyStrata stopped after smoke; Muse not yet restarted).
+- [x] Complete Phase 0 pre-flight; record exact PolyStrata
       version/flags/hashes in
-      `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json`.
+      `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json` and
+      smoke results in
+      `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json`.
 - [ ] Execute Phase 1 primary cells; stop server between cells; save raw JSON
-      + logs.
+      + logs. (Next step — server currently stopped, GPU idle; needs user
+      confirmation to restart Phase 1 and/or Muse Glimmer.)
 - [ ] Execute Phase 2 quality/lossless checks; only then Phase 3 experiments.
 - [ ] Update `docs/engines/polystrata.md` + relevant docs (`README.md`,
       `docs/comparisons.md`, `docs/engines/comparison-matrix.md`,

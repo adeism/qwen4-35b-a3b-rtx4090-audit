@@ -17,6 +17,12 @@ Windows CUDA 13 and Control 0.1.85; no rows have been re-run on
 0.1.84/0.1.85. Evidence:
 [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json).
 
+**PolyStrata status note (2026-12-20):** Phase 0 smoke passed — `strata-poly`
+0.1.66 (`v0.2.20-poly.16`) loaded `UD-IQ4_XS` on `:18096` (131,072 ctx,
+`q8_0`, embedded MTP, vision off) and answered one chat request (`OK`,
+15 prompt / 2 completion tokens). No throughput or quality rows yet; see
+`results/polystrata-2026-12/` and [`polystrata-plan.md`](polystrata-plan.md).
+
 ---
 
 ## 1. UD-IQ4_XS vs UD-Q4_K_XL
@@ -169,4 +175,4 @@ Time estimates include one model load per arm.
 | 11 | `--ple q8`, UD-IQ3_XXS, 512K | the remaining "Not proven" list in README | ~60 min | P3 |
 | 12 | DSpine2 Qwen4 bring-up (SGLang 1.0.0 + `sglang-dspine`) | Probe + bench client done; blocked: SGLang/plugin not installed, target ~44–56 GiB, no validated 24 GB recipe, flag name `DSPINE` vs `DSPINE2` to verify | blocked | P3 / blocked |
 | 13 | Re-benchmark Strata on `q4-lite` 0.1.84 / Control 0.1.85 | Local engine 0.1.83 already covered by T3–T5; upstream v0.2.35 offers 0.1.84 for Windows CUDA 13 + Control 0.1.85; no rows on those yet | pending | P1 |
-| 14 | PolyStrata Qwen4 bring-up (candidate #4) | Plan/handoff: [`polystrata-plan.md`](polystrata-plan.md). Upstream `v0.2.20-poly.16` Windows CUDA 13 archive is 121.9 MB (`0c88edbc…`); local shard-1/2 + `mmproj-BF16` hashes match the pinned Unsloth revision `3260a77d…`; no results yet | pending | P2 |
+| 14 | PolyStrata Qwen4 bring-up (candidate #4) | Phase 0 smoke passed 2026-12-20: `strata-poly` 0.1.66 (`v0.2.20-poly.16`) loaded `UD-IQ4_XS` on `:18096` (131,072 ctx, `q8_0`, embedded MTP, vision off) and answered one chat request (`OK`, 15/2 tokens); no throughput/quality rows yet. Plan: [`polystrata-plan.md`](polystrata-plan.md). Raw: `results/polystrata-2026-12/` | Phase 0 done; Phase 1 pending | P2 |

@@ -129,12 +129,16 @@ The snapshot above was captured before T1–T6 completed (see `README.md` and
   engines are AMD/Mac only). No throughput rows on 0.1.84/0.1.85 yet.
   Evidence:
   [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json).
-- **T15 — PolyStrata Qwen4 bring-up (planned):** Windows CUDA 13 release
-  `v0.2.20-poly.16` archive `strata-poly-windows-x64-5b8b827ef8390f97.zip`
-  (121,854,879 bytes, SHA-256 `0c88edbc…`); local `UD-IQ4_XS` / `UD-Q4_K_XL`
-  shard 1 + shard 2 and `mmproj-BF16.gguf` content hashes match the pinned
-  Unsloth revision `3260a77d…`; upstream tok/s claims are not local data.
-  Plan/handoff: [`polystrata-plan.md`](polystrata-plan.md).
+- **T15 — PolyStrata Qwen4 bring-up (Phase 0 smoke passed 2026-12-20;
+  Phase 1–3 pending):** Windows CUDA 13 release `v0.2.20-poly.16` archive
+  `strata-poly-windows-x64-5b8b827ef8390f97.zip` (121,854,879 bytes, SHA-256
+  `0c88edbc…`); `strata-poly` 0.1.66 installed isolated at `D:\polystrata`;
+  local `UD-IQ4_XS` shards verified against pinned Unsloth revision
+  `3260a77d…` (no re-download) and loaded on `127.0.0.1:18096` (131,072 ctx,
+  `q8_0`, embedded MTP, vision off), one chat reply `OK` (15 prompt / 2
+  completion tokens). No throughput/quality rows yet; upstream tok/s claims
+  are not local data. Raw: `results/polystrata-2026-12/`; plan/handoff:
+  [`polystrata-plan.md`](polystrata-plan.md).
 
 ## Sources
 

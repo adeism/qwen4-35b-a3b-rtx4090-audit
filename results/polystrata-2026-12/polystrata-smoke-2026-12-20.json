@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "kind": "polystrata-smoke",
+  "phase": "Phase 0",
+  "engine_label": "polystrata strata-poly 0.1.66 (v0.2.20-poly.16)",
+  "model": "qwen4-35b-a3b-ud-iq4_xs",
+  "quant": "UD-IQ4_XS",
+  "configured_context": 131072,
+  "kv": "q8_0",
+  "drafting": "embedded MTP default on (engine log: MTP window 8)",
+  "vision": "off",
+  "host": "127.0.0.1",
+  "port": 18096,
+  "vram_reserve_mib": 1280,
+  "threads": 15,
+  "server_pid": 58996,
+  "engine_pid": 64144,
+  "run_config": "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\strata-qwen4-ud-iq4_xs.json",
+  "engine_log": "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\strata-qwen4-ud-iq4_xs.log",
+  "startup": {
+    "ready": true,
+    "wall_elapsed_to_ready_s": 15.7,
+    "engine_log_loaded_in_s": 11.1,
+    "peak_vram_mib_during_start_poll": 18251,
+    "vram_after_load": {"used_mib": 18253, "free_mib": 5886},
+    "engine_log_key_lines": [
+      "engine started: D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\engine-poly\\strata-poly.exe --serve --model C:\\Users\\MSI\\polystrata-models\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf --max-context 131072 --expert-profile D:\\polystrata\\PolyStrata-data\\packs\\qwen4-ud-iq4_xs\\expert-profile.txt --conversation-cache-mib auto --kv q8_0 --vram-reserve-mib 1280 --threads 15 --conversation-cache-min-free-mib 8192",
+      "Qwen4 PLE gather pool: 32 threads (STRATA_PLE_THREADS)",
+      "Qwen4 q8_0 KV cache: 544 bytes a row",
+      "Qwen4 GDN read-only verify active (30 layers, max_rows=15, 28.7 MiB stash; up to 379 MiB snapshots eliminated)",
+      "post-cache VRAM audit: +80 MiB (graphs=48 MiB, draft=32 MiB) -> effective reserve 1360 MiB",
+      "WDDM VRAM cliff at 17658 MiB (budget 23370 -> 23022 MiB); cap=17530 MiB, arena=14400 MiB (margin=208 MiB)",
+      "the 2306 experts outside VRAM in 3.9 GiB of pinned memory in 3.4 s (direct I/O cache-less, direct=0.0 MiB, bounce=3859.2 MiB)",
+      "loaded in 11.1 s; 8849 of 10496 routed experts in VRAM (14.1 GiB), 15 CPU threads",
+      "conversation cache sized from the free RAM: 7424 MiB for up to 4 parked conversations (--conversation-cache-mib N sets it, 0 turns it off)",
+      "XGrammar constrained decoding ready (vocab=248320, stop_ids=1)",
+      "MTP window 8 (cumulative confidence threshold 0.35)",
+      "ready for requests (context 131072); an engine that waits for one uses no CPU"
+    ]
+  },
+  "health": {
+    "status": "ok",
+    "max_context": 131072,
+    "model": "qwen4-35b-a3b-ud-iq4_xs",
+    "images": false,
+    "api_key": false,
+    "image_generation": false,
+    "api_monitor": false,
+    "cvec": {"loaded": false, "enabled": false},
+    "loaded": true,
+    "service": "strata"
+  },
+  "models_endpoint": {
+    "file": "D:\\polystrata\\logs\\phase0-models-response.json",
+    "id": "qwen4-35b-a3b-ud-iq4_xs",
+    "status": "loaded",
+    "max_model_len": 131072,
+    "context_length": 131072,
+    "max_context_length": 131072,
+    "meta": {"n_ctx": 131072},
+    "architecture": {"input_modalities": ["text"], "output_modalities": ["text"]},
+    "supported_reasoning_efforts": ["none", "low", "medium", "high", "xhigh"]
+  },
+  "chat_smoke": {
+    "request": {
+      "endpoint": "POST http://127.0.0.1:18096/v1/chat/completions",
+      "model": "qwen4-35b-a3b-ud-iq4_xs",
+      "messages": [{"role": "user", "content": "Reply with exactly: OK"}],
+      "max_tokens": 64,
+      "temperature": 0,
+      "reasoning_effort": "off",
+      "stream": false
+    },
+    "http_status": 200,
+    "elapsed_s": 0.458,
+    "response_id": "chatcmpl-8981d668f0b94964b4512acb",
+    "response_model": "qwen4-35b-a3b-ud-iq4_xs",
+    "finish_reason": "stop",
+    "content": "OK",
+    "reasoning_content": "",
+    "usage": {
+      "prompt_tokens": 15,
+      "completion_tokens": 2,
+      "total_tokens": 17,
+      "prompt_tokens_details": {"cached_tokens": 0}
+    },
+    "raw_response_file": "D:\\polystrata\\logs\\phase0-smoke-response.json",
+    "engine_log_line": "strata serve: prompt 15 tokens = 0 reused + 15 read in 374 ms (40.1 tok/s), 2 generated in 16 ms (126.0 tok/s), drafts accepted 0 of 1"
+  },
+  "vram": {
+    "pressure_guard_line": "VRAM pressure guard: dxgi=17276/17530 MiB cuda_free=6094 MiB -> arena=13952 MiB vpool=0 MiB released=0 MiB",
+    "expert_cache_after_guard_line": "the expert cache 8849 -> 8574 experts (13.62 GiB) for the VRAM free now, 6542 MiB left",
+    "post_smoke": {"used_mib": 17823, "free_mib": 6316},
+    "note": "Startup poll peak 18,251 MiB; after load 18,253 MiB used; post-smoke 17,823 MiB used after the VRAM pressure guard shrank the expert cache from 8,849 to 8,574 experts."
+  },
+  "shutdown": {
+    "server_stopped_after_smoke": true,
+    "idle_vram_after_stop": {"used_mib": 972, "free_mib": 23167},
+    "ports_listening_after_stop": {"18096": false, "18097": false}
+  },
+  "phase0_verdict": "PASS: PolyStrata strata-poly 0.1.66 loaded the existing UD-IQ4_XS GGUF files on this Windows 11 RTX 4090 and returned a valid OpenAI-compatible chat completion. No throughput matrix or quality suite was run in Phase 0.",
+  "not_measured_yet": [
+    "368-token throughput cells (Phase 1): 32K/64K/128K/256K, MTP default vs DFlash2 vs --no-draft",
+    "prefill/decode tok/s on the repo prompt builder",
+    "cross-engine eval / calibrated context sweep / retrieval-order / greedy parity / vision (Phase 2)",
+    "experimental --basinkv, --kv-block-cache, QSA env A/B (Phase 3)",
+    "DFlash2 drafter, UD-Q4_K_XL, vision mmproj wiring"
+  ]
+}

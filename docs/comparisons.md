@@ -17,11 +17,14 @@ Windows CUDA 13 and Control 0.1.85; no rows have been re-run on
 0.1.84/0.1.85. Evidence:
 [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json).
 
-**PolyStrata status note (2026-12-20):** Phase 0 smoke passed — `strata-poly`
-0.1.66 (`v0.2.20-poly.16`) loaded `UD-IQ4_XS` on `:18096` (131,072 ctx,
-`q8_0`, embedded MTP, vision off) and answered one chat request (`OK`,
-15 prompt / 2 completion tokens). No throughput or quality rows yet; see
-`results/polystrata-2026-12/` and [`polystrata-plan.md`](polystrata-plan.md).
+**PolyStrata status note (2026-12-20):** Phase 0 smoke passed and **Phase 1
+core throughput matrix complete** (13 arms × 3 runs, 0 failures; 32K/64K/128K/
+256K; MTP, DFlash2, `--no-draft`; `strata-poly` 0.1.66 / `v0.2.20-poly.16`).
+Phase 1 results are in `results/polystrata-2026-12/phase1/` and summarised in
+§6; Phase 2 quality/lossless checks and Phase 3 experimental switches were
+not run and PolyStrata is not promoted. Full report:
+[`engines/polystrata.md`](engines/polystrata.md); plan:
+[`polystrata-plan.md`](polystrata-plan.md).
 
 ---
 
@@ -175,4 +178,40 @@ Time estimates include one model load per arm.
 | 11 | `--ple q8`, UD-IQ3_XXS, 512K | the remaining "Not proven" list in README | ~60 min | P3 |
 | 12 | DSpine2 Qwen4 bring-up (SGLang 1.0.0 + `sglang-dspine`) | Probe + bench client done; blocked: SGLang/plugin not installed, target ~44–56 GiB, no validated 24 GB recipe, flag name `DSPINE` vs `DSPINE2` to verify | blocked | P3 / blocked |
 | 13 | Re-benchmark Strata on `q4-lite` 0.1.84 / Control 0.1.85 | Local engine 0.1.83 already covered by T3–T5; upstream v0.2.35 offers 0.1.84 for Windows CUDA 13 + Control 0.1.85; no rows on those yet | pending | P1 |
-| 14 | PolyStrata Qwen4 bring-up (candidate #4) | Phase 0 smoke passed 2026-12-20: `strata-poly` 0.1.66 (`v0.2.20-poly.16`) loaded `UD-IQ4_XS` on `:18096` (131,072 ctx, `q8_0`, embedded MTP, vision off) and answered one chat request (`OK`, 15/2 tokens); no throughput/quality rows yet. Plan: [`polystrata-plan.md`](polystrata-plan.md). Raw: `results/polystrata-2026-12/` | Phase 0 done; Phase 1 pending | P2 |
+| 14 | PolyStrata Qwen4 bring-up (candidate #4) | **Phase 1 complete 2026-12-20** (13 arms × 3 runs, 32K–256K): 128K IQ4_XS MTP 4,810 / 181.3, DFlash2 5,116 / 195.8 (vs Strata 0.1.83 T4 7,861 / 218.6 and 8,219 / 263.0); 256K IQ4_XS MTP 4,819 / 169.7, DFlash2 5,033 / 170.0; Q4_K_XL 128K MTP 5,084 / 162.6, DFlash2 5,492 / 190.2. Not promoted; Phase 2 quality and Phase 3 switches not run. Report: [`engines/polystrata.md`](engines/polystrata.md); raw: `results/polystrata-2026-12/` | Phase 1 done; Phase 2–3 pending | P2 |
+
+---
+
+## 6. PolyStrata (`strata-poly` 0.1.66 / `v0.2.20-poly.16`) — Phase 0–1, 2026-12-20
+
+Phase 0 smoke passed (one chat reply `OK`, 15 prompt / 2 completion tokens;
+`loaded=true`, `max_context=131072`, `api_key=false`). **Phase 1 throughput**
+(3-run means, tok/s; 0 failures; see [`engines/polystrata.md`](engines/polystrata.md)
+for ranges, acceptance, VRAM/RAM and caveats):
+
+| Quant | Ctx | Arm | Prefill / Decode (mean, n=3) | VRAM peak poll / after (MiB) |
+|---|---|---|---:|---|
+| `UD-IQ4_XS` | 32K | MTP | 5,321.0 / 207.7 | 18,180 / 17,310 |
+| `UD-IQ4_XS` | 32K | DFlash2 | 5,474.9 / 244.6 | 18,164 / 17,311 |
+| `UD-IQ4_XS` | 64K | MTP | 5,282.2 / 198.2 | 18,241 / 17,370 |
+| `UD-IQ4_XS` | 64K | DFlash2 | 5,430.7 / 207.2 | 18,189 / 17,347 |
+| `UD-IQ4_XS` | 128K | MTP | 4,810.4 / 181.3 | 18,161 / 17,226 |
+| `UD-IQ4_XS` | 128K | DFlash2 | 5,116.4 / 195.8 | 18,146 / 17,249 |
+| `UD-IQ4_XS` | 128K | `--no-draft` | 5,171.8 / 145.9 | 18,119 / 17,170 |
+| `UD-Q4_K_XL` | 128K | MTP | 5,084.0 / 162.6 | 18,187 / 17,157 |
+| `UD-Q4_K_XL` | 128K | DFlash2 | 5,491.6 / 190.2 | 18,188 / 17,165 |
+| `UD-IQ4_XS` | 256K | MTP | 4,819.5 / 169.7 | 18,105 / 17,174 |
+| `UD-IQ4_XS` | 256K | DFlash2 | 5,033.1 / 170.0 | 18,347 / 17,444 |
+| `UD-Q4_K_XL` | 256K | MTP | 5,347.5 / 147.8 | 18,463 / 17,433 |
+| `UD-Q4_K_XL` | 256K | DFlash2 | 5,670.0 / 166.8 | 18,456 / 17,432 |
+
+**Reading:** PolyStrata loads and serves the audit's GGUF files and the Phase 1
+matrix completed cleanly, but its measured prefill/decode at the primary
+128K/256K cells is below the current Strata 0.1.83 rows (T3/T4) and the legacy
+matrix; on Q4_K_XL it is closer but decode is still lower than T3. Lower VRAM
+peak comes from PolyStrata's own ~17.5 GiB WDDM cliff cap leaving ~6 GiB free,
+not from a leaner model footprint. Caveats: request omitted
+`reasoning_effort`, so PolyStrata default thinking (`high`) applied (285–1,657
+reasoning chars/run; 4 runs ended `answer_chars=0`), DFlash2 engine label was
+`Q4_0`, and prefill declined run 1 → run 3 in every arm. Phase 2 quality/
+lossless and Phase 3 switches remain untested; not promoted.

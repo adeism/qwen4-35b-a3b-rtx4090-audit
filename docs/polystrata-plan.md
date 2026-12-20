@@ -1,10 +1,13 @@
 # PolyStrata Qwen4 bring-up — implementation plan & AI-agent handoff
 
-**Status:** PHASE 0 SMOKE PASSED (2026-12-20) — PolyStrata `strata-poly` 0.1.66
-(`v0.2.20-poly.16`) is installed isolated at `D:\polystrata`, loaded the existing
-`UD-IQ4_XS` GGUF files on this RTX 4090, and answered a chat request on
-`127.0.0.1:18096`. **Phase 1–3 (throughput, quality, experimental switches)
-have not been run yet; no tok/s headline rows exist.**
+**Status:** PHASE 0 SMOKE PASSED + **PHASE 1 CORE THROUGHPUT MATRIX COMPLETE
+(2026-12-20)** — PolyStrata `strata-poly` 0.1.66 (`v0.2.20-poly.16`) is
+installed isolated at `D:\polystrata`, loaded the audit's existing
+`UD-IQ4_XS` / `UD-Q4_K_XL` GGUF files on this RTX 4090 without re-download,
+and completed 13 arms × 3 runs (32K/64K/128K/256K; MTP, DFlash2, `--no-draft`,
+0 failures; see the Phase 1 result below). **Not promoted:** measured
+prefill/decode is below current Strata 0.1.83 rows and legacy rows; **Phase 2
+(quality/lossless) and Phase 3 (experimental switches) have not been run.**
 **Date:** 2026-12-20
 **Repo:** `D:\Github\qwen4-35b-a3b-rtx4090-audit` (branch `main`, synced with
 `origin/main`; `docs/`, `docs/engines/`, `scripts/`, `results/qwen4-2026-12/`
@@ -356,6 +359,33 @@ Rules:
   invisibly. Check engine logs for the drafter path (MTP loaded vs DFlash2,
   no silent fallback), cache reuse, and acceptance per position.
 
+#### Phase 1 result (2026-12-20) — COMPLETE, 13 arms × 3 runs, 0 failures
+
+- Full report: `docs/engines/polystrata.md`; aggregate:
+  `results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json`;
+  per-run combined JSONs (39): `results/polystrata-2026-12/phase1/`; local
+  driver/configs/logs under `D:\polystrata\logs\phase1\`.
+- 3-run means (prefill / decode tok/s): 32K IQ4_XS MTP 5,321.0 / 207.7,
+  DFlash2 5,474.9 / 244.6; 64K IQ4_XS MTP 5,282.2 / 198.2, DFlash2
+  5,430.7 / 207.2; 128K IQ4_XS MTP 4,810.4 / 181.3, DFlash2 5,116.4 / 195.8,
+  `--no-draft` 5,171.8 / 145.9; 128K Q4_K_XL MTP 5,084.0 / 162.6, DFlash2
+  5,491.6 / 190.2; 256K IQ4_XS MTP 4,819.5 / 169.7, DFlash2 5,033.1 / 170.0;
+  256K Q4_K_XL MTP 5,347.5 / 147.8, DFlash2 5,670.0 / 166.8.
+- All 39 runs completed 368 completion tokens with `0 reused` in engine logs;
+  every DFlash2 arm log confirmed `DFlash2 drafter loaded (Q4_0, 5 layers,
+  block=8, …, 230.7 MiB VRAM)`; every MTP arm log confirmed `MTP window 8`.
+  Engine chose a ~17.5 GiB WDDM cliff cap leaving ~6 GiB free VRAM:
+  IQ4_XS MTP loaded 8,849/10,496 experts in VRAM (14.1 GiB; pressure guard
+  later 8,574), Q4_K_XL MTP 7,092/10,496 (13.7 GiB) with 4,051 outside in
+  8.1 GiB pinned RAM.
+- Caveats: `bench-strata.py` sends no `reasoning_effort`, so PolyStrata's
+  default thinking (`high`) applied (285–1,657 reasoning chars/run; 4 runs
+  ended `answer_chars=0`); DFlash2 engine label was `Q4_0`; prefill declined
+  from run 1 to run 3 in every arm (cause not isolated); VRAM peaked/polled
+  ~18.1–18.5 GiB. Comparison vs current Strata 0.1.83 T3/T4 rows and legacy
+  matrix is in the report; PolyStrata is slower on the primary 128K/256K
+  cells and not promoted. Next: Phase 2 (quality/lossless) or stop.
+
 ### Phase 2 — Quality / lossless checks
 
 - [ ] **Mandatory live eval** (`scripts/run_cross_engine_eval.py --engine
@@ -509,11 +539,11 @@ with evidence; do not promote upstream claims.
       `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json` and
       smoke results in
       `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json`.
-- [ ] Execute Phase 1 primary cells; stop server between cells; save raw JSON
-      + logs. (Next step — server currently stopped, GPU idle; needs user
-      confirmation to restart Phase 1 and/or Muse Glimmer.)
+- [x] Execute Phase 1 primary cells; stop server between cells; save raw JSON
+      + logs. (Complete 2026-12-20: 13 arms × 3 runs, 0 failures; server
+      stopped and GPU idle; Muse Glimmer not restarted.)
 - [ ] Execute Phase 2 quality/lossless checks; only then Phase 3 experiments.
-- [ ] Update `docs/engines/polystrata.md` + relevant docs (`README.md`,
+- [x] Update `docs/engines/polystrata.md` + relevant docs (`README.md`,
       `docs/comparisons.md`, `docs/engines/comparison-matrix.md`,
       `docs/full-audit.md`, `docs/additional-testing.md`, `docs/profiles.md`
       only if verified); run `AGENTS.md` pre-commit checks; commit/push per

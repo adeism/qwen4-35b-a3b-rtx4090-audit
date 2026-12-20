@@ -27,7 +27,13 @@
   "engine_build": {
     "source": "release",
     "version": "0.1.66",
-    "archs": [75, 80, 86, 89, 120],
+    "archs": [
+      75,
+      80,
+      86,
+      89,
+      120
+    ],
     "cuda": "13.0",
     "src": "9116f14677184588",
     "vision": "gpu",
@@ -44,7 +50,10 @@
     "python_version": "3.12.9",
     "engine_exe": "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\engine-poly\\strata-poly.exe",
     "engine_exe_bytes": 290558464,
-    "cuda_libraries_pip": ["nvidia-cublas==13.0.2.14", "nvidia-cuda-runtime==13.0.96"],
+    "cuda_libraries_pip": [
+      "nvidia-cublas==13.0.2.14",
+      "nvidia-cuda-runtime==13.0.96"
+    ],
     "setup_command": "terminal\\.venv\\Scripts\\python.exe setup.py --family qwen4 --model UD-IQ4_XS --gguf-dir C:\\Users\\MSI\\polystrata-models\\UD-IQ4_XS --context 131072 --kv q8_0 --vision no --port 18096 --host 127.0.0.1 --no-browser --data-dir D:\\polystrata\\PolyStrata-data --yes --no-start --output jsonl",
     "setup_exit_code": 0,
     "setup_elapsed_s": 64.6,
@@ -59,13 +68,20 @@
       "host": "127.0.0.1",
       "gpu": 0,
       "args": [
-        "--model", "C:\\Users\\MSI\\polystrata-models\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
-        "--max-context", "131072",
-        "--expert-profile", "D:\\polystrata\\PolyStrata-data\\packs\\qwen4-ud-iq4_xs\\expert-profile.txt",
-        "--conversation-cache-mib", "auto",
-        "--kv", "q8_0",
-        "--vram-reserve-mib", "1280",
-        "--threads", "15"
+        "--model",
+        "C:\\Users\\MSI\\polystrata-models\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "--max-context",
+        "131072",
+        "--expert-profile",
+        "D:\\polystrata\\PolyStrata-data\\packs\\qwen4-ud-iq4_xs\\expert-profile.txt",
+        "--conversation-cache-mib",
+        "auto",
+        "--kv",
+        "q8_0",
+        "--vram-reserve-mib",
+        "1280",
+        "--threads",
+        "15"
       ],
       "effective_settings": {
         "drafting": "embedded MTP default on (no --no-draft / --draft-model; engine log: MTP window 8)",
@@ -102,10 +118,38 @@
   "options_verified_from_exact_version": {
     "strata_poly_help_lines": 342,
     "setup_help_lines": 347,
-    "family_model": ["--family qwen4", "--model UD-IQ4_XS"],
-    "gguf_reuse": ["--gguf-dir GGUF_DIR", "--custom-gguf PATH", "--inspect SOURCE"],
-    "drafting": ["embedded MTP default", "--no-draft", "--mtp {on,off}", "--drafter {mtp,dflash2,dfly2}", "--draft-model PATH", "--dflash2 PATH"],
-    "server": ["--port PORT", "--host HOST", "--kv {int8,q4_0,k8v4,fp16,q8_0,int8k,fp8,nvfp4,fp4}", "--max-context N", "--vram-reserve-mib N", "--vram-pool", "--vram-physical", "--kv-block-cache [N]", "--kv-block-stage-above N", "--basinkv", "--ple-direct", "--parallel N", "--batch-mtp"],
+    "family_model": [
+      "--family qwen4",
+      "--model UD-IQ4_XS"
+    ],
+    "gguf_reuse": [
+      "--gguf-dir GGUF_DIR",
+      "--custom-gguf PATH",
+      "--inspect SOURCE"
+    ],
+    "drafting": [
+      "embedded MTP default",
+      "--no-draft",
+      "--mtp {on,off}",
+      "--drafter {mtp,dflash2,dfly2}",
+      "--draft-model PATH",
+      "--dflash2 PATH"
+    ],
+    "server": [
+      "--port PORT",
+      "--host HOST",
+      "--kv {int8,q4_0,k8v4,fp16,q8_0,int8k,fp8,nvfp4,fp4}",
+      "--max-context N",
+      "--vram-reserve-mib N",
+      "--vram-pool",
+      "--vram-physical",
+      "--kv-block-cache [N]",
+      "--kv-block-stage-above N",
+      "--basinkv",
+      "--ple-direct",
+      "--parallel N",
+      "--batch-mtp"
+    ],
     "setup_notes": "START-HERE.bat was not used (interactive pause on errors); terminal setup.py ran inside a private Python 3.12 venv with --yes --no-start --output jsonl."
   },
   "machine_state": {
@@ -116,7 +160,10 @@
     "ram_gb": 128,
     "os": "Windows 11",
     "display_and_ram_speed_per_agents_md_2026_12_19": "display on RTX 4090 (idle ~1.9 GiB with no server); RAM running 4000 MT/s",
-    "idle_vram_after_stopping_conflicting_server": {"used_mib": 972, "free_mib": 23167},
+    "idle_vram_after_stopping_conflicting_server": {
+      "used_mib": 972,
+      "free_mib": 23167
+    },
     "conflicting_server": {
       "name": "Muse Glimmer llama-server",
       "pid": 63828,
@@ -127,8 +174,17 @@
       "stopped_with_user_approval": true,
       "restarted_after_phase0": false
     },
-    "ports_at_plan": {"18096": "free/used by PolyStrata in Phase 0", "18097": "Muse Glimmer (stopped for Phase 0)", "18098": "Basalt", "18099": "Strata/Swift", "18936": "llama.cpp"},
-    "disk_free_gb": {"D": 100.7, "C": 44.5}
+    "ports_at_plan": {
+      "18096": "free/used by PolyStrata in Phase 0",
+      "18097": "Muse Glimmer (stopped for Phase 0)",
+      "18098": "Basalt",
+      "18099": "Strata/Swift",
+      "18936": "llama.cpp"
+    },
+    "disk_free_gb": {
+      "D": 100.7,
+      "C": 44.5
+    }
   },
   "artifacts": {
     "download_dir": "D:\\polystrata\\pkg",
@@ -137,5 +193,53 @@
     "setup_stderr_log": "D:\\polystrata\\logs\\setup-install.stderr.log",
     "strata_poly_help": "D:\\polystrata\\logs\\strata-poly-help.txt",
     "setup_help": "D:\\polystrata\\logs\\setup-help.txt"
+  },
+  "phase1_preparation": {
+    "q4kxl_setup": {
+      "command": "terminal\\.venv\\Scripts\\python.exe setup.py --family qwen4 --model UD-Q4_K_XL --gguf-dir C:\\Users\\MSI\\polystrata-models\\UD-Q4_K_XL --context 131072 --kv q8_0 --vision no --port 18096 --host 127.0.0.1 --no-browser --data-dir D:\\polystrata\\PolyStrata-data --yes --no-start --output jsonl",
+      "exit_code": 0,
+      "elapsed_s": 43.4,
+      "run_config": "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\strata-qwen4-ud-q4_k_xl.json",
+      "tokenizer_pack": "D:\\polystrata\\PolyStrata-data\\packs\\qwen4-ud-q4_k_xl",
+      "gguf_dir": "C:\\Users\\MSI\\polystrata-models\\UD-Q4_K_XL",
+      "setup_stdout_jsonl": "D:\\polystrata\\logs\\setup-install-q4kxl.stdout.jsonl",
+      "setup_stderr_log": "D:\\polystrata\\logs\\setup-install-q4kxl.stderr.log",
+      "model_files": [
+        {
+          "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+          "bytes": 24719106144,
+          "sha256": "df7f699db92f4950ec820c89925eb40d912ea6a4c3f0388610b37ffe8a9421e6",
+          "matches_pinned_unsloth_3260a77d": true
+        },
+        {
+          "name": "Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+          "bytes": 11520258240,
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+          "matches_pinned_unsloth_3260a77d": true
+        }
+      ],
+      "method": "NTFS hardlinks to existing HF cache blob files; setup verified SHA-256 against pinned files; no re-download"
+    },
+    "dflash2_drafter": {
+      "dir": "D:\\polystrata\\PolyStrata-data\\drafters\\qwen4-dflash2",
+      "source": "copied from local D:\\basalt-rtx40\\dflash2 (verified matching RadixArk/Qwen4-35B-A3B-Dflash2 commit cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7)",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 790326352,
+          "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d",
+          "matches_pin": true
+        },
+        {
+          "name": "config.json",
+          "bytes": 2072,
+          "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f",
+          "matches_pin": true
+        }
+      ],
+      "engine_log_loaded_line_example": "strata-poly: DFlash2 drafter loaded (Q4_0, 5 layers, block=8, taps=5/block-input, head=native, head_vocab=131072/248320, causal=1, early_commit=1, 230.7 MiB VRAM, capture=59.5 ms)"
+    },
+    "phase1_driver_local": "D:\\polystrata\\logs\\phase1\\run_phase1.py (local tooling, not tracked); derived configs under D:\\polystrata\\logs\\phase1\\configs; logs under D:\\polystrata\\logs\\phase1\\{engine,server,bench}",
+    "phase1_raw_results": "results/polystrata-2026-12/phase1/ (39 run JSONs, 13 arms x 3 runs); summary: results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json"
   }
 }

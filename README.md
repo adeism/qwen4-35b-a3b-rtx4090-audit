@@ -77,7 +77,7 @@ baseline MTP profiles unless reconfigured.
   `scripts/run_context_sweep.py`. `README.md` baselines/T1-T6 numbers are
   unchanged historical measurements.
 
-### Probes, update check and plans (2026-12-20; no new throughput rows)
+### Probes, update check, plans and PolyStrata Phase 1 (2026-12-20)
 
 - **DSpine2 — blocked / not supported here.** None of the audited engines
   (`llama.cpp`, `Strata`, `Basalt-RTX40`) supports DSpine2; the only official
@@ -100,19 +100,38 @@ baseline MTP profiles unless reconfigured.
   engine `0.1.83`; the legacy matrix remains `0.1.74` / Terminal `0.2.27`).
   Evidence:
   [`results/qwen4-2026-12/strata-update-check-2026-12-20.json`](results/qwen4-2026-12/strata-update-check-2026-12-20.json).
-- **PolyStrata — Phase 0 smoke load passed (2026-12-20); throughput not
-  benchmarked yet.** `strata-poly` 0.1.66 (`v0.2.20-poly.16`, Windows CUDA 13
-  archive SHA-256 `0c88edbc…`) installed isolated at `D:\polystrata`; setup
-  verified the local `UD-IQ4_XS` shards against the pinned Unsloth revision
-  `3260a77d…` (no re-download) and loaded them on `127.0.0.1:18096`
-  (`--max-context 131072`, `--kv q8_0`, embedded MTP, vision off) in ~15.7 s
-  wall (engine log 11.1 s; 8,849 of 10,496 experts in VRAM; startup-poll peak
-  18,251 MiB; 17,823 MiB used post-smoke). One chat request returned HTTP 200
-  `OK` (15 prompt / 2 completion tokens, 0.458 s); server stopped after smoke.
-  Raw: `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json`,
-  `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json`; plan/handoff:
-  [`docs/polystrata-plan.md`](docs/polystrata-plan.md). Phase 1–3 not run;
-  upstream tok/s numbers remain claims, not local data.
+- **PolyStrata — Phase 0 smoke passed; Phase 1 throughput matrix complete
+  (2026-12-20), not promoted.** `strata-poly` 0.1.66 (`v0.2.20-poly.16`,
+  Windows CUDA 13 archive SHA-256 `0c88edbc…`) installed isolated at
+  `D:\polystrata`; setup verified the local `UD-IQ4_XS` / `UD-Q4_K_XL` shards
+  against the pinned Unsloth revision `3260a77d…` (no re-download; hardlinked
+  clean folders) and loaded them on `127.0.0.1:18096` (`--kv q8_0`,
+  `--vram-reserve-mib 1280`, embedded MTP / DFlash2 / `--no-draft`, vision
+  off). Phase 0 smoke: HTTP 200 `OK`, 15 prompt / 2 completion tokens,
+  0.458 s; ready in ~15.7 s; peak 18,251 MiB. **Phase 1: 13 arms × 3 runs,
+  0 failures** (32K/64K/128K/256K; 3-run means):
+  - 128K `UD-IQ4_XS`: MTP **4,810 / 181.3**, DFlash2 **5,116 / 195.8**,
+    `--no-draft` 5,172 / 145.9 — below Strata 0.1.83 T4 (7,861 / 218.6 and
+    8,219 / 263.0) and legacy rows.
+  - 256K `UD-IQ4_XS`: MTP **4,819 / 169.7**, DFlash2 **5,033 / 170.0** (T4:
+    7,241 / 222.1 and 7,234 / 238.4).
+  - 128K `UD-Q4_K_XL`: MTP **5,084 / 162.6**, DFlash2 **5,492 / 190.2**
+    (T3 MTP 5,345 / 193.0); 256K `UD-Q4_K_XL`: MTP **5,347 / 147.8**,
+    DFlash2 **5,670 / 166.8** (T3 5,294 / 169.8).
+  - Engine chose a ~17.5 GiB WDDM cliff cap, leaving ~6 GiB free VRAM
+    (IQ4_XS MTP loaded 8,849/10,496 experts in VRAM before the pressure guard
+    shrank it to 8,574; Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB
+    pinned RAM). Default thinking (`high`) applied because the request sends
+    no `reasoning_effort` (285–1,657 reasoning chars/run; 4 runs ended with
+    `answer_chars=0`); prefill also declined from run 1 to run 3 in every arm
+    (cause not isolated). Cross-engine ratios are indicative, not a pure A/B.
+  - Not promoted: no throughput advantage vs current Strata 0.1.83; Phase 2
+    quality/lossless checks and Phase 3 experimental switches not run. Report:
+    [`docs/engines/polystrata.md`](docs/engines/polystrata.md); plan/handoff:
+    [`docs/polystrata-plan.md`](docs/polystrata-plan.md). Raw:
+    `results/polystrata-2026-12/` (preflight, smoke, `phase1/` 39 run JSONs,
+    `polystrata-phase1-summary-2026-12-20.json`). Upstream tok/s numbers remain
+    claims, not local data.
 
 ### Current picks from T1-T6
 
@@ -157,8 +176,9 @@ baseline MTP profiles unless reconfigured.
   (`ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency,
   512K feasibility). **Blocked / planned (2026-12-20):** DSpine2 (blocked,
   [docs/engines/dspine.md](docs/engines/dspine.md)), Strata 0.1.84
-  re-benchmark (pending), PolyStrata Phase 0 smoke passed / Phase 1–3 pending
-  ([docs/polystrata-plan.md](docs/polystrata-plan.md)).
+  re-benchmark (pending), PolyStrata Phase 1 complete / Phase 2–3 pending and
+  not promoted ([docs/engines/polystrata.md](docs/engines/polystrata.md),
+  [docs/polystrata-plan.md](docs/polystrata-plan.md)).
 
 ### T1-T6 reports
 
@@ -169,6 +189,7 @@ baseline MTP profiles unless reconfigured.
 * [T5 — GSQ-RCO Q4_K_S and Q3_K_XXS](docs/engines/gsq-rco.md)
 * [T6 — Basalt-RTX40 v0.3.3 vs v0.3.12](docs/engines/basalt-rtx40.md)
 * [Upstream snapshot and backlog T1–T12](docs/additional-testing.md)
+* [PolyStrata — Qwen4 bring-up, Phase 0–1 (strata-poly 0.1.66)](docs/engines/polystrata.md)
 * Raw JSON aggregates: `results/t1-*.json` through `results/t6-*.json`;
   per-run files and configs are listed in each report. Logs stay local
   (gitignored).
@@ -524,11 +545,16 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
   probe 2026-12-20: `ready_for_benchmark=false`
   (`results/qwen4-2026-12/dspine-probe-2026-12-20.json`). See
   [docs/engines/dspine.md](docs/engines/dspine.md).
-* **PolyStrata throughput/quality** — only the Phase 0 smoke load passed
-  (2026-12-20: loaded `UD-IQ4_XS` and answered one chat request; no tok/s or
-  quality rows). Phase 1–3 have not been run; upstream Qwen4 tok/s claims use a
+* **PolyStrata** — Phase 0 smoke and Phase 1 throughput only (2026-12-20,
+  13 arms × 3 runs; not promoted). Phase 2 quality/lossless checks and
+  Phase 3 switches (`--basinkv`, `--kv-block-cache`, QSA env, batching) were
+  not run; Phase 1 used PolyStrata's default thinking (`high`, since the
+  bench request sends no `reasoning_effort`; 4 runs ended with
+  `answer_chars=0`), DFlash2 loaded as engine-reported `Q4_0`, and prefill
+  drifted downward across runs 2–3. Upstream Qwen4 tok/s claims use a
   different quant (`UD-IQ2_XS`), card (RTX 4090 D), OS and prompt builders.
-  See [docs/polystrata-plan.md](docs/polystrata-plan.md).
+  See [docs/engines/polystrata.md](docs/engines/polystrata.md) and
+  [docs/polystrata-plan.md](docs/polystrata-plan.md).
 * **Strata 0.1.84 / 0.1.85** — T3–T5 measure local main engine 0.1.83 on
   Terminal 0.2.33; the 2026-12-20 update check found upstream v0.2.35 offering
   `q4-lite` 0.1.84 for Windows CUDA 13 and Control 0.1.85. No throughput rows
@@ -554,11 +580,11 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 |---|---|
 | [`README.md`](README.md) | This summary, latest T1-T6 picks, quick start, caveats |
 | [`docs/`](docs/) | [full-audit.md](docs/full-audit.md), [comparisons.md](docs/comparisons.md), [profiles.md](docs/profiles.md), [mtp-and-basalt.md](docs/mtp-and-basalt.md), [additional-testing.md](docs/additional-testing.md), [swift-benchmark.md](docs/swift-benchmark.md), [visual-qa.md](docs/visual-qa.md), [polystrata-plan.md](docs/polystrata-plan.md) |
-| [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md), [dspine.md](docs/engines/dspine.md) |
+| [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md), [dspine.md](docs/engines/dspine.md), [polystrata.md](docs/engines/polystrata.md) |
 | [`patches/`](patches/) | [Patch conventions and index](patches/README.md) |
 | `run-*.ps1`, `strata-*.ps1` | Dry-run-by-default llama.cpp and Strata profile launchers (`-Run` to start) |
 | [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), [probe-dspine.ps1](scripts/probe-dspine.ps1), [bench-dspine.py](scripts/bench-dspine.py), and unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py) |
-| [`results/`](results/) | Raw JSON/CSV for every run in this document and T1-T6 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harness and probe outputs; `results/polystrata-2026-12/` for PolyStrata Phase 0) |
+| [`results/`](results/) | Raw JSON/CSV for every run in this document and T1-T6 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harness and probe outputs; `results/polystrata-2026-12/` for PolyStrata Phase 0–1) |
 | [`assets/`](assets/) | `vision-test.png` vision-QA image |
 | [`visual-qa/`](visual-qa/) | Two-round visual QA HTML, screenshots, evaluation JSON |
 | [`AGENTS.md`](AGENTS.md) | Repo conventions, verification, benchmark protocol, context standard |

@@ -129,15 +129,22 @@ The snapshot above was captured before T1–T6 completed (see `README.md` and
   engines are AMD/Mac only). No throughput rows on 0.1.84/0.1.85 yet.
   Evidence:
   [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json).
-- **T15 — PolyStrata Qwen4 bring-up (Phase 0 smoke passed 2026-12-20;
-  Phase 1–3 pending):** Windows CUDA 13 release `v0.2.20-poly.16` archive
-  `strata-poly-windows-x64-5b8b827ef8390f97.zip` (121,854,879 bytes, SHA-256
-  `0c88edbc…`); `strata-poly` 0.1.66 installed isolated at `D:\polystrata`;
-  local `UD-IQ4_XS` shards verified against pinned Unsloth revision
-  `3260a77d…` (no re-download) and loaded on `127.0.0.1:18096` (131,072 ctx,
-  `q8_0`, embedded MTP, vision off), one chat reply `OK` (15 prompt / 2
-  completion tokens). No throughput/quality rows yet; upstream tok/s claims
-  are not local data. Raw: `results/polystrata-2026-12/`; plan/handoff:
+- **T15 — PolyStrata Qwen4 bring-up (Phase 0 smoke passed and Phase 1
+  throughput matrix complete 2026-12-20; Phase 2–3 pending):** Windows CUDA 13
+  release `v0.2.20-poly.16` archive `strata-poly-windows-x64-5b8b827ef8390f97.zip`
+  (121,854,879 bytes, SHA-256 `0c88edbc…`); `strata-poly` 0.1.66 installed
+  isolated at `D:\polystrata`; local `UD-IQ4_XS` / `UD-Q4_K_XL` shards verified
+  against pinned Unsloth revision `3260a77d…` (no re-download). Phase 1: 13
+  arms × 3 runs, 0 failures (32K/64K/128K/256K; MTP, DFlash2, `--no-draft`);
+  128K IQ4_XS MTP 4,810.4 / 181.3 and DFlash2 5,116.4 / 195.8 vs Strata 0.1.83
+  T4 7,860.5 / 218.6 and 8,219.4 / 263.0; 256K IQ4_XS MTP 4,819.5 / 169.7 and
+  DFlash2 5,033.1 / 170.0; Q4_K_XL 128K MTP 5,084.0 / 162.6, DFlash2
+  5,491.6 / 190.2; 256K Q4_K_XL MTP 5,347.5 / 147.8, DFlash2 5,670.0 / 166.8.
+  Not promoted (no throughput advantage vs current Strata 0.1.83); default
+  thinking `high` caveat (no `reasoning_effort` sent; 4 runs ended
+  `answer_chars=0`), DFlash2 engine label `Q4_0`, prefill drift across runs.
+  Report: [`engines/polystrata.md`](engines/polystrata.md); raw:
+  `results/polystrata-2026-12/`; plan/handoff:
   [`polystrata-plan.md`](polystrata-plan.md).
 
 ## Sources

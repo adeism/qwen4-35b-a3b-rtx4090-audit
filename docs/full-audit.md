@@ -294,7 +294,8 @@ feasibility script.
 | `scripts/probe-dspine.ps1` | read-only DSpine2 support probe (no installs/downloads) |
 | `scripts/bench-dspine.py` | SGLang `/generate` benchmark client for DSpine2 (mock-tested only) |
 | `docs/engines/dspine.md` | DSpine2 upstream status and 24 GB feasibility (not benchmarked) |
-| `docs/polystrata-plan.md` | PolyStrata Qwen4 bring-up plan and AI-agent handoff (planned, not run) |
+| `docs/engines/polystrata.md` | PolyStrata Phase 0–1 report (strata-poly 0.1.66; throughput only; not promoted) |
+| `docs/polystrata-plan.md` | PolyStrata Qwen4 bring-up plan and AI-agent handoff |
 | `results/qwen4-2026-12/strata-update-check-2026-12-20.json` | local Strata version and v0.2.35 update-check evidence |
 | `results/qwen4-2026-12/dspine-probe-2026-12-20.json` | DSpine2 read-only capability probe evidence |
 | `results/`, `logs/` | result JSON and server logs |
@@ -514,3 +515,41 @@ Release notes say `strata update` should be run twice for a terminal update
 (first run brings the new Control; the second brings the engines it picks);
 `strata update --check --feed <url>` is read-only. Launcher flags, presets and
 `scripts/` paths were not changed by this check.
+
+---
+
+## PolyStrata (`strata-poly` 0.1.66 / `v0.2.20-poly.16`) — Phase 0–1, 2026-12-20
+
+Phase 0 smoke passed and Phase 1 throughput matrix completed (13 arms × 3
+runs, 0 failures) on isolated `D:\polystrata`; Muse Glimmer on `:18097` was
+stopped with user approval and not restarted. Full detail:
+[`engines/polystrata.md`](engines/polystrata.md). Summary:
+
+- **Setup:** Windows CUDA 13 archive 121,854,879 bytes, SHA-256 `0c88edbc…`
+  verified; local `UD-IQ4_XS` / `UD-Q4_K_XL` shards reused via hardlinks and
+  verified against the pinned Unsloth revision `3260a77d…` (no 32–36 GB
+  download); `--kv q8_0 --vram-reserve-mib 1280 --threads 15`, vision off.
+- **Phase 0:** loaded `UD-IQ4_XS` at context 131,072 on `127.0.0.1:18096`
+  (`/health` `loaded=true`, `api_key=false`), ready in ~15.7 s wall, engine
+  log 11.1 s; one chat reply `OK` (HTTP 200, 15 prompt / 2 completion tokens,
+  0.458 s); 18,251 MiB startup-poll VRAM peak; server stopped after smoke.
+- **Phase 1 (3-run means, prefill / decode tok/s):** 128K `UD-IQ4_XS` MTP
+  **4,810.4 / 181.3**, DFlash2 **5,116.4 / 195.8**, `--no-draft`
+  **5,171.8 / 145.9**; 256K `UD-IQ4_XS` MTP **4,819.5 / 169.7**, DFlash2
+  **5,033.1 / 170.0**; 128K `UD-Q4_K_XL` MTP **5,084.0 / 162.6**, DFlash2
+  **5,491.6 / 190.2**; 256K `UD-Q4_K_XL` MTP **5,347.5 / 147.8**, DFlash2
+  **5,670.0 / 166.8**; full 32K/64K/128K/256K table in the report.
+- **Comparison:** below current Strata 0.1.83 T3/T4 rows at the primary
+  128K/256K cells and below the legacy matrix; Q4_K_XL is closer but decode is
+  still lower than T3. Lower VRAM peak (~18.1–18.5 GiB) comes from
+  PolyStrata's ~17.5 GiB WDDM cliff cap leaving ~6 GiB free, not a leaner
+  footprint (IQ4_XS MTP 8,849/10,496 experts in VRAM, later shrank to 8,574;
+  Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB pinned RAM).
+- **Caveats:** request omitted `reasoning_effort`, so PolyStrata default
+  thinking (`high`) applied (285–1,657 reasoning chars/run; 4 runs ended
+  `answer_chars=0`); DFlash2 loaded as engine-reported `Q4_0`; prefill
+  declined from run 1 to run 3 in every arm (cause not isolated).
+- **Verdict:** not promoted; Phase 2 quality/lossless checks and Phase 3
+  experimental switches were not run. Raw: `results/polystrata-2026-12/`
+  (preflight, smoke, `phase1/` 39 run JSONs, summary JSON; logs under
+  `D:\polystrata\logs\phase1\`).

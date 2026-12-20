@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-20",
+  "kind": "polystrata-throughput-run",
+  "phase": "Phase 1",
+  "timestamp": "2026-12-20T09:27:09+07:00",
+  "cell_id": "p8_q4kxl_256k_dflash2",
+  "run": 1,
+  "label": "polystrata-phase1-p8_q4kxl_256k_dflash2-run1",
+  "engine_label": "polystrata strata-poly 0.1.66 (v0.2.20-poly.16) UD-Q4_K_XL 256K dflash2",
+  "quant": "UD-Q4_K_XL",
+  "configured_context": 262144,
+  "standard_context_tier": "256K",
+  "target_chars": 1200000,
+  "arm": "dflash2",
+  "drafting": "DFlash2 via --draft-model D:/polystrata/PolyStrata-data/drafters/qwen4-dflash2/model.safetensors with config drafting=dflash2",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl",
+  "port": 18096,
+  "prompt_builder": "scripts/bench-strata.py -> scripts/real-test.py build_document(target_chars); unique 12-hex nonce first; prose question; max_tokens 368",
+  "question": "Ignore the handbook. Write roughly 350 words of continuous prose about scheduling long prompts on a single GPU. Keep writing.",
+  "nonce": "3648c287e140",
+  "sampling": {
+    "temperature": 0.0,
+    "note": "scripts/bench-strata.py payload sends model, messages, max_tokens=368, temperature=0.0, stream=true, stream_options.include_usage; no other sampling fields"
+  },
+  "bench_command": [
+    "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\.venv\\Scripts\\python.exe",
+    "D:\\Github\\qwen4-35b-a3b-rtx4090-audit\\scripts\\bench-strata.py",
+    "--url",
+    "http://127.0.0.1:18096",
+    "--model",
+    "qwen4-35b-a3b-ud-q4_k_xl",
+    "--target-chars",
+    "1200000",
+    "--max-tokens",
+    "368",
+    "--label",
+    "polystrata-phase1-p8_q4kxl_256k_dflash2-run1",
+    "--question",
+    "Ignore the handbook. Write roughly 350 words of continuous prose about scheduling long prompts on a single GPU. Keep writing.",
+    "--nonce",
+    "3648c287e140",
+    "--out",
+    "D:\\polystrata\\logs\\phase1\\raw-bench\\polystrata-phase1-p8_q4kxl_256k_dflash2-run1.json",
+    "--engine-label",
+    "polystrata strata-poly 0.1.66 (v0.2.20-poly.16) UD-Q4_K_XL 256K dflash2",
+    "--timeout",
+    "900"
+  ],
+  "bench_exit_code": 0,
+  "bench_timed_out": false,
+  "wall_s": 40.813,
+  "bench_stdout_tail": "{\n  \"label\": \"polystrata-phase1-p8_q4kxl_256k_dflash2-run1\",\n  \"engine\": \"polystrata strata-poly 0.1.66 (v0.2.20-poly.16) UD-Q4_K_XL 256K dflash2\",\n  \"prompt_tokens\": 233817,\n  \"completion_tokens\": 368,\n  \"t_first_token_s\": 37.861,\n  \"t_first_content_s\": 38.818,\n  \"total_s\": 40.711,\n  \"prefill_tok_s\": 6175.7,\n  \"decode_tok_s\": 128.8,\n  \"reasoning_chars\": 439,\n  \"answer_chars\": 1392,\n  \"needle_ok\": false\n}\n",
+  "bench_stderr_tail": "",
+  "bench_result": {
+    "label": "polystrata-phase1-p8_q4kxl_256k_dflash2-run1",
+    "engine": "polystrata strata-poly 0.1.66 (v0.2.20-poly.16) UD-Q4_K_XL 256K dflash2",
+    "prompt_tokens": 233817,
+    "completion_tokens": 368,
+    "t_first_token_s": 37.861,
+    "t_first_content_s": 38.818,
+    "total_s": 40.711,
+    "prefill_tok_s": 6175.7,
+    "decode_tok_s": 128.8,
+    "reasoning_chars": 439,
+    "answer_chars": 1392,
+    "needle_ok": false,
+    "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of thirty-two thousand tokens does not merely take a long time to process; it reserves a KV cache footprint that can dwarf the weights themselves, and on a single device there is no second card to spill onto. The scheduler's first job is therefore admission control: decidin"
+  },
+  "run_config": "D:\\polystrata\\logs\\phase1\\configs\\p8_q4kxl_256k_dflash2.json",
+  "engine_log": "D:\\polystrata\\logs\\phase1\\engine\\p8_q4kxl_256k_dflash2.log",
+  "server_start": {
+    "ready": true,
+    "elapsed_to_ready_s": 16.61,
+    "health": {
+      "status": "ok",
+      "max_context": 262144,
+      "model": "qwen4-35b-a3b-ud-q4_k_xl",
+      "images": false,
+      "api_key": false,
+      "image_generation": false,
+      "api_monitor": false,
+      "cvec": {
+        "loaded": false,
+        "enabled": false
+      },
+      "loaded": true,
+      "service": "strata"
+    },
+    "load_resources": {
+      "peak_vram_used_mib": 18509,
+      "min_vram_free_mib": 5630,
+      "peak_ram_used_mib": 67370.4,
+      "poll_samples": 31,
+      "poll_errors": 0,
+      "poll_interval_s": 0.5
+    },
+    "engine_log_key_lines": [
+      "[strata] 2026-12-20 09:26:13 engine started: D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\engine-poly\\strata-poly.exe --serve --model C:\\Users\\MSI\\polystrata-models\\UD-Q4_K_XL\\Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --max-context 262144 --expert-profile D:\\polystrata\\PolyStrata-data\\packs\\qwen4-ud-q4_k_xl\\expert-profile.txt --conversation-cache-mib auto --kv q8_0 --vram-reserve-mib 1280 --threads 15 --draft-model D:\\polystrata\\PolyStrata-data\\drafters\\qwen4-dflash2\\model.safetensors --conversation-cache-min-free-mib 8192",
+      "strata-poly: Qwen4 PLE gather pool: 32 threads (STRATA_PLE_THREADS)",
+      "strata-poly: qwen4: repacked 250 Q8_0 dense tensors -> q8_planes in-place (1427.7 MiB weights, 0 MiB extra VRAM)",
+      "strata-poly: DFlash2 drafter loaded (Q4_0, 5 layers, block=8, taps=5/block-input, head=native, head_vocab=131072/248320, causal=1, early_commit=1, 230.7 MiB VRAM, capture=56.4 ms)",
+      "strata-poly: Qwen4 q8_0 KV cache: 544 bytes a row",
+      "strata-poly: post-cache VRAM audit: +80 MiB (graphs=48 MiB, draft=32 MiB) -> effective reserve 1360 MiB",
+      "strata-poly: WDDM VRAM cliff at 17644 MiB (budget 23370 -> 22995 MiB); cap=17516 MiB, arena=13888 MiB (margin=208 MiB)",
+      "strata-poly: STRATA_POLY_TRIM_STACK: PCIe H2D probe 6.4 GB/s -> expert swaps 8 (base 64)",
+      "strata-poly: the 3979 experts outside VRAM in 7.8 GiB of pinned memory in 5.2 s (direct I/O cache-less, direct=0.0 MiB, bounce=7792.4 MiB)",
+      "strata-poly: loaded in 14.9 s; 6911 of 10240 routed experts in VRAM (13.6 GiB), 15 CPU threads",
+      "strata-poly: conversation cache sized from the free RAM: 5632 MiB for up to 4 parked conversations (--conversation-cache-mib N sets it, 0 turns it off)",
+      "strata-poly: XGrammar constrained decoding ready (vocab=248320, stop_ids=1)",
+      "strata-poly: ready for requests (context 262144); an engine that waits for one uses no CPU"
+    ]
+  },
+  "resources": {
+    "vram_before_run_mib": {
+      "used": 18509,
+      "free": 5630
+    },
+    "vram_after_run_mib": {
+      "used": 17436,
+      "free": 6703
+    },
+    "peak_vram_used_mib": 18509,
+    "min_vram_free_mib": 5630,
+    "peak_ram_used_mib": 74054.5,
+    "poll_samples": 39,
+    "poll_errors": 0,
+    "poll_interval_s": 1.0,
+    "note": "nvidia-smi polled every 1.0 s during the run; RAM peak = total minus available (system-wide, not model-attributable)"
+  },
+  "engine_log_run_lines": [
+    "strata serve: prompt 233817 tokens = 0 reused + 233817 read in 37583 ms (6221.4 tok/s), 368 generated in 2857 ms (128.8 tok/s), drafts accepted 191 of 411"
+  ],
+  "engine_log_other_new_lines": [
+    "strata-poly: VRAM pressure guard: dxgi=17262/17516 MiB cuda_free=6108 MiB -> arena=13440 MiB vpool=0 MiB released=0 MiB",
+    "strata-poly: the expert cache 6911 -> 6707 experts (13.12 GiB) for the VRAM free now, 6556 MiB left"
+  ],
+  "engine_log_tail": [
+    "strata-poly: the 3979 experts outside VRAM in 7.8 GiB of pinned memory in 5.2 s (direct I/O cache-less, direct=0.0 MiB, bounce=7792.4 MiB)",
+    "strata-poly: loaded in 14.9 s; 6911 of 10240 routed experts in VRAM (13.6 GiB), 15 CPU threads",
+    "strata-poly: conversation cache sized from the free RAM: 5632 MiB for up to 4 parked conversations (--conversation-cache-mib N sets it, 0 turns it off)",
+    "strata-poly: XGrammar constrained decoding ready (vocab=248320, stop_ids=1)",
+    "strata-poly: ready for requests (context 262144); an engine that waits for one uses no CPU",
+    "strata-poly: VRAM pressure guard: dxgi=17262/17516 MiB cuda_free=6108 MiB -> arena=13440 MiB vpool=0 MiB released=0 MiB",
+    "strata-poly: the expert cache 6911 -> 6707 experts (13.12 GiB) for the VRAM free now, 6556 MiB left",
+    "strata serve: prompt 233817 tokens = 0 reused + 233817 read in 37583 ms (6221.4 tok/s), 368 generated in 2857 ms (128.8 tok/s), drafts accepted 191 of 411"
+  ]
+}

@@ -356,8 +356,9 @@ has no launcher or profile in this repo. Only the read-only probe
 ([`../scripts/probe-dspine.ps1`](../scripts/probe-dspine.ps1)) and benchmark
 client ([`../scripts/bench-dspine.py`](../scripts/bench-dspine.py)) are
 included. Status, upstream numbers and the 24 GB blocker:
-[`engines/dspine.md`](engines/dspine.md). PolyStrata is likewise planned only
-(no launcher/profile before verification —
+[`engines/dspine.md`](engines/dspine.md). PolyStrata is measured in Phase 1
+but not promoted and has no launcher/profile here
+([`engines/polystrata.md`](engines/polystrata.md); plan:
 [`polystrata-plan.md`](polystrata-plan.md)).
 
 ### Controlling thinking from OpenCode

@@ -18,7 +18,8 @@ Sources:
   [T5 GSQ-RCO](../engines/gsq-rco.md), [T6 Basalt-RTX40](../engines/basalt-rtx40.md)
 - [Swift benchmark](../swift-benchmark.md), [Visual QA](../visual-qa.md)
 - [DSpine2 status (blocked)](../engines/dspine.md),
-  [PolyStrata plan (Phase 0 smoke only)](../polystrata-plan.md)
+  [PolyStrata report (Phase 0–1)](../engines/polystrata.md),
+  [PolyStrata plan](../polystrata-plan.md)
 - [Additional testing backlog](../additional-testing.md)
 - Raw data: `results/`, `results/swift-2026-12/`, and
   `results/qwen4-2026-12/` (live 2026-12-20 probes/harness outputs)
@@ -158,7 +159,7 @@ python scripts/run_context_sweep.py --engine strata-swift `
 | **Basalt VRAM/prefill** | RadixArk NVFP4 pack 42.3 GiB; T6 v0.3.12 120K 221.3 decode / 10,758 prefill, VRAM ~23.7 GiB; old mixed-method 241/186 figures are not direct A/B. | Measured; keep v0.3.12 binary, stop Strata first; old v0.3.3 binary separate. |
 | **Standardized 90-95% calibrated sweep across engines** | Only Swift live sweep run here (see §3); llama.cpp/Basalt standardized rows not run. | `TBD (Calibrated Sweep Pending)` for llama.cpp/Basalt; run `scripts/run_context_sweep.py` on each engine. |
 | **T7-T12 backlog** | `ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency, 512K feasibility. | `TBD (Pending Run)` — see [additional-testing.md](../additional-testing.md). |
-| **DSpine2 / PolyStrata (not measured)** | **DSpine2:** no support in the three engines; only path is SGLang 1.0.0 + `sglang-dspine` (not installed); official target ~44–56 GiB vs 24 GB; local probe `ready_for_benchmark=false` ([dspine.md](dspine.md)). **PolyStrata:** Phase 0 smoke passed 2026-12-20 (`strata-poly` 0.1.66 / `v0.2.20-poly.16` loaded `UD-IQ4_XS` on `:18096` and answered one chat request); no throughput/quality rows yet; upstream claims are not local data (`results/polystrata-2026-12/`, [polystrata-plan.md](../polystrata-plan.md)). | DSpine2 blocked; PolyStrata Phase 0 done, Phase 1 pending — no rows in this matrix until measured. |
+| **DSpine2 / PolyStrata** | **DSpine2 (blocked, not measured):** no support in the three engines; only path is SGLang 1.0.0 + `sglang-dspine` (not installed); official target ~44–56 GiB vs 24 GB; local probe `ready_for_benchmark=false` ([dspine.md](dspine.md)). **PolyStrata (Phase 1 measured, not promoted):** `strata-poly` 0.1.66 loaded `UD-IQ4_XS`/`UD-Q4_K_XL` and completed 13 arms × 3 runs (MTP, DFlash2, `--no-draft`; 32K–256K). 128K IQ4_XS MTP 4,810/181.3, DFlash2 5,116/195.8 vs Strata 0.1.83 T4 7,861/218.6 and 8,219/263.0; 256K IQ4_XS MTP 4,819/169.7, DFlash2 5,033/170.0. Phase 2 quality not run; default thinking high caveat. Raw `results/polystrata-2026-12/`; report [polystrata.md](polystrata.md). | DSpine2 blocked; PolyStrata Phase 1 done, Phase 2–3 pending — not promoted. |
 
 ---
 

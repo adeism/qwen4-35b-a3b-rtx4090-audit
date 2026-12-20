@@ -1,12 +1,14 @@
 # PolyStrata (`strata-poly`) — Qwen4-35B-A3B Phase 0–1, 2026-12-20
 
 **Status:** **Phase 0 smoke PASSED; Phase 1 core throughput matrix COMPLETE**
-(13 arms × 3 runs, 0 failures). **Phase 2 quality/lossless checks and Phase 3
-experimental switches were NOT run.** PolyStrata is **not promoted** to a
-recommended engine: its measured prefill and decode on the primary 128K/256K
-cells are below the current Strata 0.1.83 rows (T3–T5) and the legacy matrix,
-and no unique throughput benefit was reproduced here. Upstream PolyStrata
-numbers are claims, not data from this repo.
+(22 arms × 3 runs = 66 runs, 0 failures: 13 arms for `UD-IQ4_XS`/`UD-Q4_K_XL`
+plus 9 arms for `GSQ-RCO-Q4_K_S`). **Phase 2 quality/lossless checks and
+Phase 3 experimental switches were NOT run.** PolyStrata is **not promoted**
+to a recommended engine: its measured prefill and decode on the primary
+128K/256K cells are below the current Strata 0.1.83 rows (T3–T5, including
+T5's GSQ-RCO-Q4_K_S) and the legacy matrix, and no unique throughput benefit
+was reproduced here. Upstream PolyStrata numbers are claims, not data from
+this repo.
 
 ## 1. Provenance and setup
 
@@ -45,6 +47,29 @@ engine log on every DFlash2 arm confirmed
 `DFlash2 drafter loaded (Q4_0, 5 layers, block=8, taps=5/block-input, head=native, head_vocab=131072/248320, causal=1, early_commit=1, 230.7 MiB VRAM, capture=…)`.
 Note the engine reports **Q4_0**, whereas the upstream RTX 4090 D Linux table
 label for its DFlash2 rows is `Q8_0`.
+
+**GSQ-RCO-Q4_K_S (installed later on 2026-12-20).** PolyStrata
+`v0.2.20-poly.16`'s `--family qwen4-gsq` setup offers only `IQ2_S`,
+`Q2_K_XL`, `IQ3_XXS`, `IQ3_S`; the audit's local ISTA-DASLab
+`GSQ-RCO-Q4_K_S` file was therefore installed through
+`--custom-gguf C:\Users\MSI\polystrata-models\GSQ-RCO-Q4_K_S` (same
+`--context 131072 --kv q8_0 --vision no --port 18096 --host 127.0.0.1
+--no-browser --data-dir D:\polystrata\PolyStrata-data --yes --no-start
+--output jsonl`), exit 0 in 6.1 s. `setup.py --inspect` reported
+`architecture qwen4exp, geometry q4_lite`, 35.90 B weights, 4.66 bits/weight,
+routed experts 4.22 bits/weight, MTP/nextn present, and *"PolyStrata runs it
+on the strata-poly engine"*. Setup accepted it as custom size `Q4_K_S` with a
+warning that this quant is not one setup offers (header-matched custom file,
+no pinned SHA-256 check), run config
+`terminal\strata-qwen4-qwen4-35b-a3b-gsq-rco-q4_k_s.json`, served model id
+`qwen4-35b-a3b-gsq-rco-q4_k_s`. Clean folder
+`C:\Users\MSI\polystrata-models\GSQ-RCO-Q4_K_S` holds NTFS hardlinks to
+`C:\StrataModels\models\qwen4-35b-a3b\Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf`
+(20,924,383,520 bytes) and the shared PLE table
+`Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf` (21,760,487,616 bytes) renamed
+as `…-00002-of-00002.gguf`; no 40 GB re-download, source files untouched.
+T5's earlier GSQ-RCO-Q4_K_S results (Strata 0.1.83) are in
+[`gsq-rco.md`](gsq-rco.md).
 
 ## 2. Machine state and method
 
@@ -107,7 +132,7 @@ label for its DFlash2 rows is `Q8_0`.
   972 MiB used / 23,167 MiB free. Raw: `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json`,
   `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json`.
 
-## 4. Phase 1 throughput results (13 arms × 3 runs, 0 failures)
+## 4. Phase 1 throughput results (22 arms × 3 runs, 0 failures)
 
 Mean (min–max) over 3 runs per arm; token counts are actual server `usage`.
 "VRAM peak / after" = max 1 s-polled `nvidia-smi` during the run / after the
@@ -128,13 +153,22 @@ request (MiB). `Acc` = engine-log accepted/offered drafts summed over runs.
 | `UD-IQ4_XS` | 262,144 / ~233K | DFlash2 | 233,816 | 5,033.1 (4,613.9–5,504.8) | 170.0 (130.1–197.0) | 49.2% (590/1200) | 18,347 / 17,444 | 410–822 (0) |
 | `UD-Q4_K_XL` | 262,144 / ~233K | MTP | 233,815 | 5,347.5 (4,897.1–6,090.1) | 147.8 (126.2–159.2) | 67.2% (585/871) | 18,463 / 17,433 | 289–553 (0) |
 | `UD-Q4_K_XL` | 262,144 / ~233K | DFlash2 | 233,815 | 5,670.0 (5,381.2–6,175.7) | 166.8 (128.8–195.5) | 50.4% (597/1185) | 18,456 / 17,432 | 303–439 (0) |
+| `GSQ-RCO-Q4_K_S` | 32,768 / ~30K | MTP | 29,974 | 5,569.8 (5,331.0–5,741.7) | 199.2 (179.1–209.3) | 65.9% (632/959) | 18,423 / 17,543 | 422–536 (0) |
+| `GSQ-RCO-Q4_K_S` | 32,768 / ~30K | DFlash2 | 29,974 | 5,883.7 (5,745.5–6,005.4) | 204.5 (194.8–213.6) | 51.6% (581/1127) | 18,412 / 17,549 | 502–503 (0) |
+| `GSQ-RCO-Q4_K_S` | 65,536 / ~60K | MTP | 60,000 | 5,643.0 (5,215.9–6,167.3) | 182.7 (163.8–196.1) | 66.2% (623/941) | 18,413 / 17,549 | 500–580 (0) |
+| `GSQ-RCO-Q4_K_S` | 65,536 / ~60K | DFlash2 | 59,998 | 5,997.3 (5,694.2–6,318.6) | 190.5 (167.7–205.7) | 52.0% (611/1176) | 18,394 / 17,542 | 571–847 (0) |
+| `GSQ-RCO-Q4_K_S` | 131,072 / ~120K | MTP | 119,927 | 5,443.0 (4,850.2–5,917.8) | 175.6 (152.8–192.0) | 64.8% (647/998) | 18,378 / 17,454 | 485–821 (0) |
+| `GSQ-RCO-Q4_K_S` | 131,072 / ~120K | DFlash2 | 119,927 | 5,617.0 (5,177.6–6,040.6) | 184.4 (157.1–206.2) | 52.2% (589/1129) | 18,413 / 17,506 | 418–515 (0) |
+| `GSQ-RCO-Q4_K_S` | 131,072 / ~120K | `--no-draft` | 119,928 | 5,465.4 (5,061.0–6,110.8) | 137.4 (124.6–144.9) | 41.3% (86/208, lookup) | 18,367 / 17,408 | 297–533 (0) |
+| `GSQ-RCO-Q4_K_S` | 262,144 / ~233K | MTP | 233,815 | 5,035.2 (4,661.2–5,650.9) | 151.5 (124.3–171.5) | 62.3% (650/1044) | 18,371 / 17,447 | 532–1041 (0) |
+| `GSQ-RCO-Q4_K_S` | 262,144 / ~233K | DFlash2 | 233,815 | 5,359.1 (4,856.8–5,864.0) | 170.7 (138.2–187.0) | 52.7% (611/1159) | 18,399 / 17,486 | 327–593 (0) |
 
-Raw per-run JSON (39 files) and the aggregate summary with full ranges, RAM
+Raw per-run JSON (66 files) and the aggregate summary with full ranges, RAM
 peaks, acceptance counts and per-run reasoning/answer lengths:
 `results/polystrata-2026-12/phase1/` and
 `results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json`.
-System-wide RAM peak (total minus available) was 65.4–82.8 GiB across runs
-(mean per arm 66.2–79.0 GiB).
+System-wide RAM peak (total minus available) was 62,580–82,795 MiB across all
+66 runs (mean per arm 63,539–78,975 MiB).
 
 ### 4.1 Comparison with current repo baselines (indicative)
 
@@ -148,6 +182,11 @@ System-wide RAM peak (total minus available) was 65.4–82.8 GiB across runs
 | 128K Q4_K_XL, DFlash2 | **5,491.6 / 190.2** | Strata 0.1.83 T4 did not test Q4_K_XL |
 | 256K Q4_K_XL, MTP | **5,347.5 / 147.8** | Strata 0.1.83 T3: 5,294.2 / 169.8; legacy 6,512 / 186.8 |
 | 256K Q4_K_XL, DFlash2 | **5,670.0 / 166.8** | not measured by T4 |
+| 128K GSQ-RCO-Q4_K_S, MTP | **5,443.0 / 175.6** | Strata 0.1.83 T5 (120K/233K): 7,455 / 242.7 |
+| 128K GSQ-RCO-Q4_K_S, DFlash2 | **5,617.0 / 184.4** | T5 did not test DFlash2 on GSQ-RCO |
+| 128K GSQ-RCO-Q4_K_S, `--no-draft` | **5,465.4 / 137.4** | — |
+| 256K GSQ-RCO-Q4_K_S, MTP | **5,035.2 / 151.5** | Strata 0.1.83 T5 (233K): 6,872 / 222.2 |
+| 256K GSQ-RCO-Q4_K_S, DFlash2 | **5,359.1 / 170.7** | T5 did not test DFlash2 on GSQ-RCO |
 
 **Reading (within this repo's 5% noise rule and the thinking caveat):**
 PolyStrata's IQ4_XS prefill at 128K/256K is far below both Strata 0.1.83 and
@@ -155,17 +194,23 @@ the legacy matrix, and decode is below Strata 0.1.83 (MTP −17%, DFlash2 −26%
 at 128K; all-run numbers at 256K) and below llama.cpp b13400 at 128K. On
 Q4_K_XL the two engines are closer: Strata 0.1.83 T3 had higher decode at
 128K/256K; PolyStrata 256K prefill mean is slightly higher but its range
-overlaps and run-to-run drift dominates. Some PolyStrata runs spent their
-368-token budget thinking (`answer_chars=0`), so these cross-engine ratios
-are indicative, not a pure controlled A/B.
+overlaps and run-to-run drift dominates. On GSQ-RCO-Q4_K_S, PolyStrata's
+128K MTP/DFlash2 5,443 / 175.6 and 5,617 / 184.4 and 256K 5,035 / 151.5 and
+5,359 / 170.7 are also well below Strata 0.1.83 T5's 120K 7,455 / 242.7 and
+233K 6,872 / 222.2 (T5 had no DFlash2 GSQ arm). Some PolyStrata runs spent
+their 368-token budget thinking (`answer_chars=0` in the UD arms; none in the
+GSQ arms), so these cross-engine ratios are indicative, not a pure controlled
+A/B.
 
 **Drafting comparisons inside PolyStrata (same defaults, n=3, noisy):**
 DFlash2 vs MTP decode: +17.8% (32K), +4.5% (64K), +8.0% (128K IQ4_XS), +17.0%
-(128K Q4_K_XL), +0.2% (256K IQ4_XS), +12.9% (256K Q4_K_XL); prefill deltas
-+2.8% to +8.0% overlap the inter-run drift. MTP vs `--no-draft` at 128K
-IQ4_XS: 181.3 vs 145.9 tok/s (+24.3%); the `--no-draft` engine log still
-reports prompt-lookup drafts (99/255 accepted). Treat single-arm gaps near 5%
-as noise and DFlash2 labels as Q4_0 at the engine default.
+(128K Q4_K_XL), +0.2% (256K IQ4_XS), +12.9% (256K Q4_K_XL), and for
+GSQ-RCO-Q4_K_S +2.7% (32K), +4.3% (64K), +5.0% (128K), +12.7% (256K);
+prefill deltas (+2.8% to +8.0%) overlap the inter-run drift. MTP vs
+`--no-draft` at 128K IQ4_XS: 181.3 vs 145.9 tok/s (+24.3%); for GSQ-Q4_K_S
+at 128K: 175.6 vs 137.4 (+27.8%); the `--no-draft` engine log still reports
+prompt-lookup drafts (IQ4_XS 99/255 accepted; GSQ 86/208). Treat single-arm
+gaps near 5% as noise and DFlash2 labels as Q4_0 at the engine default.
 
 **Why the VRAM numbers are lower but not a win:** PolyStrata's engine chose a
 WDDM VRAM cliff cap of about 17.5 GiB (`WDDM VRAM cliff at 17658 MiB … cap=17530 MiB,
@@ -174,9 +219,12 @@ arena=14400 MiB`) and left ~5.9–6.5 GiB VRAM free. With IQ4_XS MTP it loaded
 later shrank the cache to 8,574 (13.62 GiB), with 3.6–3.9 GiB pinned RAM for
 the rest; Q4_K_XL MTP loaded **7,092 of 10,496** experts in VRAM (13.7 GiB)
 and kept **4,051** outside in 8.1 GiB pinned RAM (DFlash2 arms: 8,731/10,240
-IQ4_XS and 6,949/10,240 Q4_K_XL in VRAM). Strata T4 ran at ~23.4–23.9 GiB
-VRAM. PolyStrata's lower peak is a different default ceiling, not evidence
-that it is more efficient.
+IQ4_XS and 6,949/10,240 Q4_K_XL in VRAM). GSQ-RCO-Q4_K_S loaded **8,882 of
+10,496** experts in VRAM (13.7 GiB) on the MTP arm, **8,759 of 10,240**
+(13.5 GiB) on DFlash2 and **8,955 of 10,240** (13.8 GiB) with `--no-draft`
+(WDDM cliff ~17.6 GiB, cap ~17.5 GiB). Strata T4 ran at ~23.4–23.9 GiB VRAM.
+PolyStrata's lower peak is a different default ceiling, not evidence that it
+is more efficient.
 
 ### 4.2 Upstream claims vs what was measured
 
@@ -193,8 +241,11 @@ NIAH/quality claim has been tested yet.
 
 ## 5. Acceptance gate status and next steps
 
-- **Loads exact audit GGUF without OOM/crash:** yes (Phase 0 + Phase 1: 13/13
-  arms loaded and ran, 39/39 runs completed).
+- **Loads exact audit GGUF without OOM/crash:** yes (Phase 0 + Phase 1: 22/22
+  arms loaded and ran, 66/66 runs completed; `UD-IQ4_XS` / `UD-Q4_K_XL`
+  SHA-256 verified against pinned Unsloth files, `GSQ-RCO-Q4_K_S` installed as
+  header-matched `--custom-gguf` because the pinned `qwen4-gsq` family list in
+  this release covers only IQ2_S/Q2_K_XL/IQ3_XXS/IQ3_S).
 - **Reproducible prefill/decode advantage or unique benefit on primary 128K
   cells:** **no** on throughput vs current Strata 0.1.83 / legacy rows;
   VRAM peak is lower only because PolyStrata caps its arena and leaves ~6 GiB
@@ -213,15 +264,19 @@ batching) remain open. Full plan and handoff: `docs/polystrata-plan.md`.
 ## 6. Artifacts
 
 - `results/polystrata-2026-12/polystrata-preflight-2026-12-20.json` — release,
-  archive hashes, install, run config, local model reuse, DFlash2/model prep.
+  archive hashes, install, run config, local model reuse, DFlash2/Q4_K_XL/GSQ
+  model prep, custom-gguf note.
 - `results/polystrata-2026-12/polystrata-smoke-2026-12-20.json` — Phase 0
   smoke evidence.
-- `results/polystrata-2026-12/phase1/*.json` — 39 combined per-run JSONs
-  (about 7.4–8.6 KB each, 3 runs × 13 arms) with `bench_result`, `resources`, engine-log lines,
+- `results/polystrata-2026-12/phase1/*.json` — 66 combined per-run JSONs
+  (about 7.4–8.6 KB each, 3 runs × 22 arms: 39 for UD-IQ4_XS/UD-Q4_K_XL + 27
+  for GSQ-RCO-Q4_K_S) with `bench_result`, `resources`, engine-log lines,
   config/health/start metadata.
 - `results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json` —
-  aggregate table, acceptance, reasoning/RAM stats, notes, failures (`[]`).
+  aggregate table for all 22 arms, acceptance, reasoning/RAM stats, notes,
+  failures (`[]`).
 - Local, gitignored: `D:\polystrata\logs\phase1\` (driver, derived configs,
   engine/server/bench logs), `D:\polystrata\logs\setup-install*.log`,
   `D:\polystrata\logs\phase1\analysis.txt`; install `D:\polystrata`,
-  `D:\polystrata\PolyStrata-data`, `C:\Users\MSI\polystrata-models\`.
+  `D:\polystrata\PolyStrata-data`,
+  `C:\Users\MSI\polystrata-models\{UD-IQ4_XS,UD-Q4_K_XL,GSQ-RCO-Q4_K_S}`.

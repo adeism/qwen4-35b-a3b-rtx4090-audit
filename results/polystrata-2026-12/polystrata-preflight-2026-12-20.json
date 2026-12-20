@@ -240,6 +240,19 @@
       "engine_log_loaded_line_example": "strata-poly: DFlash2 drafter loaded (Q4_0, 5 layers, block=8, taps=5/block-input, head=native, head_vocab=131072/248320, causal=1, early_commit=1, 230.7 MiB VRAM, capture=59.5 ms)"
     },
     "phase1_driver_local": "D:\\polystrata\\logs\\phase1\\run_phase1.py (local tooling, not tracked); derived configs under D:\\polystrata\\logs\\phase1\\configs; logs under D:\\polystrata\\logs\\phase1\\{engine,server,bench}",
-    "phase1_raw_results": "results/polystrata-2026-12/phase1/ (39 run JSONs, 13 arms x 3 runs); summary: results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json"
+    "phase1_raw_results": "results/polystrata-2026-12/phase1/ (66 run JSONs, 22 arms x 3 runs: 13 for UD-IQ4_XS/UD-Q4_K_XL + 9 for GSQ-RCO-Q4_K_S); summary: results/polystrata-2026-12/polystrata-phase1-summary-2026-12-20.json",
+    "gsq_q4ks_setup": {
+      "command": "terminal\\.venv\\Scripts\\python.exe setup.py --custom-gguf C:\\Users\\MSI\\polystrata-models\\GSQ-RCO-Q4_K_S --context 131072 --kv q8_0 --vision no --port 18096 --host 127.0.0.1 --no-browser --data-dir D:\\polystrata\\PolyStrata-data --yes --no-start --output jsonl",
+      "exit_code": 0,
+      "elapsed_s": 6.1,
+      "note": "--family qwen4-gsq in v0.2.20-poly.16 offers only IQ2_S/Q2_K_XL/IQ3_XXS/IQ3_S; setup accepted the ISTA-DASLab GSQ-RCO-Q4_K_S file via --custom-gguf as custom size Q4_K_S (header-matched; warning: quant not one setup offers; no pinned SHA-256 check for custom file). inspect output: architecture qwen4exp, geometry q4_lite, 35.90 B weights, 4.66 bits/weight, routed experts 4.22 bits/weight, MTP/nextn present; 'PolyStrata runs it on the strata-poly engine'.",
+      "run_config": "D:\\polystrata\\src\\PolyStrata-0.2.20-poly.16\\terminal\\strata-qwen4-qwen4-35b-a3b-gsq-rco-q4_k_s.json",
+      "model_name": "qwen4-35b-a3b-gsq-rco-q4_k_s",
+      "tokenizer_pack": "D:\\polystrata\\PolyStrata-data\\packs\\qwen4-qwen4-35b-a3b-gsq-rco-q4_k_s",
+      "gguf_dir": "C:\\Users\\MSI\\polystrata-models\\GSQ-RCO-Q4_K_S",
+      "method": "NTFS hardlinks; shard 1 Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf (20,924,383,520 B) from C:\\StrataModels\\models\\qwen4-35b-a3b; shard 2 shared PLE Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf (21,760,487,616 B) hardlinked as Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00002-of-00002.gguf; no 40 GB re-download",
+      "setup_stdout_jsonl": "D:\\polystrata\\logs\\setup-install-gsq-q4ks.stdout.jsonl",
+      "setup_stderr_log": "D:\\polystrata\\logs\\setup-install-gsq-q4ks.stderr.log"
+    }
   }
 }

@@ -980,6 +980,672 @@
         "max": 1550
       },
       "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p9_gsq_q4ks_32k_mtp",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "32K",
+      "configured_context": 32768,
+      "target_chars": 153750,
+      "arm": "mtp",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5569.83,
+        "min": 5331.0,
+        "max": 5741.7
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 199.17,
+        "min": 179.1,
+        "max": 209.3
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 29974.0,
+        "min": 29974,
+        "max": 29974
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18423.33,
+        "min": 18396,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17543.33,
+        "min": 17522,
+        "max": 17586
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_mtp-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_mtp-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_mtp-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 632,
+        "offered": 959,
+        "pct": 65.9,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 63956.6,
+        "min": 62968.1,
+        "max": 64479.4
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 486.0,
+        "min": 422,
+        "max": 536
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1289.33,
+        "min": 1195,
+        "max": 1349
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p9_gsq_q4ks_32k_dflash2",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "32K",
+      "configured_context": 32768,
+      "target_chars": 153750,
+      "arm": "dflash2",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5883.7,
+        "min": 5745.5,
+        "max": 6005.4
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 204.5,
+        "min": 194.8,
+        "max": 213.6
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 29974.0,
+        "min": 29973,
+        "max": 29975
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18412.0,
+        "min": 18374,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17549.33,
+        "min": 17510,
+        "max": 17628
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_dflash2-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_dflash2-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p9_gsq_q4ks_32k_dflash2-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 581,
+        "offered": 1127,
+        "pct": 51.6,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 63539.3,
+        "min": 62579.7,
+        "max": 64121.3
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 502.33,
+        "min": 502,
+        "max": 503
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1328.0,
+        "min": 1309,
+        "max": 1339
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p10_gsq_q4ks_64k_mtp",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "64K",
+      "configured_context": 65536,
+      "target_chars": 307500,
+      "arm": "mtp",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5642.97,
+        "min": 5215.9,
+        "max": 6167.3
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 182.67,
+        "min": 163.8,
+        "max": 196.1
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 60000.0,
+        "min": 59999,
+        "max": 60001
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18412.67,
+        "min": 18380,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17548.67,
+        "min": 17506,
+        "max": 17634
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_mtp-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_mtp-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_mtp-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 623,
+        "offered": 941,
+        "pct": 66.2,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 66721.6,
+        "min": 64840.4,
+        "max": 68059.6
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 550.67,
+        "min": 500,
+        "max": 580
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1197.0,
+        "min": 1085,
+        "max": 1335
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p10_gsq_q4ks_64k_dflash2",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "64K",
+      "configured_context": 65536,
+      "target_chars": 307500,
+      "arm": "dflash2",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5997.3,
+        "min": 5694.2,
+        "max": 6318.6
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 190.53,
+        "min": 167.7,
+        "max": 205.7
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 59998.0,
+        "min": 59996,
+        "max": 59999
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18394.0,
+        "min": 18352,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17542.0,
+        "min": 17478,
+        "max": 17670
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_dflash2-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_dflash2-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p10_gsq_q4ks_64k_dflash2-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 611,
+        "offered": 1176,
+        "pct": 52.0,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 66922.9,
+        "min": 64779.2,
+        "max": 68419.2
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 714.33,
+        "min": 571,
+        "max": 847
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 969.0,
+        "min": 881,
+        "max": 1105
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p11_gsq_q4ks_128k_mtp",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "128K",
+      "configured_context": 131072,
+      "target_chars": 615000,
+      "arm": "mtp",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5443.03,
+        "min": 4850.2,
+        "max": 5917.8
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 175.6,
+        "min": 152.8,
+        "max": 192.0
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 119927.33,
+        "min": 119927,
+        "max": 119928
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18378.0,
+        "min": 18328,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17454.0,
+        "min": 17454,
+        "max": 17454
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_mtp-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_mtp-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_mtp-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 647,
+        "offered": 998,
+        "pct": 64.8,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 68248.73,
+        "min": 66025.1,
+        "max": 69910.0
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 634.33,
+        "min": 485,
+        "max": 821
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1134.33,
+        "min": 867,
+        "max": 1362
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p11_gsq_q4ks_128k_dflash2",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "128K",
+      "configured_context": 131072,
+      "target_chars": 615000,
+      "arm": "dflash2",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5616.97,
+        "min": 5177.6,
+        "max": 6040.6
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 184.43,
+        "min": 157.1,
+        "max": 206.2
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 119926.67,
+        "min": 119926,
+        "max": 119928
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18412.67,
+        "min": 18380,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17506.0,
+        "min": 17506,
+        "max": 17506
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_dflash2-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_dflash2-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_dflash2-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 589,
+        "offered": 1129,
+        "pct": 52.2,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 69921.7,
+        "min": 68219.0,
+        "max": 70813.2
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 474.33,
+        "min": 418,
+        "max": 515
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1325.67,
+        "min": 1288,
+        "max": 1397
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p11_gsq_q4ks_128k_off",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "128K",
+      "configured_context": 131072,
+      "target_chars": 615000,
+      "arm": "off",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5465.43,
+        "min": 5061.0,
+        "max": 6110.8
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 137.43,
+        "min": 124.6,
+        "max": 144.9
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 119927.67,
+        "min": 119927,
+        "max": 119928
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18367.33,
+        "min": 18282,
+        "max": 18538
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17408.0,
+        "min": 17408,
+        "max": 17408
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_off-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_off-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p11_gsq_q4ks_128k_off-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 86,
+        "offered": 208,
+        "pct": 41.3,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 69615.47,
+        "min": 67384.2,
+        "max": 71375.6
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 448.0,
+        "min": 297,
+        "max": 533
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1379.0,
+        "min": 1275,
+        "max": 1548
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p12_gsq_q4ks_256k_mtp",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "256K",
+      "configured_context": 262144,
+      "target_chars": 1200000,
+      "arm": "mtp",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5035.23,
+        "min": 4661.2,
+        "max": 5650.9
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 151.5,
+        "min": 124.3,
+        "max": 171.5
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 233815.0,
+        "min": 233814,
+        "max": 233816
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18371.33,
+        "min": 18308,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17447.33,
+        "min": 17434,
+        "max": 17454
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_mtp-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_mtp-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_mtp-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 650,
+        "offered": 1044,
+        "pct": 62.3,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 73778.63,
+        "min": 70082.4,
+        "max": 76832.3
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 717.0,
+        "min": 532,
+        "max": 1041
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1026.0,
+        "min": 591,
+        "max": 1307
+      },
+      "answer_chars_zero_runs": []
+    },
+    {
+      "cell_id": "p12_gsq_q4ks_256k_dflash2",
+      "quant": "GSQ-RCO-Q4_K_S",
+      "tier": "256K",
+      "configured_context": 262144,
+      "target_chars": 1200000,
+      "arm": "dflash2",
+      "prefill_tok_s": {
+        "n": 3,
+        "mean": 5359.13,
+        "min": 4856.8,
+        "max": 5864.0
+      },
+      "decode_tok_s": {
+        "n": 3,
+        "mean": 170.7,
+        "min": 138.2,
+        "max": 187.0
+      },
+      "prompt_tokens": {
+        "n": 3,
+        "mean": 233815.33,
+        "min": 233815,
+        "max": 233816
+      },
+      "completion_tokens": {
+        "n": 3,
+        "mean": 368.0,
+        "min": 368,
+        "max": 368
+      },
+      "vram_peak_poll_mib": {
+        "n": 3,
+        "mean": 18399.33,
+        "min": 18360,
+        "max": 18478
+      },
+      "vram_after_run_mib": {
+        "n": 3,
+        "mean": 17486.0,
+        "min": 17486,
+        "max": 17486
+      },
+      "run_files": [
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_dflash2-run1.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_dflash2-run2.json",
+        "results/polystrata-2026-12/phase1/polystrata-phase1-p12_gsq_q4ks_256k_dflash2-run3.json"
+      ],
+      "acceptance": {
+        "accepted": 611,
+        "offered": 1159,
+        "pct": 52.7,
+        "note": "engine log 'drafts accepted a of b' summed over runs; 'off' arm shows prompt-lookup guesses, not neural drafter"
+      },
+      "ram_peak_mib": {
+        "n": 3,
+        "mean": 72406.7,
+        "min": 68953.7,
+        "max": 74589.5
+      },
+      "reasoning_chars": {
+        "n": 3,
+        "mean": 489.33,
+        "min": 327,
+        "max": 593
+      },
+      "answer_chars": {
+        "n": 3,
+        "mean": 1276.33,
+        "min": 1152,
+        "max": 1520
+      },
+      "answer_chars_zero_runs": []
     }
   ],
   "failures": [],
@@ -990,11 +1656,13 @@
     "Prefill = prompt_tokens / t_first_token (first delta of any kind); decode = (completion_tokens - 1) / (total - t_first_token); token counts from server usage.",
     "THINKING CAVEAT: bench-strata.py sends no reasoning_effort, so PolyStrata's default thinking effort (high) applied; every run produced reasoning_chars 285-1657 and several runs ended with answer_chars=0 (p1 32K dflash2 run1; p2 64K dflash2 run1; p6 Q4K 128K mtp run2; p6 Q4K 128K dflash2 run2) while completion_tokens stayed 368. Strata T4 rows used effort off (0 reasoning chars); cross-engine ratios vs T4 are indicative with this confound, while PolyStrata arms share the same default effort.",
     "Within every arm, prefill was highest on run1 and declined on runs 2-3 (e.g., p3 128K IQ4_XS MTP 5369.8 -> 4567.2 -> 4494.3; p7 256K MTP 5335.1 -> 4746.8 -> 4376.5); the cause was not isolated (no GPU clock/temperature sampling) and is recorded as measured inter-run drift/variance.",
-    "VRAM peak = max nvidia-smi polled every 1.0 s during each run; vram_after_run = nvidia-smi after the request.",
+    "VRAM peak = max nvidia-smi polled every 1.0 s during each run; vram_after_run = nvidia-smi after the request. id=",
     "Engine chose its WDDM VRAM cliff cap (about 17.5 GiB cap / 14.1-14.5 GiB arena for IQ4_XS, 13.9-14.1 GiB arena for Q4_K_XL) leaving ~5.9-6.5 GiB free VRAM; IQ4_XS MTP loaded 8849 of 10496 routed experts in VRAM (14.1 GiB) and the pressure guard later shrank the cache to 8574; Q4_K_XL MTP loaded 7092 of 10496 (13.7 GiB) with 4051 experts outside in 8.1 GiB pinned RAM.",
     "DFlash2: server config drafting=dflash2 with --draft-model D:\\polystrata\\PolyStrata-data\\drafters\\qwen4-dflash2\\model.safetensors (local verified RadixArk files, SHA-256 50dd263e.../62812584...); engine log confirmed 'DFlash2 drafter loaded (Q4_0, 5 layers, block=8, taps=5/block-input, head=native, head_vocab=131072/248320, causal=1, early_commit=1, 230.7 MiB VRAM, capture=...)' on every DFlash2 arm. Note the engine reports Q4_0, not the Q8_0 label in upstream RTX 4090 D Linux table.",
-    "MTP arm: server config has no drafting key; engine log 'MTP window 8 (cumulative confidence threshold 0.35)' for IQ4_XS and '0.40' for Q4_K_XL.",
+    "MTP arm: server config has no drafting key; engine log 'MTP window 8 (cumulative confidence threshold 0.35)' for IQ4_XS and GSQ-RCO-Q4_K_S and '0.40' for Q4_K_XL.",
     "--no-draft arm: server config drafting=off, server appends --no-draft; engine log has no MTP window line and only 64-108 draft offers per 368 tokens (prompt-lookup), 34-43% accepted.",
+    "GSQ-RCO-Q4_K_S was installed via --custom-gguf C:\\Users\\MSI\\polystrata-models\\GSQ-RCO-Q4_K_S because PolyStrata v0.2.20-poly.16 setup --family qwen4-gsq offers only IQ2_S/Q2_K_XL/IQ3_XXS/IQ3_S; setup accepted it as custom size Q4_K_S (header-matched, warning that the quant is not one setup offers; run config terminal\\strata-qwen4-qwen4-35b-a3b-gsq-rco-q4_k_s.json; served model id qwen4-35b-a3b-gsq-rco-q4_k_s; tokenizer pack packs\\qwen4-qwen4-35b-a3b-gsq-rco-q4_k_s). Local files reused via NTFS hardlinks: Qwen4-35B-A3B-GSQ-RCO-Q4_K_S-00001-of-00002.gguf (20,924,383,520 bytes) from C:\\StrataModels\\models\\qwen4-35b-a3b plus the shared PLE table Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf (21,760,487,616 bytes) renamed as -00002-of-00002; no 40 GB re-download. See phase1_preparation.gsq_q4ks_setup in polystrata-preflight-2026-12-20.json.",
+    "GSQ-RCO-Q4_K_S engine logs: MTP arm loaded 8,882 of 10,496 routed experts in VRAM (13.7 GiB) and MTP window 8; DFlash2 arm loaded 8,759 of 10,240 (13.5 GiB) and the DFlash2 Q4_0 drafter; --no-draft arm loaded 8,955 of 10,240 (13.8 GiB). WDDM cliff cap ~17.5 GiB, leaving ~5.9-6.5 GiB free VRAM.",
     "Machine state: RTX 4090 24,564 MiB, driver 616.92, i9-13900K, 128 GB RAM, Windows 11; display on RTX 4090 and RAM 4000 MT/s per AGENTS.md (not altered). Muse Glimmer on :18097 was stopped with explicit user approval before Phase 0 and not restarted; PolyStrata server stopped after every arm.",
     "Upstream PolyStrata claims (RTX 4090 D, Linux, UD-IQ2_XS / short-8K UD-Q4_K_XL) are not used as local data."
   ]

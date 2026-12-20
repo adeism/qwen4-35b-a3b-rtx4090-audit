@@ -108,8 +108,11 @@ baseline MTP profiles unless reconfigured.
   clean folders) and loaded them on `127.0.0.1:18096` (`--kv q8_0`,
   `--vram-reserve-mib 1280`, embedded MTP / DFlash2 / `--no-draft`, vision
   off). Phase 0 smoke: HTTP 200 `OK`, 15 prompt / 2 completion tokens,
-  0.458 s; ready in ~15.7 s; peak 18,251 MiB. **Phase 1: 13 arms × 3 runs,
-  0 failures** (32K/64K/128K/256K; 3-run means):
+  0.458 s; ready in ~15.7 s; peak 18,251 MiB. **Phase 1: 22 arms × 3 runs
+  (66 runs), 0 failures** — 32K/64K/128K/256K; MTP, DFlash2, `--no-draft`;
+  `UD-IQ4_XS`, `UD-Q4_K_XL`, plus `GSQ-RCO-Q4_K_S` installed via
+  `--custom-gguf` (header-matched; this release's `--family qwen4-gsq` lists
+  only IQ2_S/Q2_K_XL/IQ3_XXS/IQ3_S). 3-run means:
   - 128K `UD-IQ4_XS`: MTP **4,810 / 181.3**, DFlash2 **5,116 / 195.8**,
     `--no-draft` 5,172 / 145.9 — below Strata 0.1.83 T4 (7,861 / 218.6 and
     8,219 / 263.0) and legacy rows.
@@ -118,18 +121,23 @@ baseline MTP profiles unless reconfigured.
   - 128K `UD-Q4_K_XL`: MTP **5,084 / 162.6**, DFlash2 **5,492 / 190.2**
     (T3 MTP 5,345 / 193.0); 256K `UD-Q4_K_XL`: MTP **5,347 / 147.8**,
     DFlash2 **5,670 / 166.8** (T3 5,294 / 169.8).
+  - `GSQ-RCO-Q4_K_S` (`--custom-gguf`): 128K MTP **5,443 / 175.6**, DFlash2
+    **5,617 / 184.4**, `--no-draft` 5,465 / 137.4; 256K MTP **5,035 / 151.5**,
+    DFlash2 **5,359 / 170.7** — also below Strata 0.1.83 T5 (120K
+    7,455 / 242.7; 233K 6,872 / 222.2).
   - Engine chose a ~17.5 GiB WDDM cliff cap, leaving ~6 GiB free VRAM
     (IQ4_XS MTP loaded 8,849/10,496 experts in VRAM before the pressure guard
     shrank it to 8,574; Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB
-    pinned RAM). Default thinking (`high`) applied because the request sends
-    no `reasoning_effort` (285–1,657 reasoning chars/run; 4 runs ended with
-    `answer_chars=0`); prefill also declined from run 1 to run 3 in every arm
-    (cause not isolated). Cross-engine ratios are indicative, not a pure A/B.
+    pinned RAM; GSQ-Q4_K_S MTP 8,882/10,496). Default thinking (`high`)
+    applied because the request sends no `reasoning_effort` (285–1,657
+    reasoning chars/run; 4 UD runs ended with `answer_chars=0`, none GSQ);
+    prefill also declined from run 1 to run 3 in every arm (cause not
+    isolated). Cross-engine ratios are indicative, not a pure A/B.
   - Not promoted: no throughput advantage vs current Strata 0.1.83; Phase 2
     quality/lossless checks and Phase 3 experimental switches not run. Report:
     [`docs/engines/polystrata.md`](docs/engines/polystrata.md); plan/handoff:
     [`docs/polystrata-plan.md`](docs/polystrata-plan.md). Raw:
-    `results/polystrata-2026-12/` (preflight, smoke, `phase1/` 39 run JSONs,
+    `results/polystrata-2026-12/` (preflight, smoke, `phase1/` 66 run JSONs,
     `polystrata-phase1-summary-2026-12-20.json`). Upstream tok/s numbers remain
     claims, not local data.
 
@@ -546,15 +554,17 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
   (`results/qwen4-2026-12/dspine-probe-2026-12-20.json`). See
   [docs/engines/dspine.md](docs/engines/dspine.md).
 * **PolyStrata** — Phase 0 smoke and Phase 1 throughput only (2026-12-20,
-  13 arms × 3 runs; not promoted). Phase 2 quality/lossless checks and
-  Phase 3 switches (`--basinkv`, `--kv-block-cache`, QSA env, batching) were
-  not run; Phase 1 used PolyStrata's default thinking (`high`, since the
-  bench request sends no `reasoning_effort`; 4 runs ended with
-  `answer_chars=0`), DFlash2 loaded as engine-reported `Q4_0`, and prefill
-  drifted downward across runs 2–3. Upstream Qwen4 tok/s claims use a
-  different quant (`UD-IQ2_XS`), card (RTX 4090 D), OS and prompt builders.
-  See [docs/engines/polystrata.md](docs/engines/polystrata.md) and
-  [docs/polystrata-plan.md](docs/polystrata-plan.md).
+  22 arms × 3 runs / 66 runs incl. custom-`--custom-gguf` GSQ-RCO-Q4_K_S; not
+  promoted). Phase 2 quality/lossless checks and Phase 3 switches
+  (`--basinkv`, `--kv-block-cache`, QSA env, batching) were not run; Phase 1
+  used PolyStrata's default thinking (`high`, since the bench request sends no
+  `reasoning_effort`; 4 UD runs ended with `answer_chars=0`), DFlash2 loaded
+  as engine-reported `Q4_0`, GSQ-RCO-Q4_K_S was header-matched rather than
+  hash-pinned (this release's `qwen4-gsq` family lists only IQ2_S/Q2_K_XL/
+  IQ3_XXS/IQ3_S), and prefill drifted downward across runs 2–3. Upstream
+  Qwen4 tok/s claims use a different quant (`UD-IQ2_XS`), card (RTX 4090 D),
+  OS and prompt builders. See [docs/engines/polystrata.md](docs/engines/polystrata.md)
+  and [docs/polystrata-plan.md](docs/polystrata-plan.md).
 * **Strata 0.1.84 / 0.1.85** — T3–T5 measure local main engine 0.1.83 on
   Terminal 0.2.33; the 2026-12-20 update check found upstream v0.2.35 offering
   `q4-lite` 0.1.84 for Windows CUDA 13 and Control 0.1.85. No throughput rows

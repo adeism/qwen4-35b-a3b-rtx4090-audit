@@ -520,8 +520,9 @@ Release notes say `strata update` should be run twice for a terminal update
 
 ## PolyStrata (`strata-poly` 0.1.66 / `v0.2.20-poly.16`) — Phase 0–1, 2026-12-20
 
-Phase 0 smoke passed and Phase 1 throughput matrix completed (13 arms × 3
-runs, 0 failures) on isolated `D:\polystrata`; Muse Glimmer on `:18097` was
+Phase 0 smoke passed and Phase 1 throughput matrix completed (22 arms × 3
+runs = 66 runs, 0 failures: `UD-IQ4_XS`, `UD-Q4_K_XL` and custom-`--custom-gguf`
+`GSQ-RCO-Q4_K_S`) on isolated `D:\polystrata`; Muse Glimmer on `:18097` was
 stopped with user approval and not restarted. Full detail:
 [`engines/polystrata.md`](engines/polystrata.md). Summary:
 
@@ -529,6 +530,10 @@ stopped with user approval and not restarted. Full detail:
   verified; local `UD-IQ4_XS` / `UD-Q4_K_XL` shards reused via hardlinks and
   verified against the pinned Unsloth revision `3260a77d…` (no 32–36 GB
   download); `--kv q8_0 --vram-reserve-mib 1280 --threads 15`, vision off.
+  GSQ-RCO-Q4_K_S (ISTA-DASLab local file) installed via `--custom-gguf` as
+  custom size Q4_K_S (this release's `--family qwen4-gsq` lists only IQ2_S/
+  Q2_K_XL/IQ3_XXS/IQ3_S; header-matched, no pinned SHA check), sharing the PLE
+  table shard via hardlinks (no 40 GB download).
 - **Phase 0:** loaded `UD-IQ4_XS` at context 131,072 on `127.0.0.1:18096`
   (`/health` `loaded=true`, `api_key=false`), ready in ~15.7 s wall, engine
   log 11.1 s; one chat reply `OK` (HTTP 200, 15 prompt / 2 completion tokens,
@@ -538,18 +543,24 @@ stopped with user approval and not restarted. Full detail:
   **5,171.8 / 145.9**; 256K `UD-IQ4_XS` MTP **4,819.5 / 169.7**, DFlash2
   **5,033.1 / 170.0**; 128K `UD-Q4_K_XL` MTP **5,084.0 / 162.6**, DFlash2
   **5,491.6 / 190.2**; 256K `UD-Q4_K_XL` MTP **5,347.5 / 147.8**, DFlash2
-  **5,670.0 / 166.8**; full 32K/64K/128K/256K table in the report.
-- **Comparison:** below current Strata 0.1.83 T3/T4 rows at the primary
+  **5,670.0 / 166.8**; 128K `GSQ-RCO-Q4_K_S` MTP **5,443.0 / 175.6**, DFlash2
+  **5,617.0 / 184.4**, `--no-draft` **5,465.4 / 137.4**; 256K
+  `GSQ-RCO-Q4_K_S` MTP **5,035.2 / 151.5**, DFlash2 **5,359.1 / 170.7**; full
+  32K/64K/128K/256K table in the report.
+- **Comparison:** below current Strata 0.1.83 T3/T4/T5 rows at the primary
   128K/256K cells and below the legacy matrix; Q4_K_XL is closer but decode is
-  still lower than T3. Lower VRAM peak (~18.1–18.5 GiB) comes from
+  still lower than T3, and GSQ-RCO-Q4_K_S is below T5 (120K 7,455 / 242.7;
+  233K 6,872 / 222.2). Lower VRAM peak (~18.1–18.5 GiB) comes from
   PolyStrata's ~17.5 GiB WDDM cliff cap leaving ~6 GiB free, not a leaner
   footprint (IQ4_XS MTP 8,849/10,496 experts in VRAM, later shrank to 8,574;
-  Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB pinned RAM).
+  Q4_K_XL MTP 7,092/10,496, 4,051 outside in 8.1 GiB pinned RAM;
+  GSQ-Q4_K_S MTP 8,882/10,496).
 - **Caveats:** request omitted `reasoning_effort`, so PolyStrata default
-  thinking (`high`) applied (285–1,657 reasoning chars/run; 4 runs ended
-  `answer_chars=0`); DFlash2 loaded as engine-reported `Q4_0`; prefill
-  declined from run 1 to run 3 in every arm (cause not isolated).
+  thinking (`high`) applied (285–1,657 reasoning chars/run; 4 UD runs ended
+  `answer_chars=0`, none GSQ); DFlash2 loaded as engine-reported `Q4_0`;
+  GSQ-RCO-Q4_K_S was header-matched custom input; prefill declined from run 1
+  to run 3 in every arm (cause not isolated).
 - **Verdict:** not promoted; Phase 2 quality/lossless checks and Phase 3
   experimental switches were not run. Raw: `results/polystrata-2026-12/`
-  (preflight, smoke, `phase1/` 39 run JSONs, summary JSON; logs under
+  (preflight, smoke, `phase1/` 66 run JSONs, summary JSON; logs under
   `D:\polystrata\logs\phase1\`).

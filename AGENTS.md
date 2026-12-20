@@ -10,8 +10,9 @@ Every number in the docs was measured on this machine unless explicitly cited
 as upstream; conclusions must stay tied to logs and raw JSON.
 
 Sibling audit repositories on the same RTX 4090: Muse Glimmer 1.5 30B
-(<https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit>) and DeepSeek-V4.1-Flash-1214
-(<https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit>).
+(<https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit>), DeepSeek-V4.1-Flash-1214
+(<https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit>) and Mistral 5 Nano /
+NemoChonk Nano 95B-A7B (<https://github.com/adeism/mistral-5-nano-nemochonk-95b-rtx4090-audit>).
 
 **Audit baseline hardware:** 128 GB DDR5-5200, display on the Intel UHD 770
 iGPU. **Current status (checked 2026-12-19):** 4×32 GB Corsair

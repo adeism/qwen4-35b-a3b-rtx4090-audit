@@ -23,7 +23,7 @@ Sources:
 - [Additional testing backlog](../additional-testing.md)
 - Raw data: `results/`, `results/swift-2026-12/`, and
   `results/qwen4-2026-12/` (live 2026-12-20 probes/harness outputs)
-- Sibling audits on the same RTX 4090: [Muse Glimmer 1.5 30B](https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit), [DeepSeek-V4.1-Flash-1214](https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit)
+- Sibling audits on the same RTX 4090: [Muse Glimmer 1.5 30B](https://github.com/adeism/muse-glimmer-1.5-30b-rtx4090-audit), [DeepSeek-V4.1-Flash-1214](https://github.com/adeism/deepseek-v4.1-flash-1214-rtx4090-audit), [Mistral 5 Nano / NemoChonk 95B-A7B](https://github.com/adeism/mistral-5-nano-nemochonk-95b-rtx4090-audit)
 
 ---
 

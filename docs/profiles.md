@@ -47,6 +47,14 @@ launcher stops with an instruction to copy `scripts/config.example.json` to
 
 ### Measured results (Strata q4-lite 0.1.74)
 
+**Version note (2026-12-20):** the preset rows below were measured on
+Terminal 0.2.27 / `q4-lite` 0.1.74. Local install is now Terminal 0.2.33 /
+Control 0.1.83 with main engine `0.1.83` in use (`0.1.74` still installed);
+T3–T5 in `docs/engines/` measured engine 0.1.83 separately. Upstream latest
+v0.2.35 offers `q4-lite` 0.1.84 for Windows CUDA 13 and Control 0.1.85 (no
+rows re-run on those; see
+[`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json)).
+
 Method cross-validated against the engine log (`answering: ... tok/s`).
 
 Re-measured 2026-12-07: display on the iGPU, DDR5-5200 RAM, `--vram-reserve-mib 512`,
@@ -340,6 +348,17 @@ D:\Github\qwen3.8\Strata\switch-strata.ps1 q4kxl   # and the reverse
 
 Basalt uses its own 46.2 GB NVFP4 `.basalt` pack (not GGUF); it suits large
 prefill and structured coding output. For long prose chat, Strata stays faster.
+
+### DSpine2 (upstream SGLang path - no launcher here)
+
+DSpine2 for Qwen4 is supported only through SGLang 1.0.0 + `sglang-dspine`; it
+has no launcher or profile in this repo. Only the read-only probe
+([`../scripts/probe-dspine.ps1`](../scripts/probe-dspine.ps1)) and benchmark
+client ([`../scripts/bench-dspine.py`](../scripts/bench-dspine.py)) are
+included. Status, upstream numbers and the 24 GB blocker:
+[`engines/dspine.md`](engines/dspine.md). PolyStrata is likewise planned only
+(no launcher/profile before verification —
+[`polystrata-plan.md`](polystrata-plan.md)).
 
 ### Controlling thinking from OpenCode
 

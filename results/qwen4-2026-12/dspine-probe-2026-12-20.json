@@ -1,0 +1,118 @@
+{
+    "generated_utc":  "2026-12-19T22:29:28.6159084Z",
+    "probe":  "dspine",
+    "host":  {
+                 "os":  "Microsoft Windows NT 10.0.26300.0",
+                 "powershell":  "5.1.26100.9818"
+             },
+    "gpu":  {
+                "name":  "NVIDIA GeForce RTX 4090",
+                "compute_cap":  "8.9",
+                "memory_total_mib":  24564,
+                "memory_free_mib":  6254,
+                "driver_version":  "616.92"
+            },
+    "llama_cpp":  {
+                      "configured_path":  null,
+                      "path_exists":  false,
+                      "help_source":  "meta/llama-server-help.txt (audited b12966)",
+                      "spec_types":  [
+                                         "none",
+                                         "draft-simple",
+                                         "draft-eagle3",
+                                         "draft-mtp",
+                                         "draft-dflash",
+                                         "draft-dspark",
+                                         "draft-dflash2",
+                                         "draft-lilicorr",
+                                         "ngram-simple",
+                                         "ngram-map-k",
+                                         "ngram-map-k4v",
+                                         "ngram-mod",
+                                         "ngram-cache"
+                                     ],
+                      "supports_draft_dspine":  false,
+                      "note":  "llama.cpp PR #31941 adds draft-dspine (DSpine v1 Qwen3-8B/27B) but is open/unmerged; Qwen4 DSpine2 is a different architecture."
+                  },
+    "strata":  {
+                   "configured_path":  "C:\\Users\\MSI\\AppData\\Local\\Strata\\terminal\\current\\bin\\strata.cmd",
+                   "path_exists":  true,
+                   "drafting_modes":  [
+                                          "auto",
+                                          "mtp",
+                                          "dflash2",
+                                          "off"
+                                      ],
+                   "dspine_mentions":  0,
+                   "supports_dspine":  false,
+                   "note":  "Checked local Strata CLI/serve sources only; no server started."
+               },
+    "basalt_rtx40":  {
+                         "configured_path":  "D:\\basalt-rtx40\\v0.3.12\\basalt-rtx40-v0.3.12-windows-x64\\bin\\basalt.exe",
+                         "path_exists":  true,
+                         "docs_path":  "D:\\basalt-rtx40\\v0.3.12\\basalt-rtx40-v0.3.12-windows-x64\\docs\\models\\qwen4-35b-a3b.md",
+                         "dspine_mentions":  0,
+                         "drafter_values":  [
+                                                "--drafter mtp"
+                                            ],
+                         "supports_dspine":  false,
+                         "note":  "Scanned local model docs only; no Basalt server started."
+                     },
+    "sglang":  {
+                   "command_path":  null,
+                   "command_exists":  false,
+                   "python":  {
+                                  "path":  "C:\\Users\\MSI\\.gemini\\antigravity-ide\\scratch\\hermes-agent-project\\hermes-agent\\venv\\Scripts\\python.exe",
+                                  "version":  "Python 3.11.11",
+                                  "sglang":  false,
+                                  "sglang_dspine":  false,
+                                  "torch":  false,
+                                  "check_error":  null
+                              },
+                   "official_install":  "SGLang 1.0.0 + sglang-dspine (Python 3.11+), Qwen4 DSpine2 worker",
+                   "supports_dspine":  false
+               },
+    "dspine":  {
+                   "repo":  "tencent/Qwen4-35B-A3B-DSpine2-b8",
+                   "hf_cache_dir":  "C:\\Users\\MSI\\.cache\\huggingface\\hub",
+                   "cache_dir_exists":  false,
+                   "snapshots_with_weights":  [
+
+                                              ],
+                   "config":  null,
+                   "config_source":  null
+               },
+    "qwen4_caches":  [
+                         {
+                             "cache_dir":  "models--RadixArk--Qwen4-35B-A3B-NVFP4",
+                             "snapshots":  [
+
+                                           ],
+                             "has_safetensors":  false,
+                             "has_gguf":  false
+                         },
+                         {
+                             "cache_dir":  "models--unsloth--Qwen4-35B-A3B-GGUF",
+                             "snapshots":  [
+                                               "85a51187d937d87d799be9a10fa30732ee31432c"
+                                           ],
+                             "has_safetensors":  false,
+                             "has_gguf":  true
+                         }
+                     ],
+    "models_dir":  null,
+    "assessment":  {
+                       "official_engine_path":  "SGLang 1.0.0 + sglang-dspine plugin (Qwen4 DSpine2 worker)",
+                       "ready_for_benchmark":  false,
+                       "blockers":  [
+                                        "sglang is not installed in the checked Python",
+                                        "sglang_dspine plugin is not installed in the checked Python",
+                                        "DSpine2-b8 checkpoint is not in the local HF cache (1,217,486,672 bytes / ~1.13 GiB download)",
+                                        "official target is Qwen4-35B-A3B-FP8 (~56 GiB) / NVFP4 (~44 GiB incl PLE); 24 GB VRAM has no validated SGLang DSpine2 recipe",
+                                        "llama.cpp build lacks draft-dspine (and DSpine2 needs separate support)",
+                                        "Strata local build has no DSpine drafting mode",
+                                        "Basalt local build has no DSpine drafter option",
+                                        "sglang command not found on PATH/config"
+                                    ]
+                   }
+}

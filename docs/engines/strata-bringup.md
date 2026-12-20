@@ -61,8 +61,9 @@ and wait for port 18099 clear + idle VRAM before starting another engine.
 ## 4. Model Preparation and Conversion
 
 - **Unsloth base GGUFs:** use the HF snapshot `85a51187...` containing
-  `UD-IQ4_XS`, `UD-Q4_K_XL` and `mmproj-F16.gguf` (902,822,144 bytes, sha256
-  `db3ccef7...`).
+  `UD-IQ4_XS`, `UD-Q4_K_XL` and `mmproj-BF16.gguf` (902,822,144 bytes, sha256
+  `db3ccef7...`; top-level `mmproj-F16.gguf` is 899,283,200 bytes). Shard-1
+  hashes match Unsloth `3260a77d...` (grafted MTP `252c8a4e...`).
 - **Strata packs:** official `setup.py` / `strata install` generated packs
   under `<STRATA_MODELS_DIR>` and `<STRATA_DATA_DIR>`; T5 generated GSQ-RCO packs with
   `setup.py 0.1.83` and `iq_pack.py --compat-bf16`.

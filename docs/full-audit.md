@@ -291,6 +291,12 @@ feasibility script.
 | `scripts/aggregate.py` | aggregates results into a table |
 | `llama-server-help.txt`, `model-meta.json` | raw evidence |
 | `docs/profiles.md` | summary of the three profiles |
+| `scripts/probe-dspine.ps1` | read-only DSpine2 support probe (no installs/downloads) |
+| `scripts/bench-dspine.py` | SGLang `/generate` benchmark client for DSpine2 (mock-tested only) |
+| `docs/engines/dspine.md` | DSpine2 upstream status and 24 GB feasibility (not benchmarked) |
+| `docs/polystrata-plan.md` | PolyStrata Qwen4 bring-up plan and AI-agent handoff (planned, not run) |
+| `results/qwen4-2026-12/strata-update-check-2026-12-20.json` | local Strata version and v0.2.35 update-check evidence |
+| `results/qwen4-2026-12/dspine-probe-2026-12-20.json` | DSpine2 read-only capability probe evidence |
 | `results/`, `logs/` | result JSON and server logs |
 
 All launcher scripts are **dry-run by default**; `-Run` executes.
@@ -453,3 +459,58 @@ with a large gap and n=5 (Fisher p~0.21), so it is a signal, not proof.
 
 Details: `docs/mtp-and-basalt.md`; data: `results/mtp-ab-*`,
 `results/basalt-ab-*`, `results/aider-*`, `results/benchmark-matrix-2026-12-07.csv`.
+
+---
+
+## DSpine2 (upstream SGLang path — not benchmarked here)
+
+**Status:** none of `llama.cpp b12966`/`b13029`/`b13400`, `Strata q4-lite
+0.1.74` / Terminal `0.2.27` or main engine `0.1.83` / Terminal `0.2.33`, or
+`Basalt-RTX40` (audited `v0.3.3` / local `v0.3.12`) supports DSpine2. The only
+official path is SGLang 1.0.0 + `sglang-dspine` for
+`tencent/Qwen4-35B-A3B-DSpine2-b8` (Apache-2.0, `model.safetensors`
+1,217,486,672 bytes / ~1.13 GiB, 608.7M params, 5 layers, block 8 = 1 anchor +
+7 proposals, 128K training, target config `Qwen/Qwen4-35B-A3B-FP8`).
+
+Upstream mean accepted length (including target bonus token; not tok/s): 4.02
+overall, 5.12 at 64K–128K; model card baselines Native MTP 2.50, DFlash2
+RadixArk 3.07, DMTP 3.55. **Not measured in this repo.**
+
+**24 GB blocker:** SGLang lists Qwen4-35B-A3B sizes ~106 GiB BF16 / ~56 GiB FP8
+/ ~44 GiB NVFP4 including PLE; its smallest validated NVFP4 recipe is an RTX
+5090 32 GB at ~27.9–29.6 GiB VRAM with PLE offloaded to host RAM. No 24 GB
+DSpine2 recipe is validated, and the draft checkpoint is configured for FP8
+weights.
+
+**Local probe (2026-12-20):** probe result
+[`../results/qwen4-2026-12/dspine-probe-2026-12-20.json`](../results/qwen4-2026-12/dspine-probe-2026-12-20.json)
+records `supports_dspine=false` for the three engines, no SGLang / plugin /
+torch in the checked Python, no DSpine2-b8 checkpoint in the local HF cache,
+and `ready_for_benchmark=false`. Read-only probe:
+[`../scripts/probe-dspine.ps1`](../scripts/probe-dspine.ps1); benchmark client
+(mock-tested only): [`../scripts/bench-dspine.py`](../scripts/bench-dspine.py).
+Full notes: [`engines/dspine.md`](engines/dspine.md).
+
+---
+
+## Strata update check (2026-12-20)
+
+Checked local install and upstream release; **no new benchmark rows were run
+by this check**. T3–T5 already measure local main engine 0.1.83 on Terminal
+0.2.33; the legacy baseline matrix in this report remains Terminal 0.2.27 /
+`q4-lite` 0.1.74.
+
+| Item | Value |
+|---|---|
+| Local terminal | `strata 0.2.33` (build `0.1.83`; Python 3.12.15; Control bundle 0.1.83, commit `4f07a6b1821ddb9f367ed113d68341d7761b1ceb`, archive `strata-terminal-0.1.83-windows-x86_64.zip`) |
+| Local q4-lite engines | `0.1.83` in use/newest (`800 MB` reported) and `0.1.74` still installed (`931 MB`) |
+| Initial default update check | feed `v0.2.33` sequence `158` (generated `2026-12-16T11:53:22Z`): `q4-lite` 0.1.83 and Control 0.1.83 current, app 0.2.33 unknown-installed |
+| Upstream latest release | **Strata 0.2.35**, published 2026-12-19 (`v0.2.35`): app 0.2.35, Control 0.1.85, new `strata-nemochonk` 0.1.85 engine; new 0.1.85 Qwen4 engines for AMD and Mac; Windows NVIDIA q4-lite offered **0.1.84** |
+| Update check against v0.2.35 feed | feed sequence `160` (generated `2026-12-19T13:39:46Z`): `q4-lite` installed `0.1.83` -> offered `0.1.84` (`available`, download `539,093,894` bytes); Control `0.1.83` -> `0.1.85` (`available`, `63,938,706` bytes); app offered `0.2.35` (`104,797,682` bytes); top-level `strata-engine` offered `0.1.84` Windows CUDA 13 (`build_id debef41f5c88+cuda13.0`, `532,961,619` bytes). After this check the CLI's default feed resolves to `v0.2.35` (the feed used last) and reports the same offers. |
+| Benchmark status | **Not re-run** on 0.1.83 / 0.1.84 / 0.1.85 by this check. At check time a Muse Glimmer `llama-server` on `:18097` used `17,905 MiB` VRAM (`6,234 MiB` free); it was not stopped. |
+| Evidence | [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json) |
+
+Release notes say `strata update` should be run twice for a terminal update
+(first run brings the new Control; the second brings the engines it picks);
+`strata update --check --feed <url>` is read-only. Launcher flags, presets and
+`scripts/` paths were not changed by this check.

@@ -1,0 +1,136 @@
+{
+    "checked_on":  "2026-12-20",
+    "generated_utc":  "2026-12-19T22:45:19.0202627Z",
+    "audited_baseline":  {
+                             "terminal":  "0.2.27",
+                             "q4_lite_engine":  "0.1.74",
+                             "measured_rows":  "2026-12-07 and 2026-12-09"
+                         },
+    "local_install":  {
+                          "version_line":  "strata 0.2.33 (build 0.1.83; python 3.12.15 at C:\\Users\\MSI\\AppData\\Local\\Strata\\terminal\\current\\python\\python.exe)",
+                          "terminal_bundle":  {
+                                                  "component":  "strata-control",
+                                                  "version":  "0.1.83",
+                                                  "target":  "windows-x86_64",
+                                                  "archive":  "strata-terminal-0.1.83-windows-x86_64.zip",
+                                                  "archive_bytes":  63639692
+                                              },
+                          "commit":  "4f07a6b1821ddb9f367ed113d68341d7761b1ceb",
+                          "q4_lite_engine_dirs":  [
+                                                      "0.1.74-windows-x86_64-cuda-cuda13",
+                                                      "0.1.83-windows-x86_64-cuda-cuda13"
+                                                  ],
+                          "q4_lite_in_use":  "0.1.83",
+                          "current_default_update_check_after_v0235_feed":  {
+                                                                                "feed_source":  "https://github.com/Niko1221/Strata/releases/download/v0.2.35",
+                                                                                "feed_sequence":  160,
+                                                                                "feed_generated_at":  "2026-12-19T13:39:46Z",
+                                                                                "shape_engines":  [
+                                                                                                      {
+                                                                                                          "shape":  "q4_lite",
+                                                                                                          "component":  "strata-q4-lite",
+                                                                                                          "title":  "Qwen4-35B-A3B",
+                                                                                                          "installed":  "0.1.83",
+                                                                                                          "offered":  "0.1.84",
+                                                                                                          "status":  "available",
+                                                                                                          "download_bytes":  539093894
+                                                                                                      }
+                                                                                                  ],
+                                                                                "control":  {
+                                                                                                "installed":  "0.1.83",
+                                                                                                "offered":  "0.1.85",
+                                                                                                "status":  "available"
+                                                                                            },
+                                                                                "app":  {
+                                                                                            "installed":  null,
+                                                                                            "offered":  "0.2.35",
+                                                                                            "status":  "unknown-installed"
+                                                                                        }
+                                                                            },
+                          "initial_default_update_check":  {
+                                                               "feed_source":  "https://github.com/Niko1221/Strata/releases/download/v0.2.33",
+                                                               "feed_sequence":  158,
+                                                               "feed_generated_at":  "2026-12-16T11:53:22Z",
+                                                               "shape_engines":  [
+                                                                                     {
+                                                                                         "shape":  "q4_lite",
+                                                                                         "component":  "strata-q4-lite",
+                                                                                         "title":  "Qwen4-35B-A3B",
+                                                                                         "installed":  "0.1.83",
+                                                                                         "offered":  "0.1.83",
+                                                                                         "status":  "current",
+                                                                                         "download_bytes":  0
+                                                                                     }
+                                                                                 ],
+                                                               "control":  {
+                                                                               "installed":  "0.1.83",
+                                                                               "offered":  "0.1.83",
+                                                                               "status":  "current"
+                                                                           },
+                                                               "app":  {
+                                                                           "installed":  null,
+                                                                           "offered":  "0.2.33",
+                                                                           "status":  "unknown-installed"
+                                                                       }
+                                                           },
+                          "v0235_feed_check":  {
+                                                   "feed_source":  "https://github.com/Niko1221/Strata/releases/download/v0.2.35",
+                                                   "feed_sequence":  160,
+                                                   "feed_generated_at":  "2026-12-19T13:39:46Z",
+                                                   "shape_engines":  [
+                                                                         {
+                                                                             "shape":  "q4_lite",
+                                                                             "component":  "strata-q4-lite",
+                                                                             "title":  "Qwen4-35B-A3B",
+                                                                             "installed":  "0.1.83",
+                                                                             "offered":  "0.1.84",
+                                                                             "status":  "available",
+                                                                             "download_bytes":  539093894
+                                                                         }
+                                                                     ],
+                                                   "control":  {
+                                                                   "installed":  "0.1.83",
+                                                                   "offered":  "0.1.85",
+                                                                   "status":  "available",
+                                                                   "download_bytes":  63938706
+                                                               },
+                                                   "app":  {
+                                                               "installed":  null,
+                                                               "offered":  "0.2.35",
+                                                               "status":  "unknown-installed",
+                                                               "download_bytes":  104797682
+                                                           },
+                                                   "top_level_engine":  {
+                                                                            "version":  "0.1.84",
+                                                                            "platform":  "windows-x86_64",
+                                                                            "backend":  "cuda",
+                                                                            "variant":  "cuda13",
+                                                                            "build_id":  "debef41f5c88+cuda13.0",
+                                                                            "size":  532961619,
+                                                                            "installed_bytes":  796121428,
+                                                                            "url":  "https://github.com/Niko1221/Strata/releases/download/v0.2.34/strata-engine-0.1.84-windows-x86_64-cuda-cuda13.tar.gz",
+                                                                            "sha256":  "17ad9e29bb3670d3708f717fd2371aa0da441836ab61e0a35051c57bda917740"
+                                                                        }
+                                               }
+                      },
+    "upstream_latest":  {
+                            "tag_name":  "v0.2.35",
+                            "name":  "Strata 0.2.35",
+                            "published_at":  "2026-12-19T13:57:21Z",
+                            "html_url":  "https://github.com/Niko1221/Strata/releases/tag/v0.2.35",
+                            "feeds_control_version":  "0.1.85",
+                            "feeds_windows_q4_lite_version":  "0.1.84"
+                        },
+    "benchmark_status":  {
+                             "repo_rows_measured_on":  "Strata q4-lite 0.1.74 / Terminal 0.2.27",
+                             "rerun_on_0_1_83_or_0_1_84":  false,
+                             "note":  "No throughput rows were re-measured. A Muse Glimmer llama-server on port 18097 was using 17,905 MiB VRAM (6,234 MiB free) at check time and was not stopped."
+                         },
+    "evidence_commands":  [
+                              "strata --version",
+                              "strata components engines",
+                              "strata update --check --output json",
+                              "strata update --check --feed https://github.com/Niko1221/Strata/releases/download/v0.2.35 --output json",
+                              "GET https://api.github.com/repos/Niko1221/Strata/releases/latest"
+                          ]
+}

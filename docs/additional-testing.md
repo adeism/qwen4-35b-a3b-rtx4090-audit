@@ -107,6 +107,35 @@ just tok/s; cross-check with engine logs; `cache_prompt:false`; do not change
 4. **T4** → 5. **T6** (Basalt, separate engine) → 6. **T5** (largest download,
    highest value if successful) → the rest T7–T12 as time allows.
 
+## 2026-12-20 addendum (no new throughput rows)
+
+The snapshot above was captured before T1–T6 completed (see `README.md` and
+`docs/engines/` for those results). New probes/plans added on 2026-12-20:
+
+- **T13 — DSpine2 Qwen4 bring-up (blocked):** no support in `llama.cpp`,
+  `Strata` or `Basalt-RTX40`; the only official path is SGLang 1.0.0 +
+  `sglang-dspine` (not installed) and the target sizes (~106 GiB BF16 /
+  ~56 GiB FP8 / ~44 GiB NVFP4 incl. PLE) do not fit 24 GB. Read-only probe:
+  `results/qwen4-2026-12/dspine-probe-2026-12-20.json`
+  (`ready_for_benchmark=false`); tooling:
+  [`../scripts/probe-dspine.ps1`](../scripts/probe-dspine.ps1) and
+  [`../scripts/bench-dspine.py`](../scripts/bench-dspine.py) (mock-tested
+  only; no launcher while upstream `DSPINE` vs `DSPINE2` naming differs).
+  Notes: [`engines/dspine.md`](engines/dspine.md).
+- **T14 — Strata update check / re-benchmark on newer engines:** local install
+  is Terminal 0.2.33 / engine 0.1.83 (T3–T5 already measure 0.1.83);
+  `0.1.74` remains installed. Upstream latest `v0.2.35` (2026-12-19) offers
+  `q4-lite` 0.1.84 for Windows CUDA 13 and Control 0.1.85 (new 0.1.85 Qwen4
+  engines are AMD/Mac only). No throughput rows on 0.1.84/0.1.85 yet.
+  Evidence:
+  [`../results/qwen4-2026-12/strata-update-check-2026-12-20.json`](../results/qwen4-2026-12/strata-update-check-2026-12-20.json).
+- **T15 — PolyStrata Qwen4 bring-up (planned):** Windows CUDA 13 release
+  `v0.2.20-poly.16` archive `strata-poly-windows-x64-5b8b827ef8390f97.zip`
+  (121,854,879 bytes, SHA-256 `0c88edbc…`); local `UD-IQ4_XS` / `UD-Q4_K_XL`
+  shard 1 + shard 2 and `mmproj-BF16.gguf` content hashes match the pinned
+  Unsloth revision `3260a77d…`; upstream tok/s claims are not local data.
+  Plan/handoff: [`polystrata-plan.md`](polystrata-plan.md).
+
 ## Sources
 
 - This repo: commit `12621ad` (2026-12-09); original backlog in `docs/comparisons.md` §4.

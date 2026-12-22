@@ -198,21 +198,21 @@ goto :after_action
 :opt20
 echo.
 echo OpenCode model mapping (provider/model):
-echo   strata-qwen4/qwen4-swift-iq3s-262k   <- option 1  (daily; #high default, #off quick)
-echo   strata-qwen4/qwen4-swift-iq3s-524k   <- option 2  (long context 384K-512K)
-echo   strata-qwen4/qwen4-iq4xs-262k        <- option 3  (JSON/code bursts; #off)
-echo   strata-qwen4/qwen4-gsq4ks-262k       <- option 4  (quality-first; #high/#off)
-echo   strata-qwen4/qwen4-q4kxl-262k        <- option 5  (legacy Q4_K_XL)
-echo   basalt-qwen4/qwen4-basalt-coding     <- option 6  (or qwen4-basalt-fast)
-echo   strata-muse/muse-q4kxl-32k           <- options 7,8
-echo   strata-muse/muse-q5kxl-32k           <- options 9,12
-echo   strata-muse/muse-q4kxl-262k          <- option 10
-echo   strata-muse/muse-q5kxl-131k          <- option 11
-echo   strata-nemochonk/nemochonk-compact-128k    <- option 13
-echo   strata-nemochonk/nemochonk-compact-256k    <- option 14
-echo   strata-nemochonk/nemochonk-compact-256k-mtp <- option 15
-echo   llamacpp-nemochonk/nemochonk-q8kxl-32k <- option 16
-echo   llamacpp-loyal/loyal-6gb              <- option 17
+echo   strata-qwen4/qwen4-swift-iq3s-262k   = option 1  (daily; #high default, #off quick)
+echo   strata-qwen4/qwen4-swift-iq3s-524k   = option 2  (long context 384K-512K)
+echo   strata-qwen4/qwen4-iq4xs-262k        = option 3  (JSON/code bursts; #off)
+echo   strata-qwen4/qwen4-gsq4ks-262k       = option 4  (quality-first; #high/#off)
+echo   strata-qwen4/qwen4-q4kxl-262k        = option 5  (legacy Q4_K_XL)
+echo   basalt-qwen4/qwen4-basalt-coding     = option 6  (or qwen4-basalt-fast)
+echo   strata-muse/muse-q4kxl-32k           = options 7,8
+echo   strata-muse/muse-q5kxl-32k           = options 9,12
+echo   strata-muse/muse-q4kxl-262k          = option 10
+echo   strata-muse/muse-q5kxl-131k          = option 11
+echo   strata-nemochonk/nemochonk-compact-128k    = option 13
+echo   strata-nemochonk/nemochonk-compact-256k    = option 14
+echo   strata-nemochonk/nemochonk-compact-256k-mtp = option 15
+echo   llamacpp-nemochonk/nemochonk-q8kxl-32k = option 16
+echo   llamacpp-loyal/loyal-6gb              = option 17
 echo.
 set "RC=0"
 goto :after_action

@@ -99,6 +99,15 @@ free** (+2.1 GiB vs 0.1.83 sweep).
 | Multi-agent concurrency | sequential on Swift until T11 | single active request | 0.1.89 concurrency not yet benchmarked; do not assume parallel subagents scale |
 | Basalt fallback / prefill-heavy | `basalt-qwen4/qwen4-basalt-coding` or `qwen4-basalt-fast` | none/high | Separate engine on :18098, v0.3.12 measured; v0.3.16 untested; stop Strata first |
 
+**One-file menu launcher:** `choose-model.bat` (repo root) lists all local
+models/profiles: 5 Strata Qwen4 options (Swift 262K/524K, IQ4_XS+DFlash2,
+GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2), Basalt-RTX40 v0.3.12, 6 Muse presets,
+4 NemoChonk profiles and Loyal 6GB. Starting a model stops any running local
+model server first (one GPU); it also has Status, Stop-all and OpenCode mapping
+entries. Double-click it or run `choose-model.bat [1-20]` (e.g.
+`choose-model.bat 1`). Smoke-tested 2026-12-22 for Swift 262K, GSQ-Q4_K_S,
+Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB.
+
 The config update was validated on 2026-12-22: `opencode debug config` exit 0,
 `opencode models` lists all five `strata-qwen4` entries including
 `qwen4-gsq4ks-262k`, `opencode reload` succeeds, and live `opencode run`
@@ -704,6 +713,7 @@ Cross-read comparison tables and the test backlog: **[docs/comparisons.md](docs/
 | [`docs/engines/`](docs/engines/) | [comparison-matrix.md](docs/engines/comparison-matrix.md), [llama-ab.md](docs/engines/llama-ab.md), [dflash-ab.md](docs/engines/dflash-ab.md), [strata-rebaseline.md](docs/engines/strata-rebaseline.md), [strata-dflash2.md](docs/engines/strata-dflash2.md), [strata-0.1.89.md](docs/engines/strata-0.1.89.md), [gsq-rco.md](docs/engines/gsq-rco.md), [basalt-rtx40.md](docs/engines/basalt-rtx40.md), [strata-bringup.md](docs/engines/strata-bringup.md), [dspine.md](docs/engines/dspine.md), [polystrata.md](docs/engines/polystrata.md) |
 | [`patches/`](patches/) | [Patch conventions and index](patches/README.md) |
 | `run-*.ps1`, `strata-*.ps1` | Dry-run-by-default llama.cpp and Strata profile launchers (`-Run` to start) |
+| [`choose-model.bat`](choose-model.bat) | One-file menu launcher for all local models (Strata Qwen4 0.1.89, Basalt v0.3.12, Muse presets, NemoChonk, Loyal) with status/stop/mapping |
 | [`scripts/`](scripts/) | Benchmark clients, resource sampler, GGUF readers, preset drivers, portable [config.example.json](scripts/config.example.json), [config-resolve.ps1](scripts/config-resolve.ps1), [probe-dspine.ps1](scripts/probe-dspine.ps1), [bench-dspine.py](scripts/bench-dspine.py), unified [run_cross_engine_eval.py](scripts/run_cross_engine_eval.py) / [run_context_sweep.py](scripts/run_context_sweep.py), T14 [t14-strata-0.1.89.ps1](scripts/t14-strata-0.1.89.ps1) and [swift/t14-swift-0.1.89.ps1](scripts/swift/t14-swift-0.1.89.ps1) |
 | [`results/`](results/) | Raw JSON/CSV for every run in this document, T1-T6 and T14 (`results/swift-2026-12/` for Swift; `results/qwen4-2026-12/` for live 2026-12-20 harnesses, probes, update checks and 2026-12-22 T14/strata-0.1.89; `results/polystrata-2026-12/` for PolyStrata Phase 0–1) |
 | [`assets/`](assets/) | `vision-test.png` vision-QA image |

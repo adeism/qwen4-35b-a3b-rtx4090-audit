@@ -266,6 +266,13 @@ current quality-first pick and engine-0.1.89 caveats.
   Do not kill unrelated desktop/OpenCode/WSL processes.
 - Existing root `strata-*.ps1` / `run-*.ps1` are baseline launchers; prefer
   `scripts/swift/` helpers for the new Swift/base-DFlash2 configs.
+- **One-file menu launcher:** `choose-model.bat` in the repo root lists all
+  local models (5 Strata Qwen4 options, Basalt v0.3.12, 6 Muse presets,
+  4 NemoChonk profiles, Loyal 6GB) plus Status/Stop-all/OpenCode mapping. It
+  stops any running local model server before starting the selected one;
+  non-interactive use: `choose-model.bat 1` .. `20`. Smoke-tested 2026-12-22
+  for Swift, GSQ-RCO-Q4_K_S, Basalt v0.3.12, Muse chat-fast, NemoChonk 256K
+  and Loyal 6GB (status/stop verified; port 18096-18099 clear, GPU idle after).
 - **Always check live state before assuming:** `git status --short`,
   `Get-NetTCPConnection -LocalPort 18099 -State Listen`,
   `http://127.0.0.1:18099/v1/status` (model/engine/context/concurrency/vision),

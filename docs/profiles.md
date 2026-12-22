@@ -270,67 +270,80 @@ the port is already in use.
 
 ## OpenCode
 
-Strata serves an OpenAI-compatible API at `http://127.0.0.1:18099/v1`. The
-live user config is `~/.config/opencode/opencode.jsonc` (provider
-`strata-qwen4`); it was **updated 2026-12-22** after T14 (Strata 0.2.37 /
-engine 0.1.89) and backed up as
-`opencode.jsonc.bak-before-t14-20261222`. The provider still points at
-`http://127.0.0.1:18099/v1`, `apiKey: local`, and keeps the global default
-model unchanged (`opencode-go/deepseek-v4.1-flash`).
+All local OpenCode providers point at the **auto-switch router** at
+`http://127.0.0.1:18095/v1` (`scripts/local_model_router.py`, backed up before
+the change as `opencode.jsonc.bak-before-router-20261222`). Select any local
+model in OpenCode and the router stops the running local server and starts the
+matching backend via `choose-model.bat` before forwarding the request. No model
+server is left running; the first request after a switch waits for that model
+to load (about 15-75 s depending on the model). The router runs hidden
+(`pythonw`, Startup shortcut `Local Model Router.lnk`; manual helper
+`scripts/start-local-model-router.ps1`, log `logs/local-model-router.log`).
+The provider config was first updated 2026-12-22 after T14 (Strata 0.2.37 /
+engine 0.1.89, backup `opencode.jsonc.bak-before-t14-20261222`) and keeps the
+global default model unchanged (`opencode-go/deepseek-v4.1-flash`).
 
 ### OpenCode picks per use case (updated 2026-12-22)
 
 | Use case | OpenCode model | modelID / variant | Notes |
 |---|---|---|---|
-| Daily multi-agent, coding, chat/prose <=262K | `strata-qwen4/qwen4-swift-iq3s-262k` | `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`; default `#high`, quick `#off`, deepest `#xhigh` | Preferred daily driver: stable prefix/cache, tool calling and reasoning. T14 0.1.89: prefill 8,579 tok/s @128K, warm TTFT 1.67 s, 7/7 sweep tiers + needles PASS; decode is lower than 0.1.83 (gate 296.9 vs 328.5) |
+| Daily multi-agent, coding, chat/prose <=262K | `strata-qwen4/qwen4-swift-iq3s-262k` | config modelID `qwen4-swift-iq3s-262k` (backend `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`); default `#high`, quick `#off`, deepest `#xhigh` | Preferred daily driver: stable prefix/cache, tool calling and reasoning. T14 0.1.89: prefill 8,579 tok/s @128K, warm TTFT 1.67 s, 7/7 sweep tiers + needles PASS; decode is lower than 0.1.83 (gate 296.9 vs 328.5) |
 | Structured JSON / JSON Schema / code bursts | `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs`; use `#off` for speed | Base IQ4_XS + DFlash2: T14 0.1.89 128K 8,795.5 / 257.0 vs MTP 8,635.6 / 232.1 (+10.7% decode); 256K 7,900 / 230.0 (+4.7%, noise); less VRAM than MTP |
 | Quality-first / long-context <=262K | `strata-qwen4/qwen4-gsq4ks-262k` | `qwen4-35b-a3b-gsq-rco-q4_k_s`; default `#high`, `#off` for throughput | All 10,240 experts resident; T5 six-problem high/xhigh 6/6, needle 4/4; T14 0.1.89 DFlash2 128K 8,284.7 / 240.8, 256K 7,312.4 / 222.4; VRAM 22.5-22.7 GiB post-run |
 | Prefill-heavy legacy / Q4_K_XL | `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl`; `#high`/`#off` | On 0.1.89 DFlash2 beats MTP by +22.8% decode @128K (6,529.7 / 208.3) but GSQ-RCO-Q4_K_S is faster and uses less VRAM; keep only when Q4_K_XL is required |
 | Hard reasoning (thinking ON) | `strata-qwen4/qwen4-swift-iq3s-262k` | default `#high`, `#xhigh` for hardest | Swift measured 6/6, 1,399 reasoning tokens vs 1,732 base in the Swift benchmark; one six-problem suite is not general quality proof |
-| 384K-512K long context / retrieval | `strata-qwen4/qwen4-swift-iq3s-524k` | same Swift modelID, OpenCode limit 524,288; launch server with `-MaxContext 524288` | Feasibility only, outside documented reasoning envelope; engine warns past trained 262,144 without rope scaling |
+| 384K-512K long context / retrieval | `strata-qwen4/qwen4-swift-iq3s-524k` | config modelID `qwen4-swift-iq3s-524k` (backend `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`, router option 2: `-MaxContext 524288` server) | Feasibility only, outside documented reasoning envelope; engine warns past trained 262,144 without rope scaling |
 | Vision / screenshot QA | `strata-qwen4/qwen4-swift-iq3s-262k` with image attachment | same as daily | T14 eval/sweep ran with vision on; visual QA not repeated on 0.1.89; VRAM peak 20.3 GiB in the 256K sweep |
 | Multi-agent concurrency | one active request (sequential) on Swift | same as daily | Concurrency has not been benchmarked on 0.1.89; do not assume parallel subagents scale until T11 is run |
 | Basalt prefill fallback (optional, :18098) | `basalt-qwen4/qwen4-basalt-coding` / `qwen4-basalt-fast` | `Qwen4-35B-A3B` (RadixArk NVFP4 pack) | Separate engine, whole GPU; v0.3.12 measured in T6 (v0.3.16 not yet tested) |
 
-Launch the matching server on `:18099` (one model at a time; `strict_model:
-true` rejects a mismatched modelID with HTTP 404 `model_not_found`):
-
-- Swift: `.\scripts\swift\start_strata_swift.ps1 -Label swift-mtp-262k -MaxContext 262144 -Run`
-  (or `-MaxContext 524288` while `qwen4-swift-iq3s-524k` is selected).
-- Base IQ4_XS + DFlash2: `.\scripts\swift\start_strata_dflash2.ps1 -Label strata-dflash2-262k -MaxContext 262144 -Run`
-  (config keys in `scripts/config.local.json` now point at Control 0.1.89 and
-  engine 0.1.89; older 0.1.83 base configs remain for rollback).
-- GSQ-RCO-Q4_K_S: launch the GSQ config on `:18099` (modelID
-  `qwen4-35b-a3b-gsq-rco-q4_k_s`, DFlash2, 262K; local derived config
-  `logs/configs/base-gsq4ks-0.1.89.json` is used for the smoke test).
-- Q4_K_XL: launch the Q4_K_XL Strata config on `:18099` (modelID
-  `qwen4-35b-a3b-ud-q4_k_xl`).
+Manual server launch is no longer required for OpenCode: the router starts the
+matching backend on demand (one model at a time on the single GPU; switching
+stops the old server first). The underlying manual launchers/options remain
+available through `choose-model.bat` (1-20) and the `scripts/swift/` helpers:
+Swift 262K/524K, IQ4_XS+DFlash2, GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2,
+Basalt v0.3.12, Muse presets, NemoChonk profiles and Loyal 6GB. Config keys in
+`scripts/config.local.json` point at Control 0.1.89 and engine 0.1.89; older
+0.1.83 base configs remain for rollback.
 
 ### Model entries in `opencode.jsonc`
 
-The live provider now has these entries (names are shortened here; see the
-config for exact text):
+Each local provider still lists the same model keys, now with `baseURL`
+`http://127.0.0.1:18095/v1` and unique `modelID` values per server profile
+(duplicate IDs were split so the router can distinguish e.g. Muse 32K vs 262K,
+NemoChonk 128K/256K/MTP, Swift 262K vs 524K; the router rewrites to the real
+backend model ID/alias):
 
 ```jsonc
 "strata-qwen4": {
   "name": "Strata | Qwen4 + Swift (fixed :18099)",
   "package": "@opencode/ai/providers/openai-compatible",
-  "settings": { "baseURL": "http://127.0.0.1:18099/v1", "apiKey": "local" },
+  "settings": { "baseURL": "http://127.0.0.1:18095/v1", "apiKey": "local" },
   "models": {
     "qwen4-iq4xs-262k":        { "modelID": "qwen4-35b-a3b-ud-iq4_xs", ... },
     "qwen4-q4kxl-262k":        { "modelID": "qwen4-35b-a3b-ud-q4_k_xl", ... },
     "qwen4-gsq4ks-262k":       { "modelID": "qwen4-35b-a3b-gsq-rco-q4_k_s", ... },
-    "qwen4-swift-iq3s-262k":   { "modelID": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s", ... },
-    "qwen4-swift-iq3s-524k":   { "modelID": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s", ... }
+    "qwen4-swift-iq3s-262k":   { "modelID": "qwen4-swift-iq3s-262k", ... },
+    "qwen4-swift-iq3s-524k":   { "modelID": "qwen4-swift-iq3s-524k", ... }
   }
 }
 ```
 
+Other local providers use the same router URL: `strata-muse` (`muse-q4kxl-32k`,
+`muse-q4kxl-262k`, `muse-q5kxl-32k`, `muse-q5kxl-131k`), `basalt-qwen4`
+(`qwen4-basalt-coding`, `qwen4-basalt-fast`), `strata-nemochonk`
+(`nemochonk-compact-128k`, `nemochonk-compact-256k`,
+`nemochonk-compact-256k-mtp`), `llamacpp-nemochonk`
+(`nemochonk-nano-95b-a7b-ud-q8_k_xl`) and `llamacpp-loyal` (`loyal-6gb`).
+Non-local providers (OpenRouter, larprouter, opencode-go, etc.) are untouched.
+
 Validation on 2026-12-22: `opencode debug config` exit 0, `opencode models`
-lists `strata-qwen4/qwen4-gsq4ks-262k` (plus the four existing entries),
-`opencode reload` prints `Configuration reloaded`, and live smoke tests
-against engine 0.1.89 returned `OK` for Swift `#off`, IQ4_XS `#off` (DFlash2)
-and GSQ-RCO-Q4_K_S `#off` (DFlash2).
+lists all 16 local entries, `opencode reload` prints `Configuration reloaded`;
+live `opencode run` via the router auto-switched between Swift 262K -> GSQ
+`#off` -> Basalt -> Muse 32K -> Swift 524K -> NemoChonk 256K-MTP `#greedy` ->
+Loyal and returned `OK` each time (no manual server start). Direct smoke
+without router also returned `OK` for Swift `#off`, IQ4_XS `#off` and GSQ
+`#off` on engine 0.1.89.
 
 ### Basalt-RTX40 (optional, port 18098)
 
@@ -340,10 +353,12 @@ Besides Strata, Basalt is available as a second provider:
   `basalt-qwen4/qwen4-basalt-fast` (thinking off).
 - **DSH desktop**: provider `basalt-qwen4`, model `Qwen4-35B-A3B`.
 
-Only one engine can run at a time (both need the whole 4090):
+OpenCode now reaches Basalt through the auto-switch router (`:18095`), so
+selecting a Basalt model stops Strata/Muse/NemoChonk/Loyal and starts Basalt
+automatically. Manual engine switching remains available as a fallback:
 
 ```powershell
-D:\basalt-rtx40\switch-basalt.ps1                  # Strata stops, Basalt starts
+D:\basalt-rtx40\switch-basalt.ps1                  # Strata stops, Basalt v0.3.3 starts (legacy)
 D:\Github\qwen3.8\Strata\switch-strata.ps1 q4kxl   # and the reverse
 ```
 

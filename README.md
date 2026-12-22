@@ -109,11 +109,20 @@ entries. Double-click it or run `choose-model.bat [1-20]` (e.g.
 Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB.
 
 The config update was validated on 2026-12-22: `opencode debug config` exit 0,
-`opencode models` lists all five `strata-qwen4` entries including
-`qwen4-gsq4ks-262k`, `opencode reload` succeeds, and live `opencode run`
-returned `OK` with engine 0.1.89 for Swift, IQ4_XS+DFlash2 and
-GSQ-RCO-Q4_K_S+DFlash2. Old 0.1.83 engine remains installed for rollback.
-Full OpenCode details and launch notes: [docs/profiles.md](docs/profiles.md).
+`opencode models` lists all local entries including `qwen4-gsq4ks-262k`,
+`opencode reload` succeeds. An **auto-switch router** (`scripts/local_model_router.py`
+on `http://127.0.0.1:18095/v1`, Startup shortcut `Local Model Router.lnk`,
+helper `scripts/start-local-model-router.ps1`, log `logs/local-model-router.log`)
+now fronts every local provider: changing the model in OpenCode stops the
+current local server and starts the matching backend on first request (OpenCode
+config backup `opencode.jsonc.bak-before-router-20261222`; unique modelIDs per
+profile so 32K/262K, 128K/256K/MTP and other duplicates are distinguishable).
+Live `opencode run` auto-switched Swift 262K -> GSQ -> Basalt -> Muse ->
+Swift 524K -> NemoChonk 256K-MTP -> Loyal and returned `OK` for each. The first
+request after a switch waits 15-75 s for the new model to load; direct
+`choose-model.bat` remains available for manual starts/stops. Old 0.1.83 engine
+remains installed for rollback. Full OpenCode details and launch notes:
+[docs/profiles.md](docs/profiles.md).
 
 Raw: `results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json`,
 `results/qwen4-2026-12/t14-summary.json`, 36 `t14-*.json` per-run files,

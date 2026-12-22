@@ -203,6 +203,8 @@ current quality-first pick and engine-0.1.89 caveats.
 | `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs` -> same | auto via router option 3 (DFlash2, 262K) |
 | `strata-qwen4/qwen4-gsq4ks-262k` | `qwen4-35b-a3b-gsq-rco-q4_k_s` -> same | auto via router option 4 (DFlash2, 262K) |
 | `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl` -> same | auto via router option 5 (DFlash2, 262K; legacy/prefill-heavy) |
+| `strata-qwen4/qwen4-fast-64k` | `qwen4-fast-64k` -> `qwen4-35b-a3b-ud-iq4_xs` | auto via router option 21: UD-IQ4_XS + DFlash2, `--max-context 65536`, `--kv-resident 65536` (fastest 64K) |
+| `strata-qwen4/qwen4-fast-128k` | `qwen4-fast-128k` -> `qwen4-35b-a3b-ud-iq4_xs` | auto via router option 22: UD-IQ4_XS + DFlash2, `--max-context 131072`, `--kv-resident 65536` (fastest 128K) |
 | `basalt-qwen4/qwen4-basalt-coding` / `qwen4-basalt-fast` | `qwen4-basalt-coding` / `qwen4-basalt-fast` -> `Qwen4-35B-A3B` | auto via router option 6 (Basalt-RTX40 v0.3.12, RadixArk NVFP4, port 18098) |
 | `strata-muse/*` (4 entries) | `muse-q4kxl-32k`, `muse-q4kxl-262k`, `muse-q5kxl-32k`, `muse-q5kxl-131k` -> Muse alias | auto via router options 8/10/9/11 (port 18097) |
 | `strata-nemochonk/*` (3 entries) | `nemochonk-compact-128k`, `-256k`, `-256k-mtp` -> `nemochonk-compact` | auto via router options 13/14/15 (port 18096) |
@@ -225,6 +227,10 @@ All local providers use `http://127.0.0.1:18095/v1` (the router); manual
     `reasoningField: reasoning_content`, default `reasoning_effort: high` +
     budget 8192, variants `#off/#low/#high/#xhigh` (router -> backend
     `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`).
+  - **Fastest Qwen4 contexts:** `strata-qwen4/qwen4-fast-64k` (config modelID
+    `qwen4-fast-64k`, 65,536 context, IQ4_XS+DFlash2, KV all within
+    `--kv-resident 65536`) and `qwen4-fast-128k` (modelID `qwen4-fast-128k`,
+    131,072 context, T14 128K 8,795.5 prefill / 257.0 decode); default `#off`.
   - `strata-qwen4/qwen4-iq4xs-262k` (base IQ4_XS + DFlash2; limit 262,144),
     `strata-qwen4/qwen4-gsq4ks-262k` (GSQ-RCO-Q4_K_S quality-first, limit
     262,144, default `#high`), `strata-qwen4/qwen4-swift-iq3s-524k` (524,288),
@@ -303,7 +309,7 @@ All local providers use `http://127.0.0.1:18095/v1` (the router); manual
 - Existing root `strata-*.ps1` / `run-*.ps1` are baseline launchers; prefer
   `scripts/swift/` helpers for the new Swift/base-DFlash2 configs.
 - **One-file menu launcher:** `choose-model.bat` in the repo root lists all
-  local models (5 Strata Qwen4 options, Basalt v0.3.12, 6 Muse presets,
+  local models (7 Strata Qwen4 options, Basalt v0.3.12, 6 Muse presets,
   4 NemoChonk profiles, Loyal 6GB) plus Status/Stop-all/OpenCode mapping. It
   stops any running local model server before starting the selected one;
   non-interactive use: `choose-model.bat 1` .. `20`. Smoke-tested 2026-12-22

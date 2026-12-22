@@ -73,6 +73,8 @@ PROFILES = {
     "qwen4-35b-a3b-ud-iq4_xs": {"option": 3, "port": 18099, "model": "qwen4-35b-a3b-ud-iq4_xs"},
     "qwen4-35b-a3b-gsq-rco-q4_k_s": {"option": 4, "port": 18099, "model": "qwen4-35b-a3b-gsq-rco-q4_k_s"},
     "qwen4-35b-a3b-ud-q4_k_xl": {"option": 5, "port": 18099, "model": "qwen4-35b-a3b-ud-q4_k_xl"},
+    "qwen4-fast-64k": {"option": 21, "port": 18099, "model": "qwen4-35b-a3b-ud-iq4_xs"},
+    "qwen4-fast-128k": {"option": 22, "port": 18099, "model": "qwen4-35b-a3b-ud-iq4_xs"},
     "qwen4-basalt-coding": {"option": 6, "port": 18098, "model": "Qwen4-35B-A3B", "match_any": True},
     "qwen4-basalt-fast": {"option": 6, "port": 18098, "model": "Qwen4-35B-A3B", "match_any": True},
     "muse-q4kxl-32k": {"option": 8, "port": 18097, "model": "muse-glimmer-1.5-30b-ud-q4_k_xl"},

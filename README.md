@@ -99,9 +99,17 @@ free** (+2.1 GiB vs 0.1.83 sweep).
 | Multi-agent concurrency | sequential on Swift until T11 | single active request | 0.1.89 concurrency not yet benchmarked; do not assume parallel subagents scale |
 | Basalt fallback / prefill-heavy | `basalt-qwen4/qwen4-basalt-coding` or `qwen4-basalt-fast` | none/high | Separate engine on :18098, v0.3.12 measured; v0.3.16 untested; stop Strata first |
 
+**Fastest Qwen4 (`IQ4_XS + DFlash2`, default `#off`) at 64K/128K:** new
+`strata-qwen4/qwen4-fast-64k` (`--max-context 65536`, KV all in the
+`--kv-resident 65536` window) and `strata-qwen4/qwen4-fast-128k`
+(`--max-context 131072`; T14 128K 8,795.5 / 257.0 tok/s, fastest matrix decode).
+Both are manual options 21/22 in `choose-model.bat` and auto-start via the
+router; 64K decode was not separately benchmarked.
+
 **One-file menu launcher:** `choose-model.bat` (repo root) lists all local
-models/profiles: 5 Strata Qwen4 options (Swift 262K/524K, IQ4_XS+DFlash2,
-GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2), Basalt-RTX40 v0.3.12, 6 Muse presets,
+models/profiles: 7 Strata Qwen4 options (Swift 262K/524K, IQ4_XS+DFlash2,
+GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2, fastest 64K option 21 and fastest
+128K option 22), Basalt-RTX40 v0.3.12, 6 Muse presets,
 4 NemoChonk profiles and Loyal 6GB. Starting a model stops any running local
 model server first (one GPU); it also has Status, Stop-all and OpenCode mapping
 entries. Double-click it or run `choose-model.bat [1-20]` (e.g.

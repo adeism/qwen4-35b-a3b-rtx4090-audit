@@ -302,6 +302,8 @@ global default model unchanged (`opencode-go/deepseek-v4.1-flash`).
 |---|---|---|---|
 | Daily multi-agent, coding, chat/prose <=262K | `strata-qwen4/qwen4-swift-iq3s-262k` | config modelID `qwen4-swift-iq3s-262k` (backend `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`); default `#high`, quick `#off`, deepest `#xhigh` | Preferred daily driver: stable prefix/cache, tool calling and reasoning. T14 0.1.89: prefill 8,579 tok/s @128K, warm TTFT 1.67 s, 7/7 sweep tiers + needles PASS; decode is lower than 0.1.83 (gate 296.9 vs 328.5) |
 | Structured JSON / JSON Schema / code bursts | `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs`; use `#off` for speed | Base IQ4_XS + DFlash2: T14 0.1.89 128K 8,795.5 / 257.0 vs MTP 8,635.6 / 232.1 (+10.7% decode); 256K 7,900 / 230.0 (+4.7%, noise); less VRAM than MTP |
+| **Fastest Qwen4, 64K ctx** | `strata-qwen4/qwen4-fast-64k` | config modelID `qwen4-fast-64k` (router option 21; backend `qwen4-35b-a3b-ud-iq4_xs`); default `#off` | UD-IQ4_XS + DFlash2 with `--max-context 65536` (all KV cells within `--kv-resident 65536`); fastest short-context chat/code setting; 64K decode not separately benchmarked |
+| **Fastest Qwen4, 128K ctx** | `strata-qwen4/qwen4-fast-128k` | config modelID `qwen4-fast-128k` (router option 22; backend `qwen4-35b-a3b-ud-iq4_xs`); default `#off` | UD-IQ4_XS + DFlash2 with `--max-context 131072`; T14 128K measured 8,795.5 prefill / 257.0 decode (fastest matrix decode), VRAM load ~23.0 GiB |
 | Quality-first / long-context <=262K | `strata-qwen4/qwen4-gsq4ks-262k` | `qwen4-35b-a3b-gsq-rco-q4_k_s`; default `#high`, `#off` for throughput | All 10,240 experts resident; T5 six-problem high/xhigh 6/6, needle 4/4; T14 0.1.89 DFlash2 128K 8,284.7 / 240.8, 256K 7,312.4 / 222.4; VRAM 22.5-22.7 GiB post-run |
 | Prefill-heavy legacy / Q4_K_XL | `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl`; `#high`/`#off` | On 0.1.89 DFlash2 beats MTP by +22.8% decode @128K (6,529.7 / 208.3) but GSQ-RCO-Q4_K_S is faster and uses less VRAM; keep only when Q4_K_XL is required |
 | Hard reasoning (thinking ON) | `strata-qwen4/qwen4-swift-iq3s-262k` | default `#high`, `#xhigh` for hardest | Swift measured 6/6, 1,399 reasoning tokens vs 1,732 base in the Swift benchmark; one six-problem suite is not general quality proof |
@@ -312,12 +314,20 @@ global default model unchanged (`opencode-go/deepseek-v4.1-flash`).
 
 Manual server launch is no longer required for OpenCode: the router starts the
 matching backend on demand (one model at a time on the single GPU; switching
-stops the old server first). The underlying manual launchers/options remain
-available through `choose-model.bat` (1-20) and the `scripts/swift/` helpers:
-Swift 262K/524K, IQ4_XS+DFlash2, GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2,
-Basalt v0.3.12, Muse presets, NemoChonk profiles and Loyal 6GB. Config keys in
-`scripts/config.local.json` point at Control 0.1.89 and engine 0.1.89; older
-0.1.83 base configs remain for rollback.
+stops the old server first). The manual launchers remain available through
+`choose-model.bat` (options 1-22, including **21 fastest 64K** and **22 fastest
+128K**) and the `scripts/swift/` helpers: Swift 262K/524K, IQ4_XS+DFlash2,
+GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2, Basalt v0.3.12, Muse presets,
+NemoChonk profiles and Loyal 6GB. Config keys in `scripts/config.local.json`
+point at Control 0.1.89 and engine 0.1.89; older 0.1.83 base configs remain for
+rollback. For GSQ-RCO-Q4_K_S the local derived config
+`logs/configs/base-gsq4ks-0.1.89.json` now points `--ple-gguf` at
+`D:\StrataData\models\qwen4-35b-a3b\Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf`
+(the old `C:\StrataModels\models\qwen4-35b-a3b\...` copy was missing, which
+made option 4 fail with `cannot open ...UD-Q6_K_XL...`). Fastest 64K/128K
+configs are `logs/configs/base-fast-64k-0.1.89.json` and
+`base-fast-128k-0.1.89.json` (UD-IQ4_XS + DFlash2, `--max-context` 65536 /
+131072, `--kv-resident 65536`).
 
 ### Model entries in `opencode.jsonc`
 
@@ -336,6 +346,8 @@ backend model ID/alias):
     "qwen4-iq4xs-262k":        { "modelID": "qwen4-35b-a3b-ud-iq4_xs", ... },
     "qwen4-q4kxl-262k":        { "modelID": "qwen4-35b-a3b-ud-q4_k_xl", ... },
     "qwen4-gsq4ks-262k":       { "modelID": "qwen4-35b-a3b-gsq-rco-q4_k_s", ... },
+    "qwen4-fast-64k":          { "modelID": "qwen4-fast-64k", ... },
+    "qwen4-fast-128k":         { "modelID": "qwen4-fast-128k", ... },
     "qwen4-swift-iq3s-262k":   { "modelID": "qwen4-swift-iq3s-262k", ... },
     "qwen4-swift-iq3s-524k":   { "modelID": "qwen4-swift-iq3s-524k", ... }
   }
@@ -351,7 +363,9 @@ Other local providers use the same router URL: `strata-muse` (`muse-q4kxl-32k`,
 Non-local providers (OpenRouter, larprouter, opencode-go, etc.) are untouched.
 
 Validation on 2026-12-22: `opencode debug config` exit 0, `opencode models`
-lists all 16 local entries, `opencode reload` prints `Configuration reloaded`;
+lists all 18 local entries including `qwen4-fast-64k` and `qwen4-fast-128k`
+(measured fastest IQ4_XS+DFlash2 at 64K/128K), `opencode reload` prints
+`Configuration reloaded`;
 live `opencode run` via the router auto-switched between Swift 262K -> GSQ
 `#off` -> Basalt -> Muse 32K -> Swift 524K -> NemoChonk 256K-MTP `#greedy` ->
 Loyal and returned `OK` each time (no manual server start). Direct smoke

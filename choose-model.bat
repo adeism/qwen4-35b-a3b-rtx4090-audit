@@ -22,6 +22,8 @@ echo    2) Swift IQ3_S + MTP, 524K           [qwen4-swift-iq3s-524k]
 echo    3) UD-IQ4_XS + DFlash2, 262K         [qwen4-iq4xs-262k]
 echo    4) GSQ-RCO-Q4_K_S + DFlash2, 262K   [qwen4-gsq4ks-262k]
 echo    5) UD-Q4_K_XL + DFlash2, 262K       [qwen4-q4kxl-262k]
+echo   21) FASTEST 64K: IQ4_XS + DFlash2    [qwen4-fast-64k]
+echo   22) FASTEST 128K: IQ4_XS + DFlash2   [qwen4-fast-128k]
 echo.
 echo  BASALT-RTX40 :18098
 echo    6) Basalt v0.3.12 RadixArk NVFP4 262K [basalt-qwen4/qwen4-basalt-*]
@@ -50,7 +52,7 @@ echo.
 echo  Logs: logs\model-switch.log  ^|  logs\model-perf-1s-YYYYMMDD.csv (per second)
 echo.
 set "CHOICE="
-set /p "CHOICE=Select option [0-20]: "
+set /p "CHOICE=Select option [0-22]: "
 if not defined CHOICE goto :menu
 set "TARGET=%CHOICE%"
 goto :dispatch
@@ -90,6 +92,8 @@ if "%CHOICE%"=="17" goto :opt17
 if "%CHOICE%"=="18" goto :opt18
 if "%CHOICE%"=="19" goto :opt19
 if "%CHOICE%"=="20" goto :opt20
+if "%CHOICE%"=="21" goto :opt21
+if "%CHOICE%"=="22" goto :opt22
 echo Invalid option: %CHOICE%
 set "RC=2"
 goto :after_action
@@ -202,6 +206,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Github\loyal-6gb-rtx4090
 set "RC=%ERRORLEVEL%"
 goto :after_action
 
+:opt21
+call :StopAll
+powershell -NoProfile -ExecutionPolicy Bypass -File "%REPO%\scripts\swift\start_strata_dflash2.ps1" -BaseConfig "%REPO%\logs\configs\base-fast-64k-0.1.89.json" -Label strata-fast-64k -MaxContext 65536 -Run
+set "RC=%ERRORLEVEL%"
+if "%RC%"=="0" echo OpenCode model: strata-qwen4/qwen4-fast-64k  (IQ4_XS + DFlash2, 64K ctx, vision)
+goto :after_action
+
+:opt22
+call :StopAll
+powershell -NoProfile -ExecutionPolicy Bypass -File "%REPO%\scripts\swift\start_strata_dflash2.ps1" -BaseConfig "%REPO%\logs\configs\base-fast-128k-0.1.89.json" -Label strata-fast-128k -MaxContext 131072 -Run
+set "RC=%ERRORLEVEL%"
+if "%RC%"=="0" echo OpenCode model: strata-qwen4/qwen4-fast-128k  (IQ4_XS + DFlash2, 128K ctx, vision)
+goto :after_action
+
 :opt18
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue'; $ports=@(18096,18097,18098,18099); foreach($p in $ports){ $c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | Select-Object -First 1; if($c){ $pr=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $c.OwningProcess); Write-Host ('Port ' + $p + ' : LISTEN pid=' + $c.OwningProcess + ' ' + $pr.Name) } else { Write-Host ('Port ' + $p + ' : free') } }; $v=(nvidia-smi --query-gpu=memory.used,memory.free --format=csv,noheader); Write-Host ('GPU VRAM used,free: ' + $v); foreach($p in $ports){ try { $r=Invoke-RestMethod ('http://127.0.0.1:' + $p + '/v1/models') -Headers @{Authorization='Bearer local'} -TimeoutSec 2; Write-Host ('Port ' + $p + ' model: ' + (($r.data | ForEach-Object { $_.id }) -join ', ')) } catch {} }; exit 0"
 set "RC=%ERRORLEVEL%"
@@ -225,6 +243,8 @@ echo   strata-qwen4/qwen4-swift-iq3s-524k   = option 2  (long context 384K-512K)
 echo   strata-qwen4/qwen4-iq4xs-262k        = option 3  (JSON/code bursts; #off)
 echo   strata-qwen4/qwen4-gsq4ks-262k       = option 4  (quality-first; #high/#off)
 echo   strata-qwen4/qwen4-q4kxl-262k        = option 5  (legacy Q4_K_XL)
+echo   strata-qwen4/qwen4-fast-64k          = option 21 (fastest 64K; IQ4_XS + DFlash2)
+echo   strata-qwen4/qwen4-fast-128k         = option 22 (fastest 128K; IQ4_XS + DFlash2)
 echo   basalt-qwen4/qwen4-basalt-coding     = option 6  (or qwen4-basalt-fast)
 echo   strata-muse/muse-q4kxl-32k           = options 7,8
 echo   strata-muse/muse-q5kxl-32k           = options 9,12

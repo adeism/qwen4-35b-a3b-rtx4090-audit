@@ -46,6 +46,8 @@ OPTIONS = {
     16: ("NemoChonk llama.cpp UD-Q8_K_XL 32K", "llamacpp-nemochonk/nemochonk-q8kxl-32k"),
     17: ("Loyal 6GB 262K", "llamacpp-loyal/loyal-6gb"),
     19: ("Stop all local model servers", ""),
+    21: ("Fastest Qwen4 IQ4_XS + DFlash2 64K", "strata-qwen4/qwen4-fast-64k"),
+    22: ("Fastest Qwen4 IQ4_XS + DFlash2 128K", "strata-qwen4/qwen4-fast-128k"),
 }
 PROBE_PORTS = (18099, 18098, 18097, 18096)
 

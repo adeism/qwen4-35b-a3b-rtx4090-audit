@@ -279,6 +279,14 @@ server is left running; the first request after a switch waits for that model
 to load (about 15-75 s depending on the model). The router runs hidden
 (`pythonw`, Startup shortcut `Local Model Router.lnk`; manual helper
 `scripts/start-local-model-router.ps1`, log `logs/local-model-router.log`).
+`logs/model-switch.log` records every switch from both sources (`bat` and
+`router`): timestamp, option, description, OpenCode model ref, BEGIN/END,
+exit code/status, duration, `serving_before` and `serving_after`; a single
+`logs/model-perf-1s-YYYYMMDD.csv` gets one row per second from the always-on
+`scripts/perf_logger.py` (GPU util/memory util, VRAM used/free MiB, power W,
+temperature C, graphics/memory clocks, active profile/port/model). Both are
+started automatically by the router and by `choose-model.bat`; `choose-model.bat
+18` prints the last few lines of each.
 The provider config was first updated 2026-12-22 after T14 (Strata 0.2.37 /
 engine 0.1.89, backup `opencode.jsonc.bak-before-t14-20261222`) and keeps the
 global default model unchanged (`opencode-go/deepseek-v4.1-flash`).

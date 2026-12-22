@@ -118,11 +118,17 @@ current local server and starts the matching backend on first request (OpenCode
 config backup `opencode.jsonc.bak-before-router-20261222`; unique modelIDs per
 profile so 32K/262K, 128K/256K/MTP and other duplicates are distinguishable).
 Live `opencode run` auto-switched Swift 262K -> GSQ -> Basalt -> Muse ->
-Swift 524K -> NemoChonk 256K-MTP -> Loyal and returned `OK` for each. The first
-request after a switch waits 15-75 s for the new model to load; direct
-`choose-model.bat` remains available for manual starts/stops. Old 0.1.83 engine
-remains installed for rollback. Full OpenCode details and launch notes:
-[docs/profiles.md](docs/profiles.md).
+Swift 524K -> NemoChonk 256K-MTP -> Loyal and returned `OK` for each. Every
+switch is logged to `logs/model-switch.log` (from both `bat` and `router`,
+with timestamps, before/after serving models, exit code and duration), and
+`scripts/perf_logger.py` (always running via the router/Startup and
+`choose-model.bat`) writes one performance row per second to
+`logs/model-perf-1s-YYYYMMDD.csv` (GPU/util, VRAM used/free, power, temp,
+clocks, active profile/port/model). `choose-model.bat 18` shows recent rows.
+The first request after a switch waits 15-75 s for the new model to load;
+direct `choose-model.bat` remains available for manual starts/stops. Old
+0.1.83 engine remains installed for rollback. Full OpenCode details and
+launch notes: [docs/profiles.md](docs/profiles.md).
 
 Raw: `results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json`,
 `results/qwen4-2026-12/t14-summary.json`, 36 `t14-*.json` per-run files,

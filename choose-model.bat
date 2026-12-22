@@ -2,6 +2,10 @@
 setlocal EnableExtensions DisableDelayedExpansion
 title Local Model Selector - RTX 4090
 set "REPO=D:\Github\qwen4-35b-a3b-rtx4090-audit"
+set "PY=%LOCALAPPDATA%\Strata\components\control\0.1.89\python\python.exe"
+set "PYW=%LOCALAPPDATA%\Strata\components\control\0.1.89\python\pythonw.exe"
+set "SWLOG=%REPO%\scripts\switch_log.py"
+if exist "%PYW%" if exist "%REPO%\scripts\perf_logger.py" start "" "%PYW%" "%REPO%\scripts\perf_logger.py"
 set "NONINTERACTIVE="
 set "TARGET=%~1"
 if defined TARGET goto :dispatch
@@ -43,6 +47,8 @@ echo   19) Stop all local model servers
 echo   20) Show OpenCode model mapping
 echo    0) Exit
 echo.
+echo  Logs: logs\model-switch.log  ^|  logs\model-perf-1s-YYYYMMDD.csv (per second)
+echo.
 set "CHOICE="
 set /p "CHOICE=Select option [0-20]: "
 if not defined CHOICE goto :menu
@@ -53,6 +59,7 @@ goto :dispatch
 set "CHOICE=%TARGET%"
 if defined TARGET if "%~1" NEQ "" set "NONINTERACTIVE=1"
 if "%CHOICE%"=="0" exit /b 0
+if not defined LOCAL_MODEL_SWITCH_SOURCE if exist "%PY%" if exist "%SWLOG%" "%PY%" "%SWLOG%" begin --source bat --option %CHOICE% >nul 2>&1
 if "%CHOICE%"=="1" goto :opt1
 if "%CHOICE%"=="2" goto :opt2
 if "%CHOICE%"=="3" goto :opt3
@@ -188,6 +195,11 @@ goto :after_action
 :opt18
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue'; $ports=@(18096,18097,18098,18099); foreach($p in $ports){ $c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | Select-Object -First 1; if($c){ $pr=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $c.OwningProcess); Write-Host ('Port ' + $p + ' : LISTEN pid=' + $c.OwningProcess + ' ' + $pr.Name) } else { Write-Host ('Port ' + $p + ' : free') } }; $v=(nvidia-smi --query-gpu=memory.used,memory.free --format=csv,noheader); Write-Host ('GPU VRAM used,free: ' + $v); foreach($p in $ports){ try { $r=Invoke-RestMethod ('http://127.0.0.1:' + $p + '/v1/models') -Headers @{Authorization='Bearer local'} -TimeoutSec 2; Write-Host ('Port ' + $p + ' model: ' + (($r.data | ForEach-Object { $_.id }) -join ', ')) } catch {} }; exit 0"
 set "RC=%ERRORLEVEL%"
+echo.
+echo --- model-switch.log (last 4) ---
+if exist "%REPO%\logs\model-switch.log" powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Content '%REPO%\logs\model-switch.log' -Tail 4"
+echo --- perf CSV latest (last 3) ---
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$f=Get-ChildItem '%REPO%\logs' -Filter 'model-perf-1s-*.csv' -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 1; if($f){ Write-Host $f.FullName; Get-Content $f.FullName -Tail 3 } else { Write-Host 'no perf CSV yet' }"
 goto :after_action
 
 :opt19
@@ -222,8 +234,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='
 exit /b 0
 
 :after_action
-if not "%RC%"=="0" echo Action failed with exit code %RC%.
-if defined NONINTERACTIVE exit /b %RC%
+set "FINAL_RC=%RC%"
+if not defined LOCAL_MODEL_SWITCH_SOURCE if exist "%PY%" if exist "%SWLOG%" "%PY%" "%SWLOG%" end --source bat --option %CHOICE% --exit-code %FINAL_RC% >nul 2>&1
+if not "%FINAL_RC%"=="0" echo Action failed with exit code %FINAL_RC%.
+if defined NONINTERACTIVE exit /b %FINAL_RC%
 echo.
 pause
 goto :menu

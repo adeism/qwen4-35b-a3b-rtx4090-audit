@@ -24,12 +24,38 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+import switch_log  # noqa: E402
 LOG_DIR = ROOT / "logs"
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_PATH = LOG_DIR / "local-model-router.log"
 BAT = ROOT / "choose-model.bat"
+PERF_SCRIPT = ROOT / "scripts" / "perf_logger.py"
 HOST = "127.0.0.1"
 PORT = 18095
+
+
+def ensure_perf_logger() -> None:
+    if not PERF_SCRIPT.exists():
+        return
+    exe = Path(sys.executable)
+    pyw = exe.with_name("pythonw.exe")
+    if not pyw.exists():
+        pyw = exe
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+    try:
+        subprocess.Popen(
+            [str(pyw), str(PERF_SCRIPT)],
+            cwd=str(ROOT),
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=flags,
+            close_fds=True,
+        )
+    except Exception as exc:
+        log.error("could not start perf logger: %s", exc)
 
 logging.basicConfig(
     filename=str(LOG_PATH),
@@ -99,22 +125,26 @@ def switch_backend(profile_key: str) -> bool:
     prof = PROFILES[profile_key]
     option = int(prof["option"])
     log.info("switching to %s (choose-model.bat %s)", profile_key, option)
+    sw = switch_log.begin("router", option, profile=profile_key)
     cmd = [str(BAT), str(option)]
     creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-    switch_log = LOG_DIR / "local-model-switch.log"
+    switch_log_file = LOG_DIR / "local-model-switch.log"
+    child_env = os.environ.copy()
+    child_env["LOCAL_MODEL_SWITCH_SOURCE"] = "router"
     try:
-        with open(switch_log, "ab") as sf:
+        with open(switch_log_file, "ab") as sf:
             res = subprocess.run(
                 ["cmd.exe", "/d", "/c"] + cmd,
                 cwd=str(ROOT),
                 stdin=subprocess.DEVNULL,
                 stdout=sf,
                 stderr=subprocess.STDOUT,
+                env=child_env,
                 timeout=420,
                 creationflags=creationflags,
             )
         try:
-            lines = switch_log.read_text(encoding="utf-8", errors="replace").splitlines()
+            lines = switch_log_file.read_text(encoding="utf-8", errors="replace").splitlines()
             for line in lines[-12:]:
                 if line.strip():
                     log.info("choose-model: %s", line.strip()[:400])
@@ -122,16 +152,20 @@ def switch_backend(profile_key: str) -> bool:
             pass
     except Exception as exc:
         log.error("switch command failed for %s: %s", profile_key, exc)
+        switch_log.end("router", option, exit_code=1, note="subprocess error")
         return False
     if res.returncode != 0:
         log.error("choose-model.bat %s exited %s", option, res.returncode)
+        switch_log.end("router", option, exit_code=res.returncode, note="choose-model nonzero")
         return False
     for _ in range(30):
         if backend_ok(profile_key):
             log.info("backend ready for %s on port %s", profile_key, prof["port"])
+            switch_log.end("router", option, exit_code=0)
             return True
         time.sleep(1)
     log.error("backend %s did not report the expected model on port %s", profile_key, prof["port"])
+    switch_log.end("router", option, exit_code=1, note="backend not ready")
     return False
 
 
@@ -156,7 +190,10 @@ class Handler(BaseHTTPRequestHandler):
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):
-        log.info("http %s", fmt % args)
+        msg = fmt % args
+        if "GET /health" in msg or "GET /v1/health" in msg:
+            return
+        log.info("http %s", msg)
 
     def _send_json(self, status: int, obj: dict) -> None:
         body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
@@ -324,6 +361,8 @@ def main() -> int:
         log.error("cannot listen on %s:%s: %s", HOST, PORT, exc)
         return 1
     log.info("local model router listening on http://%s:%s/v1", HOST, PORT)
+    switch_log.ensure_log()
+    ensure_perf_logger()
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:

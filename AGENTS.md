@@ -241,6 +241,16 @@ All local providers use `http://127.0.0.1:18095/v1` (the router); manual
     `logs/local-model-router.log`. Changing the model in OpenCode stops the
     running backend and starts the matching one on the first request (first
     load after a switch waits 15-75 s).
+  - **Switch and performance logs:** `logs/model-switch.log` receives
+    BEGIN/END lines from both `bat` (`choose-model.bat`) and `router`
+    (`scripts/switch_log.py`): timestamp, option, description, OpenCode ref,
+    exit/status, duration, `serving_before`/`serving_after`.
+    `scripts/perf_logger.py` runs continuously (single instance via lock;
+    started by router and `choose-model.bat`) and appends one row per second
+    to `logs/model-perf-1s-YYYYMMDD.csv`: timestamp, active profile, serving
+    port/model, GPU util %, memory util %, VRAM used/free MiB, power W, temp C,
+    graphics/memory clocks MHz. `choose-model.bat 18` prints the last rows;
+    do not delete `logs/` while a server is running.
 - **Removed** from OpenCode: the legacy **`local-router` provider** (LiteLLM
   port 1919 and its 43 dead local model entries) and the dead
   `strata-qwen4/qwen4-abliterated` option (missing pack/tokenizer). Do not

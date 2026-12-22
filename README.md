@@ -125,7 +125,11 @@ with timestamps, before/after serving models, exit code and duration), and
 `choose-model.bat`) writes one performance row per second to
 `logs/model-perf-1s-YYYYMMDD.csv` (GPU/util, VRAM used/free, power, temp,
 clocks, active profile/port/model). `choose-model.bat 18` shows recent rows.
-The first request after a switch waits 15-75 s for the new model to load;
+Switches are serialized with a cross-process lock (`logs/.model-switch.lock`)
+shared by `choose-model.bat` and the router, and `logs/active-model.json`
+tracks the active option so profiles sharing a model ID (Swift 262K vs 524K,
+Muse 32K vs 262K, NemoChonk 128K/256K/MTP) are not confused. The first
+request after a switch waits 15-75 s for the new model to load;
 direct `choose-model.bat` remains available for manual starts/stops. Old
 0.1.83 engine remains installed for rollback. Full OpenCode details and
 launch notes: [docs/profiles.md](docs/profiles.md).

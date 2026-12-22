@@ -59,6 +59,16 @@ goto :dispatch
 set "CHOICE=%TARGET%"
 if defined TARGET if "%~1" NEQ "" set "NONINTERACTIVE=1"
 if "%CHOICE%"=="0" exit /b 0
+set "NEEDS_LOCK=1"
+if "%CHOICE%"=="18" set "NEEDS_LOCK="
+if "%CHOICE%"=="20" set "NEEDS_LOCK="
+if not defined NEEDS_LOCK goto :lock_ok
+call :AcquireSwitchLock
+if errorlevel 1 (
+  set "RC=1"
+  goto :after_action
+)
+:lock_ok
 if not defined LOCAL_MODEL_SWITCH_SOURCE if exist "%PY%" if exist "%SWLOG%" "%PY%" "%SWLOG%" begin --source bat --option %CHOICE% >nul 2>&1
 if "%CHOICE%"=="1" goto :opt1
 if "%CHOICE%"=="2" goto :opt2
@@ -229,6 +239,16 @@ echo.
 set "RC=0"
 goto :after_action
 
+:AcquireSwitchLock
+set "LOCKED_HERE="
+if defined LOCAL_MODEL_SWITCH_LOCKED exit /b 0
+if not exist "%PY%" exit /b 0
+if not exist "%SWLOG%" exit /b 0
+"%PY%" "%SWLOG%" lock --timeout 900 >nul 2>&1
+if errorlevel 1 exit /b 1
+set "LOCKED_HERE=1"
+exit /b 0
+
 :StopAll
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue'; $ports=@(18096,18097,18098,18099); $pids=@(); foreach($p in $ports){ $c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue; if($c){ $pids += $c.OwningProcess } }; $all=Get-CimInstance Win32_Process | Where-Object { ($pids -contains $_.ProcessId) -or ($_.Name -in @('strata.exe','strata-vision.exe','strata-nemochonk.exe') -and $_.CommandLine -match 'qwen4|nemochonk') -or ($_.Name -eq 'llama-server.exe' -and $_.CommandLine -match 'muse|nemochonk|loyal') -or ($_.Name -eq 'basalt.exe' -and $_.CommandLine -match 'serve|RadixArk|Qwen4') -or ($_.Name -eq 'python.exe' -and (($_.CommandLine -match 'serve\\server\.py' -and $_.CommandLine -match '1809[6-9]') -or $_.CommandLine -match 'basalt' -or $_.CommandLine -match 'strata_control\.runtime')) }; foreach($pr in $all){ if($pr.ProcessId -ne $PID){ Stop-Process -Id $pr.ProcessId -Force -ErrorAction SilentlyContinue } }; for($i=0;$i -lt 60;$i++){ Start-Sleep -Milliseconds 500; $u=[int](nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1); $busy=Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | Where-Object { $_.LocalPort -in $ports }; if($u -lt 2000 -and -not $busy){ break } }; $u=[int](nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | Select-Object -First 1); Write-Host ('Stopped local model servers. VRAM used: ' + $u + ' MiB')"
 exit /b 0
@@ -236,6 +256,8 @@ exit /b 0
 :after_action
 set "FINAL_RC=%RC%"
 if not defined LOCAL_MODEL_SWITCH_SOURCE if exist "%PY%" if exist "%SWLOG%" "%PY%" "%SWLOG%" end --source bat --option %CHOICE% --exit-code %FINAL_RC% >nul 2>&1
+if defined LOCKED_HERE if exist "%PY%" if exist "%SWLOG%" "%PY%" "%SWLOG%" unlock >nul 2>&1
+set "LOCKED_HERE="
 if not "%FINAL_RC%"=="0" echo Action failed with exit code %FINAL_RC%.
 if defined NONINTERACTIVE exit /b %FINAL_RC%
 echo.

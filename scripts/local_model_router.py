@@ -121,6 +121,13 @@ def backend_ok(profile_key: str) -> bool:
     return prof["model"] in ids
 
 
+def active_profile_matches(profile_key: str) -> bool:
+    prof = PROFILES[profile_key]
+    if switch_log.active_option() != int(prof["option"]):
+        return False
+    return backend_ok(profile_key)
+
+
 def switch_backend(profile_key: str) -> bool:
     prof = PROFILES[profile_key]
     option = int(prof["option"])
@@ -131,6 +138,7 @@ def switch_backend(profile_key: str) -> bool:
     switch_log_file = LOG_DIR / "local-model-switch.log"
     child_env = os.environ.copy()
     child_env["LOCAL_MODEL_SWITCH_SOURCE"] = "router"
+    child_env["LOCAL_MODEL_SWITCH_LOCKED"] = "1"
     try:
         with open(switch_log_file, "ab") as sf:
             res = subprocess.run(
@@ -173,17 +181,30 @@ def ensure_backend(profile_key: str) -> bool:
     prof = PROFILES[profile_key]
     if STATE.get("profile") == profile_key and backend_ok(profile_key):
         return True
+    if active_profile_matches(profile_key):
+        STATE.update(profile=profile_key, port=int(prof["port"]))
+        return True
     with LOCK:
         if STATE.get("profile") == profile_key and backend_ok(profile_key):
             return True
-        if backend_ok(profile_key):
+        if active_profile_matches(profile_key):
             STATE.update(profile=profile_key, port=int(prof["port"]))
             return True
-        if switch_backend(profile_key):
-            STATE.update(profile=profile_key, port=int(prof["port"]))
-            return True
-        STATE.update(profile=None, port=None)
-        return False
+        if not switch_log.acquire_switch_lock(timeout=600.0):
+            log.error("timed out waiting for switch lock before %s", profile_key)
+            return False
+        try:
+            # Another bat/router switch may have finished while we waited.
+            if active_profile_matches(profile_key):
+                STATE.update(profile=profile_key, port=int(prof["port"]))
+                return True
+            if switch_backend(profile_key):
+                STATE.update(profile=profile_key, port=int(prof["port"]))
+                return True
+            STATE.update(profile=None, port=None)
+            return False
+        finally:
+            switch_log.release_switch_lock()
 
 
 class Handler(BaseHTTPRequestHandler):

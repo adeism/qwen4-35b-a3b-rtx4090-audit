@@ -286,7 +286,12 @@ exit code/status, duration, `serving_before` and `serving_after`; a single
 `scripts/perf_logger.py` (GPU util/memory util, VRAM used/free MiB, power W,
 temperature C, graphics/memory clocks, active profile/port/model). Both are
 started automatically by the router and by `choose-model.bat`; `choose-model.bat
-18` prints the last few lines of each.
+18` prints the last few lines of each. All switches are serialized by a
+cross-process lock (`logs/.model-switch.lock`) shared by the router and
+`choose-model.bat` (a manual bat start is no longer killed by a concurrent
+OpenCode request), and `logs/active-model.json` records the active profile so
+entries that share a backend model ID but differ in context/MTP (Swift
+262K/524K, Muse 32K/262K, NemoChonk 128K/256K/MTP) are distinguished.
 The provider config was first updated 2026-12-22 after T14 (Strata 0.2.37 /
 engine 0.1.89, backup `opencode.jsonc.bak-before-t14-20261222`) and keeps the
 global default model unchanged (`opencode-go/deepseek-v4.1-flash`).

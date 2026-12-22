@@ -250,7 +250,12 @@ All local providers use `http://127.0.0.1:18095/v1` (the router); manual
     to `logs/model-perf-1s-YYYYMMDD.csv`: timestamp, active profile, serving
     port/model, GPU util %, memory util %, VRAM used/free MiB, power W, temp C,
     graphics/memory clocks MHz. `choose-model.bat 18` prints the last rows;
-    do not delete `logs/` while a server is running.
+    do not delete `logs/` while a server is running. Switches from the bat and
+    the router are serialized by a cross-process lock (`logs/.model-switch.lock`);
+    `logs/active-model.json` records the active option so same-modelID profiles
+    (Swift 262K/524K, Muse 32K/262K, NemoChonk 128K/256K/MTP) are not confused.
+    Verified 2026-12-22: 524K now loads successfully after fixing a race where
+    an OpenCode request for 262K killed an in-progress bat 524K start.
 - **Removed** from OpenCode: the legacy **`local-router` provider** (LiteLLM
   port 1919 and its 43 dead local model entries) and the dead
   `strata-qwen4/qwen4-abliterated` option (missing pack/tokenizer). Do not

@@ -15,6 +15,8 @@ from __future__ import annotations
 import argparse
 import http.client
 import json
+import os
+import shutil
 import time
 from datetime import datetime
 from pathlib import Path
@@ -22,6 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LOG_DIR = ROOT / "logs"
 LOG_PATH = LOG_DIR / "model-switch.log"
+ACTIVE_STATE_PATH = LOG_DIR / "active-model.json"
+LOCK_DIR = LOG_DIR / ".model-switch.lock"
 
 OPTIONS = {
     1: ("Swift IQ3_S + MTP 262K", "strata-qwen4/qwen4-swift-iq3s-262k"),
@@ -79,6 +83,37 @@ def _pending_path(source: str) -> Path:
     return LOG_DIR / f".switch-pending-{source}.json"
 
 
+def acquire_switch_lock(timeout: float = 900.0) -> bool:
+    """Cross-process switch lock shared by choose-model.bat and the router."""
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    deadline = time.time() + timeout
+    while True:
+        try:
+            os.mkdir(LOCK_DIR)
+            try:
+                (LOCK_DIR / "owner").write_text(str(os.getpid()), encoding="utf-8")
+            except Exception:
+                pass
+            return True
+        except FileExistsError:
+            try:
+                age = time.time() - LOCK_DIR.stat().st_mtime
+                if age > 1200:
+                    shutil.rmtree(LOCK_DIR, ignore_errors=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            except Exception:
+                pass
+            if time.time() >= deadline:
+                return False
+            time.sleep(0.5)
+
+
+def release_switch_lock() -> None:
+    shutil.rmtree(LOCK_DIR, ignore_errors=True)
+
+
 def _append(line: str) -> None:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     with open(LOG_PATH, "a", encoding="utf-8") as f:
@@ -90,6 +125,35 @@ def ensure_log() -> None:
     try:
         if not LOG_PATH.exists() or LOG_PATH.stat().st_size == 0:
             _append(f"{now_iso()} | INFO | switch log initialized | serving=[{serving_models()}]")
+    except Exception:
+        pass
+
+
+def active_option() -> int | None:
+    try:
+        data = json.loads(ACTIVE_STATE_PATH.read_text(encoding="utf-8"))
+        return int(data.get("option"))
+    except Exception:
+        return None
+
+
+def _write_active_state(state: dict) -> None:
+    try:
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        ACTIVE_STATE_PATH.write_text(json.dumps({
+            "option": int(state.get("option", -1)),
+            "desc": state.get("desc", ""),
+            "ref": state.get("ref", ""),
+            "source": state.get("source", ""),
+            "updated_iso": now_iso(),
+        }), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def _clear_active_state() -> None:
+    try:
+        ACTIVE_STATE_PATH.unlink()
     except Exception:
         pass
 
@@ -133,6 +197,8 @@ def end(source: str, option: int | str, exit_code: int = 0, status: str = "", no
         state = json.loads(pfile.read_text(encoding="utf-8"))
     except Exception:
         state = None
+    if state is None:
+        return
     duration = None
     before = "unknown"
     desc = OPTIONS.get(opt, ("", ""))[0]
@@ -151,6 +217,13 @@ def end(source: str, option: int | str, exit_code: int = 0, status: str = "", no
     status_text = status or ("ok" if ok else "failed")
     dur = f"{duration:.2f}" if duration is not None else "na"
     note_text = f" | note={note}" if note else ""
+    if ok:
+        if opt == 19:
+            _clear_active_state()
+        else:
+            _write_active_state({"option": opt, "desc": desc, "ref": ref, "source": source})
+    else:
+        _clear_active_state()
     _append(
         f"{now_iso()} | END | source={source} | option={opt} | desc={desc} | ref={ref} | "
         f"exit={exit_code} | status={status_text} | duration_s={dur} | "
@@ -171,11 +244,18 @@ def main() -> int:
     e.add_argument("--exit-code", type=int, default=0)
     e.add_argument("--status", default="")
     e.add_argument("--note", default="")
+    lk = sub.add_parser("lock")
+    lk.add_argument("--timeout", type=float, default=900.0)
+    sub.add_parser("unlock")
     args = ap.parse_args()
     if args.cmd == "begin":
         begin(args.source, args.option, profile=args.profile)
-    else:
+    elif args.cmd == "end":
         end(args.source, args.option, exit_code=args.exit_code, status=args.status, note=args.note)
+    elif args.cmd == "lock":
+        return 0 if acquire_switch_lock(args.timeout) else 1
+    elif args.cmd == "unlock":
+        release_switch_lock()
     return 0
 
 

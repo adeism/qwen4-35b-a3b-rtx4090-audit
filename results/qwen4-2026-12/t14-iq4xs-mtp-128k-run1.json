@@ -1,0 +1,15 @@
+{
+  "label": "t14-iq4xs-mtp-128k-run1",
+  "engine": "strata 0.2.37 engine 0.1.89 iq4xs mtp",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 13.485,
+  "t_first_content_s": 13.485,
+  "total_s": 14.92,
+  "prefill_tok_s": 8893.5,
+  "decode_tok_s": 255.8,
+  "reasoning_chars": 0,
+  "answer_chars": 1923,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency control. When you're working with a single GPU, you're essentially managing a finite pool of VRAM and compute cycles, and every scheduling decision ripples through the entire system. The core tension lies between batch size "
+}

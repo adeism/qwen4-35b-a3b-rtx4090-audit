@@ -1,0 +1,15 @@
+{
+  "label": "t14-gsq4ks-dflash2-256k-run3",
+  "engine": "strata 0.2.37 engine 0.1.89 gsq4ks dflash2",
+  "prompt_tokens": 233815,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.675,
+  "t_first_content_s": 31.675,
+  "total_s": 33.352,
+  "prefill_tok_s": 7381.8,
+  "decode_tok_s": 218.7,
+  "reasoning_chars": 0,
+  "answer_chars": 2051,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When a model must process sequences that stretch into the thousands or tens of thousands of tokens, the naive approach of batching requests together quickly runs into the walls of VRAM limitations and attention computation costs. The key insight is that a sing"
+}

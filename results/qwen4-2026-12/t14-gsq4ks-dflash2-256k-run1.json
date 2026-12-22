@@ -1,0 +1,15 @@
+{
+  "label": "t14-gsq4ks-dflash2-256k-run1",
+  "engine": "strata 0.2.37 engine 0.1.89 gsq4ks dflash2",
+  "prompt_tokens": 233818,
+  "completion_tokens": 368,
+  "t_first_token_s": 31.59,
+  "t_first_content_s": 31.59,
+  "total_s": 33.224,
+  "prefill_tok_s": 7401.7,
+  "decode_tok_s": 224.6,
+  "reasoning_chars": 0,
+  "answer_chars": 2021,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When you're working with large language models that can consume thousands of tokens per request, the naive approach of processing each prompt sequentially leaves significant hardware capacity on the table. The GPU's massive parallelism goes unused while a sing"
+}

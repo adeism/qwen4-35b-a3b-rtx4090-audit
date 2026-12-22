@@ -1,0 +1,15 @@
+{
+  "label": "t14-iq4xs-dflash2-128k-run3",
+  "engine": "strata 0.2.37 engine 0.1.89 iq4xs dflash2",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 13.765,
+  "t_first_content_s": 13.765,
+  "total_s": 15.167,
+  "prefill_tok_s": 8712.4,
+  "decode_tok_s": 261.8,
+  "reasoning_chars": 0,
+  "answer_chars": 2049,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, throughput optimization, and latency control. When you're working with large language models that can consume thousands of tokens in a single prompt, the constraints of VRAM become immediately apparent. A single GPU, no matter how powerful, has a finite memory "
+}

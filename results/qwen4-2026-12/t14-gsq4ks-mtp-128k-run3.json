@@ -1,0 +1,15 @@
+{
+  "label": "t14-gsq4ks-mtp-128k-run3",
+  "engine": "strata 0.2.37 engine 0.1.89 gsq4ks mtp",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.816,
+  "t_first_content_s": 14.816,
+  "total_s": 16.352,
+  "prefill_tok_s": 8094.4,
+  "decode_tok_s": 239.0,
+  "reasoning_chars": 0,
+  "answer_chars": 1953,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration between memory management, batch composition, and latency expectations. When you're working with a single GPU—whether it's an A100, H100, or something more modest—the fundamental constraint is the ratio between the model's parameter count and the available VRAM. A 70-billion parameter mode"
+}

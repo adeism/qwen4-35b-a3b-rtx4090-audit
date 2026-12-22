@@ -1,0 +1,623 @@
+{
+  "engine": "strata-swift-0.1.89",
+  "base_url": "http://127.0.0.1:18099",
+  "model": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s",
+  "timestamp": "2026-12-22T08:10:30+07:00",
+  "metrics": {
+    "all_checks_passed": true,
+    "decode_runs": 3,
+    "decode_tok_s": {
+      "mean": 296.93,
+      "min": 290.7,
+      "max": 303.5,
+      "values": [
+        303.5,
+        290.7,
+        296.6
+      ]
+    },
+    "decode_wall_s": {
+      "mean": 3.58,
+      "min": 3.5,
+      "max": 3.67,
+      "values": [
+        3.5,
+        3.672,
+        3.578
+      ]
+    },
+    "probe_walls_s": {
+      "identity": 0.312,
+      "reasoning_17x23": 0.094,
+      "strict_json": 0.453,
+      "is_prime": 0.344
+    },
+    "sampling": {
+      "temperature_identity": 0.0,
+      "temperature_other_probes_and_decode": 0.7,
+      "top_p": 0.9,
+      "top_k": 0,
+      "min_p": 0.0,
+      "seed": 42,
+      "reasoning_effort": "off",
+      "effort_style": "top-level",
+      "max_tokens": 1024,
+      "cache_prompt": false
+    },
+    "protocol": {
+      "transport": "SSE stream=true with stream_options.include_usage; JSON fallback",
+      "content_fields": [
+        "message.content",
+        "message.reasoning_content / reasoning"
+      ],
+      "is_prime_cases": 6,
+      "identity_special_token_pattern": "<\\|[^|>\\n]{1,64}\\|>|<｜[^｜>\\n]{1,64}｜>|\\[/?INST\\]|<<?/?SYS>>|</?s>"
+    }
+  },
+  "checks": {
+    "identity": {
+      "passed": true,
+      "ok": true,
+      "observed_content": "I am Qwen, a large language model developed by Alibaba Group.",
+      "special_token_leak": false,
+      "special_token_matches": [],
+      "mentions_model_hint": true,
+      "finish_reason": "stop",
+      "error": "",
+      "note": "No exact phrase is required; pass = response OK, non-empty content, and no special-token/template artifact leakage in content."
+    },
+    "reasoning_17x23": {
+      "passed": true,
+      "ok": true,
+      "expected": 391,
+      "observed_content": "**391**",
+      "reasoning_chars": 0,
+      "completion_tokens": 6,
+      "finish_reason": "stop",
+      "error": ""
+    },
+    "strict_json": {
+      "passed": true,
+      "ok": true,
+      "valid_schema": true,
+      "parse_error": "",
+      "observed_content": "[{\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_millions\":13.96,\"timezone\":\"Asia/Tokyo\"},{\"city\":\"Lima\",\"country\":\"Peru\",\"population_millions\":9.75,\"timezone\":\"America/Lima\"},{\"city\":\"Cairo\",\"country\":\"Egypt\",\"population_millions\":10.1,\"timezone\":\"Africa/Cairo\"}]",
+      "parsed": [
+        {
+          "city": "Tokyo",
+          "country": "Japan",
+          "population_millions": 13.96,
+          "timezone": "Asia/Tokyo"
+        },
+        {
+          "city": "Lima",
+          "country": "Peru",
+          "population_millions": 9.75,
+          "timezone": "America/Lima"
+        },
+        {
+          "city": "Cairo",
+          "country": "Egypt",
+          "population_millions": 10.1,
+          "timezone": "Africa/Cairo"
+        }
+      ],
+      "finish_reason": "stop",
+      "error": "",
+      "expected_keys": [
+        "city",
+        "country",
+        "population_millions",
+        "timezone"
+      ],
+      "expected_count": 3
+    },
+    "is_prime": {
+      "passed": true,
+      "ok": true,
+      "observed_content": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+      "finish_reason": "stop",
+      "error": "",
+      "cases": [
+        {
+          "n": 1,
+          "want": false
+        },
+        {
+          "n": 2,
+          "want": true
+        },
+        {
+          "n": 17,
+          "want": true
+        },
+        {
+          "n": 21,
+          "want": false
+        },
+        {
+          "n": 97,
+          "want": true
+        },
+        {
+          "n": 100,
+          "want": false
+        }
+      ],
+      "execution": {
+        "fenced": false,
+        "code_chars": 237,
+        "passed": 6,
+        "of": 6,
+        "stdout": "[{\"n\": 1, \"want\": false, \"got\": false, \"ok\": true}, {\"n\": 2, \"want\": true, \"got\": true, \"ok\": true}, {\"n\": 17, \"want\": true, \"got\": true, \"ok\": true}, {\"n\": 21, \"want\": false, \"got\": false, \"ok\": true}, {\"n\": 97, \"want\": true, \"got\": true, \"ok\": true}, {\"n\": 100, \"want\": false, \"got\": false, \"ok\": true}]",
+        "stderr": "",
+        "returncode": 0,
+        "compile_or_test_error": "",
+        "results": [
+          {
+            "n": 1,
+            "want": false,
+            "got": false,
+            "ok": true
+          },
+          {
+            "n": 2,
+            "want": true,
+            "got": true,
+            "ok": true
+          },
+          {
+            "n": 17,
+            "want": true,
+            "got": true,
+            "ok": true
+          },
+          {
+            "n": 21,
+            "want": false,
+            "got": false,
+            "ok": true
+          },
+          {
+            "n": 97,
+            "want": true,
+            "got": true,
+            "ok": true
+          },
+          {
+            "n": 100,
+            "want": false,
+            "got": false,
+            "ok": true
+          }
+        ]
+      }
+    },
+    "decode_baseline": {
+      "passed": true,
+      "runs": 3,
+      "requested_runs": 3,
+      "max_tokens": 1024,
+      "decode_tok_s": {
+        "mean": 296.93,
+        "min": 290.7,
+        "max": 303.5,
+        "values": [
+          303.5,
+          290.7,
+          296.6
+        ]
+      },
+      "wall_s": {
+        "mean": 3.58,
+        "min": 3.5,
+        "max": 3.67,
+        "values": [
+          3.5,
+          3.672,
+          3.578
+        ]
+      },
+      "detail": [
+        {
+          "run": 1,
+          "nonce": "656776634b67",
+          "ok": true,
+          "error": "",
+          "wall_s": 3.5,
+          "ttft_s": 0.141,
+          "prompt_tokens": 71,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 0,
+          "finish_reason": "length",
+          "prefill_tok_s": 569.4,
+          "decode_tok_s": 303.5,
+          "server_decode_tok_s": 303.5,
+          "client_decode_tok_s": 304.55
+        },
+        {
+          "run": 2,
+          "nonce": "918ba2ced60b",
+          "ok": true,
+          "error": "",
+          "wall_s": 3.672,
+          "ttft_s": 0.157,
+          "prompt_tokens": 68,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 0,
+          "finish_reason": "length",
+          "prefill_tok_s": 572.9,
+          "decode_tok_s": 290.7,
+          "server_decode_tok_s": 290.7,
+          "client_decode_tok_s": 291.04
+        },
+        {
+          "run": 3,
+          "nonce": "024db64e81ba",
+          "ok": true,
+          "error": "",
+          "wall_s": 3.578,
+          "ttft_s": 0.141,
+          "prompt_tokens": 69,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 0,
+          "finish_reason": "length",
+          "prefill_tok_s": 592.8,
+          "decode_tok_s": 296.6,
+          "server_decode_tok_s": 296.6,
+          "client_decode_tok_s": 297.64
+        }
+      ]
+    }
+  },
+  "raw_timings": [
+    {
+      "request": "identity",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "stop",
+      "wall_s": 0.312,
+      "ttft_s": 0.265,
+      "prompt_tokens": 38,
+      "completion_tokens": 15,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 150.0,
+      "server_decode_tok_s": 340.9,
+      "client_prefill_tok_s": 143.4,
+      "client_decode_tok_s": 297.87,
+      "prefill_tok_s": 150.0,
+      "decode_tok_s": 340.9,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 38,
+        "prompt_ms": 253.4,
+        "prompt_per_token_ms": 6.668,
+        "prompt_per_second": 150.0,
+        "predicted_n": 15,
+        "predicted_ms": 44.0,
+        "predicted_per_token_ms": 2.933,
+        "predicted_per_second": 340.9,
+        "draft_n": 12,
+        "draft_n_accepted": 8
+      },
+      "usage": {
+        "prompt_tokens": 38,
+        "completion_tokens": 15,
+        "total_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 61,
+      "reasoning_chars": 0,
+      "content_preview": "I am Qwen, a large language model developed by Alibaba Group.",
+      "reasoning_preview": "",
+      "content_sha256": "25410ade00267ba8bf15c095b3080455b7e01181640a6eade5ef28a54981b753"
+    },
+    {
+      "request": "reasoning_17x23",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "stop",
+      "wall_s": 0.094,
+      "ttft_s": 0.078,
+      "prompt_tokens": 43,
+      "completion_tokens": 6,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 536.2,
+      "server_decode_tok_s": 312.5,
+      "client_prefill_tok_s": 551.28,
+      "client_decode_tok_s": 312.5,
+      "prefill_tok_s": 536.2,
+      "decode_tok_s": 312.5,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 43,
+        "prompt_ms": 80.2,
+        "prompt_per_token_ms": 1.865,
+        "prompt_per_second": 536.2,
+        "predicted_n": 6,
+        "predicted_ms": 19.2,
+        "predicted_per_token_ms": 3.2,
+        "predicted_per_second": 312.5,
+        "draft_n": 4,
+        "draft_n_accepted": 3
+      },
+      "usage": {
+        "prompt_tokens": 43,
+        "completion_tokens": 6,
+        "total_tokens": 49,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 7,
+      "reasoning_chars": 0,
+      "content_preview": "**391**",
+      "reasoning_preview": "",
+      "content_sha256": "86a253a8f7728768c1f4322e0d7be6dd2a315ac910eb5d57b3dc2855df962099"
+    },
+    {
+      "request": "strict_json",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "stop",
+      "wall_s": 0.453,
+      "ttft_s": 0.234,
+      "prompt_tokens": 88,
+      "completion_tokens": 79,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 456.2,
+      "server_decode_tok_s": 338.9,
+      "client_prefill_tok_s": 376.07,
+      "client_decode_tok_s": 356.16,
+      "prefill_tok_s": 456.2,
+      "decode_tok_s": 338.9,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 88,
+        "prompt_ms": 192.9,
+        "prompt_per_token_ms": 2.192,
+        "prompt_per_second": 456.2,
+        "predicted_n": 79,
+        "predicted_ms": 233.1,
+        "predicted_per_token_ms": 2.951,
+        "predicted_per_second": 338.9,
+        "draft_n": 62,
+        "draft_n_accepted": 45
+      },
+      "usage": {
+        "prompt_tokens": 88,
+        "completion_tokens": 79,
+        "total_tokens": 167,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 262,
+      "reasoning_chars": 0,
+      "content_preview": "[{\"city\":\"Tokyo\",\"country\":\"Japan\",\"population_millions\":13.96,\"timezone\":\"Asia/Tokyo\"},{\"city\":\"Lima\",\"country\":\"Peru\",\"population_millions\":9.75,\"timezone\":\"America/Lima\"},{\"city\":\"Cairo\",\"country\":\"Egypt\",\"population_millions\":10.1,\"timezone\":\"Africa/Cairo\"}]",
+      "reasoning_preview": "",
+      "content_sha256": "170a05d22ca45e9e7f27ddadbd0a837d928ef590a65ae72b2fdc706673d628e7"
+    },
+    {
+      "request": "is_prime",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "stop",
+      "wall_s": 0.344,
+      "ttft_s": 0.141,
+      "prompt_tokens": 59,
+      "completion_tokens": 84,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 567.3,
+      "server_decode_tok_s": 390.9,
+      "client_prefill_tok_s": 418.44,
+      "client_decode_tok_s": 408.87,
+      "prefill_tok_s": 567.3,
+      "decode_tok_s": 390.9,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 59,
+        "prompt_ms": 104.0,
+        "prompt_per_token_ms": 1.763,
+        "prompt_per_second": 567.3,
+        "predicted_n": 84,
+        "predicted_ms": 214.9,
+        "predicted_per_token_ms": 2.558,
+        "predicted_per_second": 390.9,
+        "draft_n": 60,
+        "draft_n_accepted": 53
+      },
+      "usage": {
+        "prompt_tokens": 59,
+        "completion_tokens": 84,
+        "total_tokens": 143,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 237,
+      "reasoning_chars": 0,
+      "content_preview": "def is_prime(n):\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True",
+      "reasoning_preview": "",
+      "content_sha256": "b720b87a0d172d1d5afb6409a0e8e2db0b3003721487ce9667e1537dcf666e83"
+    },
+    {
+      "request": "decode_1",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "length",
+      "wall_s": 3.5,
+      "ttft_s": 0.141,
+      "prompt_tokens": 71,
+      "completion_tokens": 1024,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 569.4,
+      "server_decode_tok_s": 303.5,
+      "client_prefill_tok_s": 503.55,
+      "client_decode_tok_s": 304.55,
+      "prefill_tok_s": 569.4,
+      "decode_tok_s": 303.5,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 71,
+        "prompt_ms": 124.7,
+        "prompt_per_token_ms": 1.756,
+        "prompt_per_second": 569.4,
+        "predicted_n": 1024,
+        "predicted_ms": 3374.4,
+        "predicted_per_token_ms": 3.295,
+        "predicted_per_second": 303.5,
+        "draft_n": 896,
+        "draft_n_accepted": 532
+      },
+      "usage": {
+        "prompt_tokens": 71,
+        "completion_tokens": 1024,
+        "total_tokens": 1095,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 4454,
+      "reasoning_chars": 0,
+      "content_preview": "# Why NVMe SSDs Deliver Massively Higher Throughput and Lower Latency Than Spinning Hard Drives\n\nThe performance gap between Non-Volatile Memory Express (NVMe) solid-state drives and traditional spinning hard disk drives (HDDs) is not the product of a single improvement. It is the result of fundamental architectural differences accumulated across every layer of the storage stack—from the physical ",
+      "reasoning_preview": "",
+      "content_sha256": "a3fd4f0eac02b274778a86d811bac0e86fc8d9327bd25b4a5a631112f26eab9f",
+      "nonce": "656776634b67"
+    },
+    {
+      "request": "decode_2",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "length",
+      "wall_s": 3.672,
+      "ttft_s": 0.157,
+      "prompt_tokens": 68,
+      "completion_tokens": 1024,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 572.9,
+      "server_decode_tok_s": 290.7,
+      "client_prefill_tok_s": 433.12,
+      "client_decode_tok_s": 291.04,
+      "prefill_tok_s": 572.9,
+      "decode_tok_s": 290.7,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 118.7,
+        "prompt_per_token_ms": 1.746,
+        "prompt_per_second": 572.9,
+        "predicted_n": 1024,
+        "predicted_ms": 3522.2,
+        "predicted_per_token_ms": 3.44,
+        "predicted_per_second": 290.7,
+        "draft_n": 939,
+        "draft_n_accepted": 513
+      },
+      "usage": {
+        "prompt_tokens": 68,
+        "completion_tokens": 1024,
+        "total_tokens": 1092,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 4625,
+      "reasoning_chars": 0,
+      "content_preview": "# Why NVMe SSDs Deliver Massively Higher Throughput and Lower Latency Than Spinning Hard Drives\n\n## Fundamental Architecture: Solid-State Electronics vs. Mechanical Rotation\n\nThe performance gap between NVMe solid-state drives (SSDs) and traditional spinning hard disk drives (HDDs) is not a matter of incremental engineering improvement. It originates in a complete architectural paradigm shift: rep",
+      "reasoning_preview": "",
+      "content_sha256": "546842502dd4f2355a1ebbc1eabc01d7673483cbfc283d3bbecd1783e3044b71",
+      "nonce": "918ba2ced60b"
+    },
+    {
+      "request": "decode_3",
+      "ok": true,
+      "http_status": 200,
+      "error": "",
+      "finish_reason": "length",
+      "wall_s": 3.578,
+      "ttft_s": 0.141,
+      "prompt_tokens": 69,
+      "completion_tokens": 1024,
+      "reasoning_tokens": 0,
+      "server_prefill_tok_s": 592.8,
+      "server_decode_tok_s": 296.6,
+      "client_prefill_tok_s": 489.36,
+      "client_decode_tok_s": 297.64,
+      "prefill_tok_s": 592.8,
+      "decode_tok_s": 296.6,
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 69,
+        "prompt_ms": 116.4,
+        "prompt_per_token_ms": 1.687,
+        "prompt_per_second": 592.8,
+        "predicted_n": 1024,
+        "predicted_ms": 3452.6,
+        "predicted_per_token_ms": 3.372,
+        "predicted_per_second": 296.6,
+        "draft_n": 887,
+        "draft_n_accepted": 520
+      },
+      "usage": {
+        "prompt_tokens": 69,
+        "completion_tokens": 1024,
+        "total_tokens": 1093,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "service_tier": "standard"
+      },
+      "content_chars": 4556,
+      "reasoning_chars": 0,
+      "content_preview": "# Why NVMe SSDs Outperform Spinning Hard Drives: A Technical Explanation\n\n## Fundamental Architecture Differences\n\nThe performance gap between NVMe solid-state drives (SSDs) and spinning hard disk drives (HDDs) is not a matter of degree—it is a matter of kind. These two storage technologies operate on entirely different physical principles, interface protocols, and data access models. Understandin",
+      "reasoning_preview": "",
+      "content_sha256": "739505fec8ef29635f977d2f0a78c41610dd9038116821602c87a034b4e821e0",
+      "nonce": "024db64e81ba"
+    }
+  ],
+  "system": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.15"
+  },
+  "notes": [
+    "Qwen4/Swift uses top-level reasoning_effort=off/low/medium/high/xhigh (no chat_template_kwargs needed).",
+    "max_tokens defaults to 1024 so reasoning output does not truncate probes.",
+    "Passing this gate does not replace the calibrated long-context sweep in scripts/run_context_sweep.py."
+  ]
+}

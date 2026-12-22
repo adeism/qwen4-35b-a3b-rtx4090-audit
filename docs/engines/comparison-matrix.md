@@ -15,7 +15,8 @@ Sources:
 - [T1 llama.cpp A/B](../engines/llama-ab.md), [T2 DFlash2 A/B](../engines/dflash-ab.md)
 - [T3 Strata re-baseline](../engines/strata-rebaseline.md),
   [T4 Strata DFlash2](../engines/strata-dflash2.md),
-  [T5 GSQ-RCO](../engines/gsq-rco.md), [T6 Basalt-RTX40](../engines/basalt-rtx40.md)
+  [T5 GSQ-RCO](../engines/gsq-rco.md), [T6 Basalt-RTX40](../engines/basalt-rtx40.md),
+  [T14 Strata 0.1.89](../engines/strata-0.1.89.md)
 - [Swift benchmark](../swift-benchmark.md), [Visual QA](../visual-qa.md)
 - [DSpine2 status (blocked)](../engines/dspine.md),
   [PolyStrata report (Phase 0–1)](../engines/polystrata.md),
@@ -55,6 +56,7 @@ confound in T1, cross-quant limits).
 | T3 | Strata engine version | q4-lite 0.1.74 | main engine 0.1.83 | IQ4_XS prefill **+11-15%**, decode **-4-16%**; Q4_K_XL prefill **-19-25%**, decode **-9-11%**; VRAM **+0.7-1.4 GB**. | [strata-rebaseline.md](strata-rebaseline.md) |
 | T4 | Strata drafter (engine 0.1.83) | MTP | DFlash2 | 128K decode **263.0 vs 218.6 (+20.3%)**, prefill 8,219 vs 7,861 (+4.6% noise), VRAM 23,381 vs 23,922 MiB; 256K decode **238.4 vs 222.1 (+7.3%)**, full-368 subset 232.0 vs 221.1 (+4.9% at noise), VRAM 23,564 vs 23,892 MiB; greedy answers byte-identical. | [strata-dflash2.md](strata-dflash2.md) |
 | T6 | Basalt engine version on same RadixArk NVFP4 pack | v0.3.3 | v0.3.12 | **120K decode 221.3 vs 193.4 (+14.4%)**, prefill 10,757.8 vs 9,394.3 (+14.5%); **233K decode 200.3 vs 167.1 (+19.9%)**, prefill 10,577.4 vs 9,607.8 (+10.1%); acceptance 59.5% vs 53.1% / 59.6% vs 56.0%; VRAM ~same (23,736 vs 23,804 MiB @120K; 23,694 both @233K); quality none 5/6, high 6/6 both. | [basalt-rtx40.md](basalt-rtx40.md) |
+| T14 | Strata engine 0.1.83 -> 0.1.89 and DFlash2 vs MTP on 0.1.89 (n=3/cell/arm) | historical 0.1.83 rows / MTP | 0.1.89 rows / DFlash2 | Prefill +5.4-10.5% vs 0.1.83 comparable MTP rows. On 0.1.89: IQ4_XS 128K DFlash2 8,795.5/257.0 vs MTP 8,635.6/232.1 (+10.7% decode), 256K 7,900.0/230.0 vs 7,704.2/219.8 (+4.7%, noise); Q4_K_XL 128K DFlash2 6,529.7/208.3 vs MTP 5,904.9/169.6 (+22.8% decode), 256K +9.7%; GSQ-RCO-Q4_K_S parity (128K 8,284.7/240.8 vs 8,058.5/241.4; 256K 7,312.4/222.4 vs 7,383.8/215.5) with -0.3 GiB DFlash2 VRAM. Swift IQ3_S+MTP eval all pass, decode gate 296.9 vs 328.5 on 0.1.83 (-9.6%); sweep 7/7 OK, prefill +3.7-10.9% at 64K-256K, filled decode lower, VRAM peak 20,295 MiB. | [strata-0.1.89.md](strata-0.1.89.md) |
 
 ### 2.2 Cross-engine indicative matrix (not a single-variable A/B)
 
@@ -68,16 +70,34 @@ confound in T1, cross-quant limits).
 
 **Context and noise rules:** differences below **5%** are noise; T1/T2 are
 single-sample 368-token cells; T4 is 2 passes × 3 runs per cell/arm; T6 is 3
-runs per cell/version. Cross-engine rows differ in quant (GGUF vs Strata pack
-vs RadixArk NVFP4), KV/spec settings and prompts, so treat them as indicative,
-not controlled A/B.
+runs per cell/version; T14 is 3 runs per cell/arm on engine 0.1.89 and compares
+0.1.89 arms directly plus directional historical 0.1.83 baselines. Cross-engine
+rows differ in quant (GGUF vs Strata pack vs RadixArk NVFP4), KV/spec settings
+and prompts, so treat them as indicative, not controlled A/B.
+
+### 2.2b Strata 0.1.89 update (T14, 2026-12-22; 3 runs/cell/arm)
+
+| Quant | Cell | DFlash2 prefill / decode | MTP prefill / decode | DFlash2 vs MTP | Post-run VRAM D/M MiB |
+|---|---|---:|---:|---|---:|
+| `UD-IQ4_XS` | 128K | **8,795.5 / 257.0** | 8,635.6 / 232.1 | +1.9% / **+10.7%** | 22,949 / 23,469 |
+| `UD-IQ4_XS` | 256K | **7,900.0 / 230.0** | 7,704.2 / 219.8 | +2.5% / +4.7% (noise) | 23,152 / 23,671 |
+| `UD-Q4_K_XL` | 128K | **6,529.7 / 208.3** | 5,904.9 / 169.6 | +10.6% / **+22.8%** | 23,606 / 23,651 |
+| `UD-Q4_K_XL` | 256K | **5,885.8 / 188.5** | 5,580.5 / 171.8 | +5.5% / **+9.7%** | 23,556 / 23,494 |
+| `GSQ-RCO-Q4_K_S` | 128K | 8,284.7 / 240.8 | 8,058.5 / 241.4 | +2.8% / -0.2% (noise) | 22,471 / 22,779 |
+| `GSQ-RCO-Q4_K_S` | 256K | 7,312.4 / 222.4 | 7,383.8 / 215.5 | -1.0% / +3.2% (noise) | 22,693 / 23,007 |
+
+Swift IQ3_S + MTP engine 0.1.89: correctness gate all pass (decode mean 296.93
+vs 328.5 on 0.1.83); context sweep 7/7 OK + 3-depth needles PASS; warm append
+TTFT 0.50-3.52 s; VRAM peak 20,295 / 3,844 MiB free. See
+[strata-0.1.89.md](strata-0.1.89.md).
 
 ### 2.3 Engine-native strengths and build tax vs gain
 
 | Engine / stack | Native strengths (measured evidence) | Build tax / verdict |
 |---|---|---|
 | **`llama.cpp` b13029 (Unsloth)** | Best first-token/prefill on codebases (64K/96K/128K IQ4_XS: 7,538 / 7,387 / 7,101 tok/s prefill; 202.5 / 136.6 / 126.1 decode); daily 128K IQ4_XS MTP; full control; fastest 32K MTP decode 286.8 tok/s. | **Zero build tax** with prebuilt Unsloth b13029; **recommended default for llama.cpp**, not b13400. Requires CUDA 13 runtime on PATH. |
-| **`Strata` 0.1.83** | Best decode at long context for base IQ4_XS + DFlash2: 263.0 tok/s @128K, 238.4 @256K; Swift IQ3_S + MTP is daily multi-agent stack (262,144 default, prefill 5,620-6,263 @350K/450K, vision on, 90.3% cache hit, 6/6 six-problem, 1,399 reasoning tokens); GSQ-RCO-Q4_K_S all experts resident 7,455 / 242.7 @120K, 6,872 / 222.2 @233K, better upstream KLD 0.021; Q3_K_XXS only 16.7 GB VRAM but weaker quality. | **Low setup tax** via official terminal/`setup.py`; no source patch; GSQ-RCO install needed pip-stamp workaround; **recommended Strata/Swift stack**. |
+| **`Strata` 0.1.83 (historical T3-T5)** | Best decode at long context for base IQ4_XS + DFlash2: 263.0 tok/s @128K, 238.4 @256K; Swift IQ3_S + MTP is daily multi-agent stack (262,144 default, prefill 5,620-6,263 @350K/450K, vision on, 90.3% cache hit, 6/6 six-problem, 1,399 reasoning tokens); GSQ-RCO-Q4_K_S all experts resident 7,455 / 242.7 @120K, 6,872 / 222.2 @233K, better upstream KLD 0.021; Q3_K_XXS only 16.7 GB VRAM but weaker quality. | **Low setup tax** via official terminal/`setup.py`; no source patch; GSQ-RCO install needed pip-stamp workaround; **recommended Strata/Swift stack**. |
+| **`Strata` 0.2.37 / engine 0.1.89 (T14, 2026-12-22)** | Matrix prefill **+5.4-10.5%** vs 0.1.83; IQ4_XS 128K DFlash2 **8,795.5 / 257.0**, Q4_K_XL 128K DFlash2 **6,529.7 / 208.3** (+22.8% decode vs MTP), GSQ-Q4_K_S 128K 8,284.7 / 240.8; Swift IQ3_S eval all pass, sweep 7/7 OK + native `/tokenize`, prefill +3.7-10.9% at 64K-256K, warm TTFT 0.50-3.52 s, but filled decode lower than 0.1.83 and VRAM peak 20,295 MiB / 3,844 free. | Official `strata update --feed v0.2.37` (default feed was stale); engine 0.1.83 retained for rollback. Prefill-first upgrade; re-check Swift decode preference and greedy parity before changing decode-sensitive defaults. |
 | **`Basalt-RTX40` v0.3.12** | Highest prefill measured: **10,758 / 10,577 tok/s @120K/233K** and decode **221.3 / 200.3 tok/s** on the RadixArk NVFP4 pack; +14.4%/+19.9% vs v0.3.3; MTP active; vision flag present. | **Zero compile tax** using prebuilt vendor v0.3.12 (v0.3.3 older binaries remain on disk; keep v0.3.12 for parity); separate engine on `:18098`, single slot, NFVP4 pack differs from GGUF; **use for prefill-heavy/experimental Basalt work, not as primary**. |
 
 ---
@@ -113,7 +133,26 @@ Pending)` until the live sweep is recorded.
 | 256K/262K | T5 GSQ-RCO-Q4_K_S | Strata 0.1.83 GSQ-RCO-Q4_K_S | ~233K | 6,872 tok/s | 222.2 | N/A | ~22.8 GB used | needle 4/4 at 120K and 233K (4-fact) |
 | 256K/262K | T6 Basalt v0.3.12 | Basalt-RTX40 v0.3.12 NVFP4 pack | 233,823-233,825 | 10,577.4 tok/s | 200.3 | N/A | 23,694 MiB post-run | not measured |
 
-### Calibrated sweep rows (`scripts/run_context_sweep.py`, live 2026-12-20)
+### Calibrated sweep rows (`scripts/run_context_sweep.py`, engine 0.1.89 live 2026-12-22, T14)
+
+Swift IQ3_S + MTP on engine **0.1.89** (`results/qwen4-2026-12/strata-0.1.89/strata-swift/context-sweep/context-sweep-20261222-081042.json`). All 7 tiers calibrated via native `tokenize_endpoint` on attempt 1; 7/7 OK; 3-depth needles all PASS. VRAM peak **20,295 MiB / 3,844 MiB free**; raw markdown beside the JSON.
+
+| Context Tier | Target Fill | Actual Prompt Tokens | Cold Prefill tok/s & TTFT | Filled-Context Decode tok/s | Warm Prefix + 1K Append | VRAM Peak / Free MiB | Needle |
+|---|---|---:|---|---:|---|---|---|
+| 4K | 50.68% (capped) | 2,076 | 4,967.7 / 0.44 s | 287.1 | 0.50 s TTFT / 400.2 tok/s | 20,263 / 3,876 | all PASS |
+| 16K | 88.10% (capped) | 14,435 | 8,595.3 / 1.72 s | 273.6 | 1.86 s TTFT / 373.7 tok/s | 20,266 / 3,873 | all PASS |
+| 32K | 92.02% | 30,154 | 8,597.7 / 3.52 s | 265.8 | 1.75 s TTFT / 380.1 tok/s | 20,267 / 3,872 | all PASS |
+| 64K | 91.65% | 60,064 | 8,847.4 / 6.83 s | 296.7 | 1.78 s TTFT / 368.2 tok/s | 20,267 / 3,872 | all PASS |
+| 128K | 91.56% | 120,005 | 8,579.4 / 14.06 s | 248.7 | 1.67 s TTFT / 284.5 tok/s | 20,295 / 3,844 | all PASS |
+| 192K | 91.52% | 179,940 | 8,316.8 / 21.77 s | 259.4 | 3.52 s TTFT / 337.3 tok/s | 20,276 / 3,863 | all PASS |
+| 256K/262K | 91.38% | 239,551 | 7,700.6 / 31.25 s | 237.0 | 3.25 s TTFT / 316.4 tok/s | 20,276 / 3,863 | all PASS |
+
+Compared with the 0.1.83 sweep below: prefill +1.9% / +3.8% / +284% / +3.7% /
++7.4% / +10.9% / +7.9% (the 32K outlier is gone); filled decode is lower at
+every tier (-4.7% to -17.0%); warm append TTFT drops from 13.73/17.20 s at
+4K/256K to 0.50/3.25 s; peak VRAM +2,100 MiB.
+
+### Calibrated sweep rows (`scripts/run_context_sweep.py`, live 2026-12-20, engine 0.1.83)
 
 Live Qwen4 Swift MTP sweep (`Strata` 0.1.83, model `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`, port 18099, 262,144 configured context, reasoning_effort off, temp 0.7/top_p 0.9/top_k 0; engine `/tokenize` unavailable so usage_fallback with 2 calibration attempts per tier). Raw: `results/qwen4-2026-12/strata-swift/context-sweep/context-sweep-20261220-015134.json`. A prior 2026-12-20 failed-calibration run is retained at `context-sweep-20261220-014855.json` (fallback bug: fixed by unique per-attempt nonce and persistent correction; do not use its metrics).
 
@@ -157,8 +196,8 @@ python scripts/run_context_sweep.py --engine strata-swift `
 | **Strata DFlash2 vs MTP at 128K/256K** | T4: 128K DFlash2 +20.3% decode, prefill noise, lower VRAM; 256K +7.3% all runs but full-368 subset +4.9% noise; greedy identical. | Measured; DFlash2 pick for 128K, at least on par at 256K; not tested with Q4_KXL/GSQ-RCO/vision. |
 | **GSQ-RCO VRAM/quality trade-off** | Q4_K_S all 10,240 experts resident 22.8 GB: 120K 7,455/242.7, 233K 6,872/222.2; Q3_K_XXS 16.7 GB, prefill 4.1-4.7k, decode 248-292, quality off 0/6, high 5/6, xhigh 6/6. | Measured; Q4_K_S quality alternative, Q3_K_XXS needs quality validation. |
 | **Basalt VRAM/prefill** | RadixArk NVFP4 pack 42.3 GiB; T6 v0.3.12 120K 221.3 decode / 10,758 prefill, VRAM ~23.7 GiB; old mixed-method 241/186 figures are not direct A/B. | Measured; keep v0.3.12 binary, stop Strata first; old v0.3.3 binary separate. |
-| **Standardized 90-95% calibrated sweep across engines** | Only Swift live sweep run here (see §3); llama.cpp/Basalt standardized rows not run. | `TBD (Calibrated Sweep Pending)` for llama.cpp/Basalt; run `scripts/run_context_sweep.py` on each engine. |
-| **T7-T12 backlog** | `ngram-mod`+MTP, KV fp8/k8v4, MTP head variants, reasoning A/B, concurrency, 512K feasibility. | `TBD (Pending Run)` — see [additional-testing.md](../additional-testing.md). |
+| **Standardized 90-95% calibrated sweep across engines** | Swift live sweep run on engine 0.1.83 (2026-12-20) and 0.1.89 (2026-12-22); llama.cpp/Basalt standardized rows not run. | `TBD (Calibrated Sweep Pending)` for llama.cpp/Basalt; run `scripts/run_context_sweep.py` on each engine. |
+| **T7-T12 backlog / T14 (Strata 0.2.37 / engine 0.1.89)** | T14 measured 2026-12-22: matrix DFlash2 vs MTP on IQ4_XS/Q4_K_XL/GSQ-RCO and Swift eval+sweep. **T7-T12 remain open**, plus T8/T9/T11 repeats on 0.1.89 and greedy parity re-check; Basalt v0.3.16 and llama.cpp b13586 untested. | `TBD (Pending Run)` — see [additional-testing.md](../additional-testing.md) and [strata-0.1.89.md](strata-0.1.89.md). |
 | **DSpine2 / PolyStrata** | **DSpine2 (blocked, not measured):** no support in the three engines; only path is SGLang 1.0.0 + `sglang-dspine` (not installed); official target ~44–56 GiB vs 24 GB; local probe `ready_for_benchmark=false` ([dspine.md](dspine.md)). **PolyStrata (Phase 1 measured, not promoted):** `strata-poly` 0.1.66 loaded `UD-IQ4_XS`/`UD-Q4_K_XL`/custom-`--custom-gguf` `GSQ-RCO-Q4_K_S` and completed 22 arms × 3 runs = 66 runs (MTP, DFlash2, `--no-draft`; 32K–256K). 128K IQ4_XS MTP 4,810/181.3, DFlash2 5,116/195.8 vs Strata 0.1.83 T4 7,861/218.6 and 8,219/263.0; 256K IQ4_XS MTP 4,819/169.7, DFlash2 5,033/170.0; GSQ-Q4_K_S 128K MTP 5,443/175.6, DFlash2 5,617/184.4, 256K MTP 5,035/151.5, DFlash2 5,359/170.7 vs T5 Strata 7,455/242.7 @120K and 6,872/222.2 @233K. Phase 2 quality not run; default thinking high caveat; DFlash2 engine label Q4_0. Raw `results/polystrata-2026-12/`; report [polystrata.md](polystrata.md). | DSpine2 blocked; PolyStrata Phase 1 done (22 arms), Phase 2–3 pending — not promoted. |
 
 ---

@@ -1,0 +1,15 @@
+{
+  "label": "t14-q4kxl-dflash2-256k-run2",
+  "engine": "strata 0.2.37 engine 0.1.89 q4kxl dflash2",
+  "prompt_tokens": 233814,
+  "completion_tokens": 368,
+  "t_first_token_s": 38.919,
+  "t_first_content_s": 39.617,
+  "total_s": 41.027,
+  "prefill_tok_s": 6007.7,
+  "decode_tok_s": 174.1,
+  "reasoning_chars": 533,
+  "answer_chars": 1191,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory problem before it is a compute problem. A prompt of thirty thousand tokens does not merely take a long time to process; it reserves a KV cache that can dwarf the weights themselves, and on a single device there is nowhere else for that state to live. The first decision is therefore how much of the card you are willing to surrender t"
+}

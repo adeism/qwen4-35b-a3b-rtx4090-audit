@@ -1,0 +1,15 @@
+{
+  "label": "t14-gsq4ks-mtp-256k-run2",
+  "engine": "strata 0.2.37 engine 0.1.89 gsq4ks mtp",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "t_first_token_s": 32.078,
+  "t_first_content_s": 32.078,
+  "total_s": 33.698,
+  "prefill_tok_s": 7289.0,
+  "decode_tok_s": 226.6,
+  "reasoning_chars": 0,
+  "answer_chars": 2084,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When you're working with a single graphics processing unit, every resource becomes a bottleneck waiting to be exploited or a constraint waiting to be respected. The fundamental tension lies in the fact that long prompts consume enormous amounts of VRAM for key"
+}

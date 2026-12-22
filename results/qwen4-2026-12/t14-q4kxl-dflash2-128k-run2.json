@@ -1,0 +1,15 @@
+{
+  "label": "t14-q4kxl-dflash2-128k-run2",
+  "engine": "strata 0.2.37 engine 0.1.89 q4kxl dflash2",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 18.184,
+  "t_first_content_s": 18.536,
+  "total_s": 19.923,
+  "prefill_tok_s": 6595.2,
+  "decode_tok_s": 211.1,
+  "reasoning_chars": 346,
+  "answer_chars": 1466,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in managing the tension between two very different kinds of work. Prefill is compute-bound: you push thousands of tokens through the network in parallel and produce a large key-value cache in one burst. Decode is memory-bound: you generate one token at a time, and each step re-reads the weights plus the entire accumulated cache. When yo"
+}

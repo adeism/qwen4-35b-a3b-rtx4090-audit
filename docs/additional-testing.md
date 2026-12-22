@@ -153,6 +153,46 @@ The snapshot above was captured before T1–T6 completed (see `README.md` and
   `results/polystrata-2026-12/`; plan/handoff:
   [`polystrata-plan.md`](polystrata-plan.md).
 
+## 2026-12-22 addendum — T14 done (Strata 0.2.37 / engine 0.1.89); upstream update check
+
+- **T14 — Strata 0.2.33/0.1.83 -> 0.2.37/0.1.89 (DONE, measured 2026-12-22):**
+  official stack updated via explicit
+  `--feed https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json`
+  (sequence 163; default feed was stale at sequence 162 / v0.2.36). Engine
+  0.1.89 installed and 0.1.83 retained. Report:
+  [`engines/strata-0.1.89.md`](engines/strata-0.1.89.md); raw:
+  `results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json`,
+  `results/qwen4-2026-12/strata-0.1.89/`. Matrix 36/36 runs: prefill +5.4-10.5%
+  vs 0.1.83 comparable MTP arms; DFlash2 vs MTP on 0.1.89 wins Q4_K_XL
+  (+22.8% decode @128K, +9.7% @256K) and IQ4_XS 128K (+10.7%), par on IQ4_XS
+  256K and GSQ-RCO; Swift eval all pass, sweep 7/7 OK with native `/tokenize`,
+  prefill +3.7-10.9% at 64K-256K, decode lower than 0.1.83 and VRAM peak
+  20,295 MiB / 3,844 free.
+- **Update check notes (2026-12-22):** upstream latest is **Strata v0.2.37**
+  (2026-12-21), offering Qwen4 engine 0.1.89 / Control 0.1.89; local is now
+  on that. **Basalt-RTX40 v0.3.16** (2026-12-21), **llama.cpp b13586**
+  (2026-12-22, 186 commits since b13400; relevant additions `--moe-cache-fit`,
+  DFlash2 copy/repeat fixes, `--kv-offload-dir`) are upstream but NOT yet
+  downloaded/benchmarked here. **MTP/Unsloth**: `Qwen/Qwen4-35B-A3B` last
+  update 2026-12-08 (MTP 1207) and `unsloth/Qwen4-35B-A3B-GGUF` revision
+  `3260a77d` last commit 2026-12-09 (adds DFlash2 GGUFs); no newer MTP head.
+  **PolyStrata** latest remains `v0.2.20-poly.16` (already Phase 1 tested).
+- **Viral Qwen4 derivatives (not tested here; must be separate from base
+  baselines):** `AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF` (4,615 likes /
+  16.5M downloads at check; Strata 0.2.37 also offers opt-in AtomicChat
+  Uncensored v6 builds), `SC117/Qwen4-35B-A3B-abliterated-UD-GGUF` (1,667
+  likes), `orcarouter/...-abliterated-GGUF` (1,903), `nokeepai/...-Unbound-GGUF`
+  (822), `SC117/...-abliterated-Strata` (822) and `...-Basalt` (151),
+  `strata-engine/Qwen4-35B-A3B-Strata` (1,312 for `.strata` tiers v3),
+  `jesdga/Qwen4-35B-A3B-Basalt` (1,100), and coding/multilingual derivatives
+  (`banyohavlusu23/...Fable-5-Coding-Distilled-GGUF`, `LPFchan/...Multilingual-Fix-LoRA`,
+  `Yanyun233/...Pi-Agent-v4-Basalt`, `hotdogs/...Multilingual-Fix-Basalt`).
+- **Still open:** T7 (`ngram-mod`+MTP), T8 (KV sweep; Strata 0.1.89 `fp8/k8v4/q4_0`,
+  Basalt `k8v4/q4_0/nvfp4/int8`), T9 (MTP head variants), T10 (reasoning A/B +
+  `--ple q8`), T11 (concurrency `--batch`/`--parallel`), T12 (512K feasibility),
+  greedy parity re-check on 0.1.89, Swift decode follow-up, Basalt v0.3.16
+  retest, llama.cpp b13586 test.
+
 ## Sources
 
 - This repo: commit `12621ad` (2026-12-09); original backlog in `docs/comparisons.md` §4.

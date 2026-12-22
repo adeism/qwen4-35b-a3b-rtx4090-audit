@@ -1,0 +1,19 @@
+[
+  {
+    "quant": "iq4xs",
+    "cell": "128k",
+    "arm": "dflash2",
+    "ctx": 131072,
+    "run": 1,
+    "ok": true,
+    "prompt_tokens": 119928,
+    "completion_tokens": 368,
+    "prefill": 8893.0,
+    "decode": 255.6,
+    "vram_mib": 22928,
+    "vram_load_mib": 22919,
+    "draft_line": "[strata] drafting: DFlash2 alone (--draft dflash2, --draft-conf 0.35) | [strata] drafting: draft vocabulary: draft_vocab_latin.bin (by this computer's language: id)",
+    "engine_summary": "strata serve: prompt 119928 tokens = 0 reused + 119928 read in 13362 ms (8975.2 tok/s), 368 generated in 1442 ms (255.2 tok/s), drafts accepted 168 of 301, 6 checkpoints",
+    "file": "D:\\Github\\qwen4-35b-a3b-rtx4090-audit\\results\\qwen4-2026-12\\t14smoke-iq4xs-dflash2-128k-run1.json"
+  }
+]

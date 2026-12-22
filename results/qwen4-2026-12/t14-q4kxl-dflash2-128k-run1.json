@@ -1,0 +1,15 @@
+{
+  "label": "t14-q4kxl-dflash2-128k-run1",
+  "engine": "strata 0.2.37 engine 0.1.89 q4kxl dflash2",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 19.787,
+  "t_first_content_s": 20.622,
+  "total_s": 21.448,
+  "prefill_tok_s": 6060.9,
+  "decode_tok_s": 221.0,
+  "reasoning_chars": 850,
+  "answer_chars": 872,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. The binding constraint is rarely compute; it is the KV cache, whose footprint grows linearly with sequence length and batch size simultaneously. A single 128k-token request can consume more cache than an entire batch of short requests, so a scheduler that treats all requests as equivalent un"
+}

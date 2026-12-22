@@ -1,0 +1,169 @@
+{
+  "checked_on": "2026-12-22",
+  "generated_utc": "2026-12-22T00:39:31Z",
+  "local_before": {
+    "version_line": "strata 0.2.33 (build 0.1.83; python ... terminal\\0.1.83\\python\\python.exe)",
+    "terminal_bundle": "0.1.83",
+    "qwen4_engine_in_use": "0.1.83",
+    "qwen4_engines_installed": [
+      "0.1.74",
+      "0.1.83"
+    ],
+    "default_feed_check": {
+      "feed_sequence": 162,
+      "source": "https://github.com/Niko1221/Strata/releases/download/v0.2.36/strata-feed.json",
+      "offered_qwen4_engine": "0.1.84",
+      "offered_control": "0.1.87",
+      "note": "default feed was stale at check time; v0.2.37 explicit feed was required"
+    },
+    "explicit_v0237_feed_check": {
+      "feed": "https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json",
+      "sequence": 163,
+      "channel": "stable",
+      "offered_qwen4_engine": "0.1.89",
+      "offered_control": "0.1.89",
+      "app_latest": "0.2.37",
+      "download_display": "562 MB (strata output)"
+    }
+  },
+  "update_applied": {
+    "command": "strata update --feed https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json --yes",
+    "pass_1": "Qwen4-35B-A3B engine 0.1.83 -> 0.1.89; Control 0.1.83 -> 0.1.89; exit 0",
+    "pass_2": "Qwen4 engine, NemoChonk engine 0.1.88 and Control 0.1.89 up to date; exit 0",
+    "logs": [
+      "logs/strata-update-20261222-check1.txt",
+      "logs/strata-update-20261222-pass1.txt",
+      "logs/strata-update-20261222-pass2.txt",
+      "logs/strata-update-20261222-before-engines.txt",
+      "logs/strata-update-20261222-after-engines.txt"
+    ],
+    "backup": "logs/configs/backup-strata-0.2.33-20261222/ (21 files)"
+  },
+  "local_after": {
+    "version_line": "strata 0.2.37 (build 0.1.89; python ... components\\control\\0.1.89\\python\\python.exe)",
+    "terminal_app": "0.2.37",
+    "control": "0.1.89",
+    "qwen4_engine_in_use": "0.1.89",
+    "qwen4_engine_build": {
+      "version": "0.1.89",
+      "commit": "eeafb7efee3c",
+      "cuda": "13.0",
+      "archs": [
+        75,
+        86,
+        89,
+        120
+      ],
+      "source": "components/shapes/q4_lite/engine/0.1.89-windows-x86_64-cuda-cuda13/BUILD.json"
+    },
+    "qwen4_engines_installed": [
+      "0.1.83",
+      "0.1.89"
+    ],
+    "engine_0_1_83_retained": true,
+    "control_folder": "C:\\Users\\MSI\\AppData\\Local\\Strata\\components\\control\\0.1.89",
+    "terminal_junction": "terminal\\current still points at 0.1.83; new strata.cmd delegates to components\\control\\0.1.89"
+  },
+  "upstream_checked": {
+    "strata_latest": {
+      "tag_name": "v0.2.37",
+      "published_at": "2026-12-21T18:16:16Z",
+      "qwen4_engine": "0.1.89",
+      "control": "0.1.89",
+      "notes": "landmark Qwen4 performance/long-context/concurrency/stability release; 340 PRs; RTX 4090 Linux Compact-v3 claims are upstream claims, not local measurements"
+    },
+    "basalt_rtx40_latest": {
+      "tag_name": "Basalt-RTX40-v0.3.16",
+      "published_at": "2026-12-21T20:52:32Z",
+      "assets_checked": {
+        "basalt-rtx40-v0.3.16-windows-x64.zip": {
+          "size": 98203762,
+          "sha256": "5f2640437fa4df1732ec573e7e19d4d9dcbf6bb5786ceab53ad2f5ec67716605"
+        }
+      },
+      "local": [
+        "v0.3.3",
+        "v0.3.12"
+      ],
+      "tested_locally": false
+    },
+    "llama_cpp_latest": {
+      "tag_name": "b13586",
+      "published_at": "2026-12-22T00:05:45Z",
+      "commits_since_b13400": 186,
+      "relevant_changes": [
+        "--moe-cache-fit / --fit off and server mmproj VRAM allocation (#34318, #35356)",
+        "MoE cache warmup (#35301)",
+        "moe-cache in-graph lookup after experts pinned (#34577)",
+        "DFlash2 redundant copies/repeats removed (#35371) and draft device buffer check (#35226)",
+        "--kv-offload-dir mapped-file K/V for sparse attention layers (#34174)",
+        "qwen4exp reject PLE metadata with overlapping head ranges (#34916)"
+      ],
+      "local": [
+        "b13029 (Unsloth)",
+        "b13400"
+      ],
+      "tested_locally": false
+    },
+    "qwen4_mtp_unsloth": {
+      "official_repo_last_modified": "2026-12-08T06:25:25Z",
+      "official_last_commit": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+      "official_last_title": "Update MTP weights (1207)",
+      "unsloth_repo_last_modified": "2026-12-09T11:43:14Z",
+      "unsloth_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "unsloth_last_title": "Add DFlash2 drafter GGUFs (Q8_0, Q4_K_M) under MTP/",
+      "newer_mtp_files": false,
+      "mtp_folder_files": [
+        "DFLASH_LICENSE",
+        "DFLASH_NOTICE",
+        "README.md",
+        "dflash-Qwen4-35B-A3B-Q4_K_M.gguf",
+        "dflash-Qwen4-35B-A3B-Q8_0.gguf",
+        "graft_mtp.py",
+        "mtp-Qwen4-35B-A3B-BF16.gguf",
+        "mtp-Qwen4-35B-A3B-Q4_K.gguf",
+        "mtp-Qwen4-35B-A3B-Q5_K.gguf",
+        "mtp-Qwen4-35B-A3B-Q6_K.gguf",
+        "mtp-Qwen4-35B-A3B-Q8_0.gguf"
+      ]
+    },
+    "polystrata_latest": {
+      "tag_name": "v0.2.20-poly.16",
+      "published_at": "2026-12-17T15:43:51Z",
+      "note": "same release already covered by PolyStrata Phase 0-1; no newer release"
+    },
+    "viral_qwen4_variants_observed": [
+      "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF (4615 likes, 16469910 downloads at check; modified 2026-12-21)",
+      "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (2616 likes; source of T5)",
+      "orcarouter/Qwen4-35B-A3B-abliterated-GGUF (1903 likes)",
+      "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF (1667 likes)",
+      "strata-engine/Qwen4-35B-A3B-Strata (1312 likes; .strata v3 tiers)",
+      "jesdga/Qwen4-35B-A3B-Basalt (1100 likes)",
+      "SC117/Qwen4-35B-A3B-abliterated-Strata (822 likes) and ...-Basalt (151 likes)",
+      "nokeepai/Qwen4-35B-A3B-Unbound-GGUF (822 likes)",
+      "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF (627 likes)",
+      "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA (729 likes)",
+      "Yanyun233/Qwen4-35B-A3B-Pi-Agent-v4-Basalt and hotdogs/...Multilingual-Fix-Basalt (new 2026-12-21)"
+    ]
+  },
+  "benchmark_status": {
+    "t14_rerun_on_engine_0_1_89": true,
+    "t14_report": "docs/engines/strata-0.1.89.md",
+    "t14_raw": "results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json",
+    "basalt_v0_3_16_tested": false,
+    "llama_b13586_tested": false,
+    "note": "NemoChonk :18096 was stopped with user approval before testing and left stopped; GPU idle 889-1221 MiB."
+  },
+  "evidence_commands": [
+    "strata --version",
+    "strata components engines",
+    "strata update --check",
+    "strata update --check --feed https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json",
+    "strata update --feed https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json --yes (twice)",
+    "GET https://api.github.com/repos/Niko1221/Strata/releases/latest",
+    "GET https://api.github.com/repos/FahadAlAlawi/Basalt-RTX40/releases/tags/Basalt-RTX40-v0.3.16",
+    "GET https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13586",
+    "GET https://huggingface.co/api/models/unsloth/Qwen4-35B-A3B-GGUF/commits/main",
+    "GET https://huggingface.co/api/models/unsloth/Qwen4-35B-A3B-GGUF/tree/main/MTP"
+  ]
+}

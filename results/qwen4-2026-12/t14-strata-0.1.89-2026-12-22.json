@@ -1,0 +1,765 @@
+{
+  "schema": "qwen4-t14-strata-0.1.89-2026-12-22",
+  "test": "T14 - Strata 0.2.37 / Qwen4 engine 0.1.89 re-baseline",
+  "measured_on": "2026-12-22",
+  "machine_state": "RTX 4090 24 GB, display on RTX 4090, DDR5-4000 (AGENTS.md 2026-12-19 state); idle VRAM observed 889-1221 MiB",
+  "engine": {
+    "before": {
+      "terminal": "0.2.33",
+      "control": "0.1.83",
+      "qwen4_engine": "0.1.83"
+    },
+    "after": {
+      "terminal": "0.2.37",
+      "control": "0.1.89",
+      "qwen4_engine": "0.1.89",
+      "engine_build_commit": "eeafb7efee3c"
+    },
+    "engine_0_1_83_still_installed": true,
+    "update_feed": "https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json (sequence 163); default feed still showed sequence 162 / v0.2.36 at check time"
+  },
+  "protocol": {
+    "matrix": "T14: 3 quants x 2 cells (128K=131072 ctx, ~119.9K tokens; 256K=262144 ctx, ~233.8K tokens) x 2 arms (DFlash2, MTP) x 3 runs = 36 runs",
+    "sampling": "temperature 0.0 in bench-strata.py default (no sampling block), max_tokens 368, unique 12-hex nonce, cache_prompt defeated (engine log 0 reused)",
+    "noise_rule": "differences below 5% are noise",
+    "vision": "on (mmproj-BF16 via strata-vision.exe 0.1.89)",
+    "kv": "int8, --kv-resident 65536 for all three quants at both 128K and 256K"
+  },
+  "matrix_cells": {
+    "gsq4ks|128k|dflash2": {
+      "n": 3,
+      "prefill_mean": 8284.7,
+      "prefill_min": 8134.7,
+      "prefill_max": 8477.8,
+      "decode_mean": 240.8,
+      "decode_min": 236.4,
+      "decode_max": 246.6,
+      "vram_post_mean_mib": 22471.0,
+      "vram_post_min_mib": 22468,
+      "vram_post_max_mib": 22473,
+      "vram_load_mean_mib": 22454,
+      "vram_load_min_mib": 22454,
+      "vram_load_max_mib": 22454,
+      "prompt_tokens": [
+        119928,
+        119929
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 499,
+      "drafts_offered": 912,
+      "acceptance_pct": 54.7
+    },
+    "gsq4ks|128k|mtp": {
+      "n": 3,
+      "prefill_mean": 8058.5,
+      "prefill_min": 8029.5,
+      "prefill_max": 8094.4,
+      "decode_mean": 241.4,
+      "decode_min": 239.0,
+      "decode_max": 242.7,
+      "vram_post_mean_mib": 22779.0,
+      "vram_post_min_mib": 22776,
+      "vram_post_max_mib": 22783,
+      "vram_load_mean_mib": 22759,
+      "vram_load_min_mib": 22759,
+      "vram_load_max_mib": 22759,
+      "prompt_tokens": [
+        119927,
+        119928,
+        119929
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 506,
+      "drafts_offered": 821,
+      "acceptance_pct": 61.6,
+      "vs_0_1_83_baseline": {
+        "source": "T5 (2026-12-17, engine 0.1.83)",
+        "prefill_base": 7454.8,
+        "decode_base": 242.7,
+        "prefill_delta_pct": 8.1,
+        "decode_delta_pct": -0.5
+      }
+    },
+    "gsq4ks|256k|dflash2": {
+      "n": 3,
+      "prefill_mean": 7312.4,
+      "prefill_min": 7153.6,
+      "prefill_max": 7401.7,
+      "decode_mean": 222.4,
+      "decode_min": 218.7,
+      "decode_max": 224.6,
+      "vram_post_mean_mib": 22693.0,
+      "vram_post_min_mib": 22666,
+      "vram_post_max_mib": 22708,
+      "vram_load_mean_mib": 22651,
+      "vram_load_min_mib": 22651,
+      "vram_load_max_mib": 22651,
+      "prompt_tokens": [
+        233815,
+        233816,
+        233818
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 503,
+      "drafts_offered": 900,
+      "acceptance_pct": 55.9
+    },
+    "gsq4ks|256k|mtp": {
+      "n": 3,
+      "prefill_mean": 7383.8,
+      "prefill_min": 7289.0,
+      "prefill_max": 7490.4,
+      "decode_mean": 215.5,
+      "decode_min": 191.7,
+      "decode_max": 228.2,
+      "vram_post_mean_mib": 23007.0,
+      "vram_post_min_mib": 23003,
+      "vram_post_max_mib": 23014,
+      "vram_load_mean_mib": 22992,
+      "vram_load_min_mib": 22992,
+      "vram_load_max_mib": 22992,
+      "prompt_tokens": [
+        233816,
+        233818
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 504,
+      "drafts_offered": 816,
+      "acceptance_pct": 61.8,
+      "vs_0_1_83_baseline": {
+        "source": "T5 (2026-12-17, engine 0.1.83)",
+        "prefill_base": 6871.9,
+        "decode_base": 222.2,
+        "prefill_delta_pct": 7.4,
+        "decode_delta_pct": -3.0
+      }
+    },
+    "iq4xs|128k|dflash2": {
+      "n": 3,
+      "prefill_mean": 8795.5,
+      "prefill_min": 8691.3,
+      "prefill_max": 8982.7,
+      "decode_mean": 257.0,
+      "decode_min": 251.4,
+      "decode_max": 261.8,
+      "vram_post_mean_mib": 22949.0,
+      "vram_post_min_mib": 22942,
+      "vram_post_max_mib": 22957,
+      "vram_load_mean_mib": 22920,
+      "vram_load_min_mib": 22920,
+      "vram_load_max_mib": 22920,
+      "prompt_tokens": [
+        119927,
+        119929,
+        119930
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 514,
+      "drafts_offered": 936,
+      "acceptance_pct": 54.9,
+      "vs_0_1_83_baseline": {
+        "source": "T4 (2026-12-19, engine 0.1.83)",
+        "prefill_base": 8219.4,
+        "decode_base": 263.0,
+        "prefill_delta_pct": 7.0,
+        "decode_delta_pct": -2.3
+      }
+    },
+    "iq4xs|128k|mtp": {
+      "n": 3,
+      "prefill_mean": 8635.6,
+      "prefill_min": 8467.5,
+      "prefill_max": 8893.5,
+      "decode_mean": 232.1,
+      "decode_min": 217.0,
+      "decode_max": 255.8,
+      "vram_post_mean_mib": 23469.0,
+      "vram_post_min_mib": 23466,
+      "vram_post_max_mib": 23471,
+      "vram_load_mean_mib": 23433,
+      "vram_load_min_mib": 23433,
+      "vram_load_max_mib": 23433,
+      "prompt_tokens": [
+        119928,
+        119929
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 499,
+      "drafts_offered": 851,
+      "acceptance_pct": 58.6,
+      "vs_0_1_83_baseline": {
+        "source": "T4 (2026-12-19, engine 0.1.83)",
+        "prefill_base": 7860.5,
+        "decode_base": 218.6,
+        "prefill_delta_pct": 9.9,
+        "decode_delta_pct": 6.2
+      }
+    },
+    "iq4xs|256k|dflash2": {
+      "n": 3,
+      "prefill_mean": 7900.0,
+      "prefill_min": 7794.1,
+      "prefill_max": 8080.0,
+      "decode_mean": 230.0,
+      "decode_min": 219.9,
+      "decode_max": 242.4,
+      "vram_post_mean_mib": 23152.0,
+      "vram_post_min_mib": 23148,
+      "vram_post_max_mib": 23158,
+      "vram_load_mean_mib": 23136,
+      "vram_load_min_mib": 23136,
+      "vram_load_max_mib": 23136,
+      "prompt_tokens": [
+        233816,
+        233817
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 507,
+      "drafts_offered": 925,
+      "acceptance_pct": 54.8,
+      "vs_0_1_83_baseline": {
+        "source": "T4 (2026-12-19, engine 0.1.83)",
+        "prefill_base": 7234.4,
+        "decode_base": 238.4,
+        "prefill_delta_pct": 9.2,
+        "decode_delta_pct": -3.5
+      }
+    },
+    "iq4xs|256k|mtp": {
+      "n": 3,
+      "prefill_mean": 7704.2,
+      "prefill_min": 7422.9,
+      "prefill_max": 7993.2,
+      "decode_mean": 219.8,
+      "decode_min": 212.6,
+      "decode_max": 230.0,
+      "vram_post_mean_mib": 23671.0,
+      "vram_post_min_mib": 23663,
+      "vram_post_max_mib": 23684,
+      "vram_load_mean_mib": 23640,
+      "vram_load_min_mib": 23640,
+      "vram_load_max_mib": 23640,
+      "prompt_tokens": [
+        233816,
+        233818
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 538,
+      "drafts_offered": 820,
+      "acceptance_pct": 65.6,
+      "vs_0_1_83_baseline": {
+        "source": "T4 (2026-12-19, engine 0.1.83)",
+        "prefill_base": 7240.6,
+        "decode_base": 222.1,
+        "prefill_delta_pct": 6.4,
+        "decode_delta_pct": -1.0
+      }
+    },
+    "q4kxl|128k|dflash2": {
+      "n": 3,
+      "prefill_mean": 6529.7,
+      "prefill_min": 6060.9,
+      "prefill_max": 6933.1,
+      "decode_mean": 208.3,
+      "decode_min": 192.8,
+      "decode_max": 221.0,
+      "vram_post_mean_mib": 23606.0,
+      "vram_post_min_mib": 23600,
+      "vram_post_max_mib": 23617,
+      "vram_load_mean_mib": 23594,
+      "vram_load_min_mib": 23594,
+      "vram_load_max_mib": 23594,
+      "prompt_tokens": [
+        119926,
+        119927
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 458,
+      "drafts_offered": 756,
+      "acceptance_pct": 60.6
+    },
+    "q4kxl|128k|mtp": {
+      "n": 3,
+      "prefill_mean": 5904.9,
+      "prefill_min": 5506.7,
+      "prefill_max": 6526.5,
+      "decode_mean": 169.6,
+      "decode_min": 103.3,
+      "decode_max": 232.1,
+      "vram_post_mean_mib": 23651.0,
+      "vram_post_min_mib": 23640,
+      "vram_post_max_mib": 23662,
+      "vram_load_mean_mib": 23465,
+      "vram_load_min_mib": 23465,
+      "vram_load_max_mib": 23465,
+      "prompt_tokens": [
+        119927,
+        119928
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 467,
+      "drafts_offered": 689,
+      "acceptance_pct": 67.8,
+      "vs_0_1_83_baseline": {
+        "source": "T3 (2026-12-17, engine 0.1.83)",
+        "prefill_base": 5345.1,
+        "decode_base": 193.0,
+        "prefill_delta_pct": 10.5,
+        "decode_delta_pct": -12.1
+      }
+    },
+    "q4kxl|256k|dflash2": {
+      "n": 3,
+      "prefill_mean": 5885.8,
+      "prefill_min": 5738.0,
+      "prefill_max": 6007.7,
+      "decode_mean": 188.5,
+      "decode_min": 174.1,
+      "decode_max": 203.9,
+      "vram_post_mean_mib": 23556.0,
+      "vram_post_min_mib": 23542,
+      "vram_post_max_mib": 23563,
+      "vram_load_mean_mib": 23548,
+      "vram_load_min_mib": 23548,
+      "vram_load_max_mib": 23548,
+      "prompt_tokens": [
+        233814,
+        233816
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 580,
+      "drafts_offered": 931,
+      "acceptance_pct": 62.3
+    },
+    "q4kxl|256k|mtp": {
+      "n": 3,
+      "prefill_mean": 5580.5,
+      "prefill_min": 5401.6,
+      "prefill_max": 5826.5,
+      "decode_mean": 171.8,
+      "decode_min": 169.8,
+      "decode_max": 175.7,
+      "vram_post_mean_mib": 23494,
+      "vram_post_min_mib": 23466,
+      "vram_post_max_mib": 23537,
+      "vram_load_mean_mib": 23558,
+      "vram_load_min_mib": 23558,
+      "vram_load_max_mib": 23558,
+      "prompt_tokens": [
+        233815,
+        233816
+      ],
+      "completion_tokens": [
+        368
+      ],
+      "draft_accepted": 574,
+      "drafts_offered": 842,
+      "acceptance_pct": 68.2,
+      "vs_0_1_83_baseline": {
+        "source": "T3 (2026-12-17, engine 0.1.83)",
+        "prefill_base": 5294.2,
+        "decode_base": 169.8,
+        "prefill_delta_pct": 5.4,
+        "decode_delta_pct": 1.2
+      }
+    }
+  },
+  "arm_deltas_dflash2_vs_mtp": {
+    "iq4xs|128k": {
+      "prefill_delta_pct_dflash2_vs_mtp": 1.9,
+      "decode_delta_pct_dflash2_vs_mtp": 10.7,
+      "vram_post_delta_mib_dflash2_vs_mtp": -520.0
+    },
+    "iq4xs|256k": {
+      "prefill_delta_pct_dflash2_vs_mtp": 2.5,
+      "decode_delta_pct_dflash2_vs_mtp": 4.7,
+      "vram_post_delta_mib_dflash2_vs_mtp": -518.0
+    },
+    "q4kxl|128k": {
+      "prefill_delta_pct_dflash2_vs_mtp": 10.6,
+      "decode_delta_pct_dflash2_vs_mtp": 22.8,
+      "vram_post_delta_mib_dflash2_vs_mtp": -44.0
+    },
+    "q4kxl|256k": {
+      "prefill_delta_pct_dflash2_vs_mtp": 5.5,
+      "decode_delta_pct_dflash2_vs_mtp": 9.7,
+      "vram_post_delta_mib_dflash2_vs_mtp": 62.0
+    },
+    "gsq4ks|128k": {
+      "prefill_delta_pct_dflash2_vs_mtp": 2.8,
+      "decode_delta_pct_dflash2_vs_mtp": -0.2,
+      "vram_post_delta_mib_dflash2_vs_mtp": -308.0
+    },
+    "gsq4ks|256k": {
+      "prefill_delta_pct_dflash2_vs_mtp": -1.0,
+      "decode_delta_pct_dflash2_vs_mtp": 3.2,
+      "vram_post_delta_mib_dflash2_vs_mtp": -314.0
+    }
+  },
+  "swift_engine_0_1_89": {
+    "eval": {
+      "raw": "results/qwen4-2026-12/strata-0.1.89/strata-swift/cross-engine-eval-strata-swift-0.1.89-20261222-081030.json",
+      "all_checks_passed": true,
+      "decode_tok_s": {
+        "mean": 296.93,
+        "min": 290.7,
+        "max": 303.5,
+        "values": [
+          303.5,
+          290.7,
+          296.6
+        ]
+      },
+      "probe_walls_s": {
+        "identity": 0.312,
+        "reasoning_17x23": 0.094,
+        "strict_json": 0.453,
+        "is_prime": 0.344
+      },
+      "sampling": {
+        "temperature_identity": 0.0,
+        "temperature_other_probes_and_decode": 0.7,
+        "top_p": 0.9,
+        "top_k": 0,
+        "min_p": 0.0,
+        "seed": 42,
+        "reasoning_effort": "off",
+        "effort_style": "top-level",
+        "max_tokens": 1024,
+        "cache_prompt": false
+      }
+    },
+    "context_sweep": {
+      "raw_json": "results/qwen4-2026-12/strata-0.1.89/strata-swift/context-sweep/context-sweep-20261222-081042.json",
+      "raw_md": "results/qwen4-2026-12/strata-0.1.89/strata-swift/context-sweep/context-sweep-20261222-081042.md",
+      "summary": {
+        "tiers_run": 7,
+        "tiers_ok": 7,
+        "all_3_pass_tiers": 7,
+        "vram_peak_used_mib": 20295.0,
+        "vram_min_free_mib": 3844.0
+      },
+      "calibration_method": "tokenize_endpoint for every tier (native /tokenize now available; previous 0.1.83 sweep used usage_fallback)",
+      "tiers": [
+        {
+          "tier": 4096,
+          "tier_label": "4K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 2076,
+          "cold_prefill_tok_s": 4967.7,
+          "cold_ttft_s": 0.437,
+          "filled_decode_tok_s": 287.1,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 0.5,
+          "warm_decode_tok_s": 400.2,
+          "vram_peak_used_mib": 20263.0,
+          "vram_min_free_mib": 3876.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 16384,
+          "tier_label": "16K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 14435,
+          "cold_prefill_tok_s": 8595.3,
+          "cold_ttft_s": 1.719,
+          "filled_decode_tok_s": 273.6,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 1.86,
+          "warm_decode_tok_s": 373.7,
+          "vram_peak_used_mib": 20266.0,
+          "vram_min_free_mib": 3873.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\":\"CEDAR-HARBOR\",\"incident_id\":\"INC-40917\",\"bound_port\":18427,\"failover_region\":\"eu-north-2\",\"checksum\":\"a91f4c\",\"recovery_token\":\"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 32768,
+          "tier_label": "32K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 30154,
+          "cold_prefill_tok_s": 8597.7,
+          "cold_ttft_s": 3.516,
+          "filled_decode_tok_s": 265.8,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 1.75,
+          "warm_decode_tok_s": 380.1,
+          "vram_peak_used_mib": 20267.0,
+          "vram_min_free_mib": 3872.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 65536,
+          "tier_label": "64K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 60064,
+          "cold_prefill_tok_s": 8847.4,
+          "cold_ttft_s": 6.828,
+          "filled_decode_tok_s": 296.7,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 1.781,
+          "warm_decode_tok_s": 368.2,
+          "vram_peak_used_mib": 20267.0,
+          "vram_min_free_mib": 3872.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 131072,
+          "tier_label": "128K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 120005,
+          "cold_prefill_tok_s": 8579.4,
+          "cold_ttft_s": 14.063,
+          "filled_decode_tok_s": 248.7,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 1.672,
+          "warm_decode_tok_s": 284.5,
+          "vram_peak_used_mib": 20295.0,
+          "vram_min_free_mib": 3844.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 196608,
+          "tier_label": "192K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 179940,
+          "cold_prefill_tok_s": 8316.8,
+          "cold_ttft_s": 21.766,
+          "filled_decode_tok_s": 259.4,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 3.515,
+          "warm_decode_tok_s": 337.3,
+          "vram_peak_used_mib": 20276.0,
+          "vram_min_free_mib": 3863.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        },
+        {
+          "tier": 262144,
+          "tier_label": "256K/262K",
+          "status": "OK",
+          "calibration_method": "tokenize_endpoint",
+          "actual_prompt_tokens": 239551,
+          "cold_prefill_tok_s": 7700.6,
+          "cold_ttft_s": 31.25,
+          "filled_decode_tok_s": 237.0,
+          "filled_decode_completion_tokens": 256,
+          "warm_ttft_s": 3.25,
+          "warm_decode_tok_s": 316.4,
+          "vram_peak_used_mib": 20276.0,
+          "vram_min_free_mib": 3863.0,
+          "needles_all_pass": null,
+          "needle_depths": {
+            "depth_10": true,
+            "depth_50": true,
+            "depth_90": true,
+            "all_3_pass": true,
+            "scoring_source": "content",
+            "answer_json": {
+              "service_codename": "CEDAR-HARBOR",
+              "incident_id": "INC-40917",
+              "bound_port": 18427,
+              "failover_region": "eu-north-2",
+              "checksum": "a91f4c",
+              "recovery_token": "RT-58231"
+            },
+            "parse_error": "",
+            "content_preview": "{\"service_codename\": \"CEDAR-HARBOR\", \"incident_id\": \"INC-40917\", \"bound_port\": 18427, \"failover_region\": \"eu-north-2\", \"checksum\": \"a91f4c\", \"recovery_token\": \"RT-58231\"}",
+            "reasoning_chars": 0,
+            "finish_reason": "stop"
+          }
+        }
+      ],
+      "previous_0_1_83_values_for_reference": {
+        "decode_filled_tok_s": [
+          327.3,
+          319.1,
+          320.1,
+          311.5,
+          279.2,
+          275.5,
+          268.1
+        ],
+        "prefill_cold_tok_s": [
+          4873.0,
+          8282.0,
+          2239.0,
+          8529.6,
+          7990.4,
+          7502.3,
+          7140.1
+        ],
+        "warm_ttft_s": [
+          13.73,
+          1.98,
+          1.81,
+          1.75,
+          1.81,
+          4.28,
+          17.2
+        ],
+        "vram_peak_mib": 18195,
+        "vram_min_free_mib": 5944
+      }
+    }
+  },
+  "artifacts": {
+    "matrix_summary": "results/qwen4-2026-12/t14-summary.json",
+    "per_run": "results/qwen4-2026-12/t14-<quant>-<arm>-<cell>-run<N>.json (36 files)",
+    "pilot_smoke": [
+      "results/qwen4-2026-12/t14smoke-summary.json",
+      "results/qwen4-2026-12/t14smoke-iq4xs-dflash2-128k-run1.json"
+    ],
+    "logs_local": "logs/t14-run.log, logs/t14-console.log, logs/t14-*-server.log, logs/t14-*-*.engine.log",
+    "scripts": [
+      "scripts/t14-strata-0.1.89.ps1",
+      "scripts/swift/t14-swift-0.1.89.ps1"
+    ]
+  },
+  "caveats": [
+    "Only 3 runs per cell/arm and single machine; differences below 5% are noise.",
+    "Historic baselines (T3/T4/T5) were measured with engine 0.1.83 and slightly different methods (T4 2 passes x 3 runs; T3/T5 single-sample or 2-4 runs); comparisons vs 0.1.83 are directional.",
+    "GSQ-RCO-Q4_K_S uses setup base thinking off/effort off (as T5); Q4_K_XL uses effort high/thinking on (as T3); IQ4_XS uses effort off/thinking on (as T4).",
+    "No greedy parity check was repeated on 0.1.89 in this run; T4 greedy identity (0.1.83) is historical.",
+    "Swift context sweep 0.1.89 used /tokenize native calibration; previous 0.1.83 sweep used usage_fallback, so actual prompt token counts differ slightly."
+  ]
+}

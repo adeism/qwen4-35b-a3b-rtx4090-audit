@@ -1,0 +1,15 @@
+{
+  "label": "t14-iq4xs-dflash2-256k-run2",
+  "engine": "strata 0.2.37 engine 0.1.89 iq4xs dflash2",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "t_first_token_s": 29.999,
+  "t_first_content_s": 29.999,
+  "total_s": 31.61,
+  "prefill_tok_s": 7794.1,
+  "decode_tok_s": 227.8,
+  "reasoning_chars": 0,
+  "answer_chars": 2052,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and latency tradeoffs. When a model must process prompts that stretch into thousands or tens of thousands of tokens, the KV cache alone can consume the majority of available VRAM, leaving little room for batching or concurrent requests. The first decision an engineer fa"
+}

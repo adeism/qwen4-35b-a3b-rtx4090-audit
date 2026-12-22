@@ -40,11 +40,16 @@ yourself, and state which machine state a measurement came from.
   `C:\Users\MSI\qwen4-a3b-bench\llama-b13400\llama-server.exe` (v1.2.0).
   CUDA 13 runtime must be on PATH (from Unsloth's torch package) or
   llama-server silently falls back to CPU.
-- **Strata:** terminal **0.2.33**, main `strata` engine **0.1.83**
-  (`C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\...`); engine 0.1.74 is
-  still installed (`strata components use 0.1.74` switches back). Launch server
-  with `C:\Users\MSI\AppData\Local\Strata\terminal\0.1.83\python\python.exe`
+- **Strata (updated 2026-12-22):** Terminal **0.2.37**, Control **0.1.89**,
+  main Qwen4 engine **0.1.89** (`components\control\0.1.89\...` and
+  `components\shapes\q4_lite\engine\0.1.89-windows-x86_64-cuda-cuda13\`);
+  old terminal `0.1.83`, engines `0.1.83` and `0.1.74` remain installed
+  (`strata components use 0.1.83` switches back). Launch server with
+  `C:\Users\MSI\AppData\Local\Strata\components\control\0.1.89\python\python.exe`
   and `serve\server.py --engine strata --config <json> --port <port>`.
+  Update note: default feed was stale at sequence 162/v0.2.36; use
+  `strata update --feed https://github.com/Niko1221/Strata/releases/download/v0.2.37/strata-feed.json` (sequence 163).
+  See T14 report `docs/engines/strata-0.1.89.md` for 0.1.89 measurements and caveats.
 - **Base Qwen4 models/packs:** `C:\StrataModels\packs\qwen4-35b-a3b-ud-iq4_xs`,
   `...ud-q4_k_xl`, `...gsq-rco-q4_k_s`, `...gsq-rco-q3_k_xxs`; models/trunks in
   `C:\StrataModels\models\qwen4-35b-a3b` and the Unsloth HF cache snapshot
@@ -75,8 +80,9 @@ yourself, and state which machine state a measurement came from.
 
 ## Repository layout / where to look first
 
-- `README.md` - main audit summary, historic baselines, T1-T6 update, live
-  2026-12-20 validation, quick links and repository map.
+- `README.md` - main audit summary, historic baselines, T1-T6 update, T14
+  2026-12-22 Strata 0.1.89 update, live 2026-12-20 validation, quick links and
+  repository map.
 - `docs/full-audit.md`, `docs/comparisons.md`, `docs/profiles.md`,
   `docs/mtp-and-basalt.md` - baseline material (moved from root; history kept
   via `git mv`).
@@ -262,6 +268,30 @@ and `results/swift-2026-12/`. This is the decision guide for future sessions.
   `context-sweep-20261220-015134.json`.
 - Server stopped after validation (port 18099 clear, port 18097 clear,
   port 18098 clear); no Qwen4 server left running.
+
+## Live validation 2026-12-22 (T14 - Strata 0.2.37 / engine 0.1.89)
+
+- Official Strata updated from 0.2.33/0.1.83 to **0.2.37 / Control 0.1.89 /
+  engine 0.1.89** using explicit v0.2.37 feed (sequence 163; default feed was
+  stale at sequence 162/v0.2.36); engine 0.1.83 kept for rollback. NemoChonk
+  `:18096` stopped with approval before testing, left stopped.
+- T14 matrix (n=3/cell/arm): 3 quants x 128K/256K x DFlash2/MTP, all 36 runs
+  368 tokens, `0 reused`. IQ4_XS 128K DFlash2 8,795.5/257.0 vs MTP
+  8,635.6/232.1 (+10.7% decode); Q4_K_XL 128K DFlash2 6,529.7/208.3 vs MTP
+  5,904.9/169.6 (+22.8% decode); GSQ-RCO-Q4_K_S 128K 8,284.7/240.8 vs
+  8,058.5/241.4 (parity). Prefill +5.4-10.5% vs 0.1.83 comparable MTP rows.
+- Swift IQ3_S + MTP eval all checks passed, decode 303.5/290.7/296.6 (mean
+  296.93 vs 328.5 on 0.1.83); calibrated full sweep 7/7 OK, needles all PASS,
+  native `/tokenize` calibration on attempt 1 for every tier; prompts
+  2,076/14,435/30,154/60,064/120,005/179,940/239,551; cold prefill
+  4,967.7/8,595.3/8,597.7/8,847.4/8,579.4/8,316.8/7,700.6; filled decode
+  287.1/273.6/265.8/296.7/248.7/259.4/237.0; warm TTFT 0.50/1.86/1.75/1.78/
+  1.67/3.52/3.25 s; VRAM peak 20,295/3,844 MiB. Raw
+  `results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json`,
+  `results/qwen4-2026-12/strata-0.1.89/strata-swift/`; report
+  `docs/engines/strata-0.1.89.md`.
+- Not run in T14: Basalt v0.3.16, llama.cpp b13586, greedy parity re-check on
+  0.1.89, T8/T9/T11 on 0.1.89. Ports 18096/18099 clear, GPU idle after tests.
 
 ## Context standard for all testing (updated 2026-12-19)
 

@@ -1,0 +1,15 @@
+{
+  "label": "t14-iq4xs-mtp-128k-run3",
+  "engine": "strata 0.2.37 engine 0.1.89 iq4xs mtp",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.163,
+  "t_first_content_s": 14.163,
+  "total_s": 15.806,
+  "prefill_tok_s": 8467.5,
+  "decode_tok_s": 223.4,
+  "reasoning_chars": 0,
+  "answer_chars": 2223,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU presents a set of challenges that demand careful orchestration between memory management, batch composition, and inference throughput. When a model's context window stretches into the thousands or tens of thousands of tokens, the key-value cache consumed by each request grows linearly with sequence length, and this growth quickly becomes the dominant constra"
+}

@@ -83,6 +83,29 @@ attempt 1 (prompts 2,076 / 14,435 / 30,154 / 60,064 / 120,005 / 179,940 /
 1.86 / 1.75 / 1.78 / 1.67 / 3.52 / 3.25 s; VRAM peak **20,295 MiB / 3,844 MiB
 free** (+2.1 GiB vs 0.1.83 sweep).
 
+### OpenCode model picks per use case (2026-12-22)
+
+`opencode.jsonc` (provider `strata-qwen4`, port 18099) updated after T14:
+
+| Use case | OpenCode model | Variant | Note |
+|---|---|---|---|
+| Daily multi-agent, coding, chat/prose, vision <=262K | `strata-qwen4/qwen4-swift-iq3s-262k` | default `#high`; quick `#off`; deepest `#xhigh` | Swift IQ3_S + MTP on engine 0.1.89; prefill +3.7-10.9%, 7/7 sweep OK, but decode lower than 0.1.83; stable prefix/cache driver |
+| Structured JSON / JSON Schema / code bursts | `strata-qwen4/qwen4-iq4xs-262k` | `#off` for speed | Base UD-IQ4_XS + DFlash2 on 0.1.89: 128K 8,795.5 / 257.0 tok/s vs MTP 8,635.6 / 232.1 (+10.7%); 256K 7,900.0 / 230.0 (+4.7%, noise) |
+| Quality-first / long-context <=262K | `strata-qwen4/qwen4-gsq4ks-262k` **(new)** | default `#high`; `#off` for throughput | GSQ-RCO-Q4_K_S, all 10,240 experts resident; DFlash2 128K 8,284.7 / 240.8, 256K 7,312.4 / 222.4; T5 quality 6/6 high/xhigh, needle 4/4 |
+| Q4_K_XL legacy / prefill-heavy | `strata-qwen4/qwen4-q4kxl-262k` | `#high` or `#off` | DFlash2 wins on 0.1.89 (+22.8% decode @128K vs MTP, 6,529.7 / 208.3) but GSQ-RCO-Q4_K_S is faster and uses less VRAM; keep only when Q4_K_XL is needed |
+| Hard reasoning (thinking ON) | `strata-qwen4/qwen4-swift-iq3s-262k` | `#high` default, `#xhigh` hardest | Swift measured 6/6, 1,399 reasoning tokens vs 1,732 base (Swift benchmark; one six-problem suite only) |
+| 384K-512K long context / retrieval | `strata-qwen4/qwen4-swift-iq3s-524k` | any effort; launch 524K server | Feasibility only; outside documented reasoning envelope, engine warns past 262,144 without rope scaling |
+| Vision / screenshot QA | `strata-qwen4/qwen4-swift-iq3s-262k` + image attachment | `#off` or `#high` | Vision on in T14 eval/sweep; visual QA not repeated on 0.1.89 |
+| Multi-agent concurrency | sequential on Swift until T11 | single active request | 0.1.89 concurrency not yet benchmarked; do not assume parallel subagents scale |
+| Basalt fallback / prefill-heavy | `basalt-qwen4/qwen4-basalt-coding` or `qwen4-basalt-fast` | none/high | Separate engine on :18098, v0.3.12 measured; v0.3.16 untested; stop Strata first |
+
+The config update was validated on 2026-12-22: `opencode debug config` exit 0,
+`opencode models` lists all five `strata-qwen4` entries including
+`qwen4-gsq4ks-262k`, `opencode reload` succeeds, and live `opencode run`
+returned `OK` with engine 0.1.89 for Swift, IQ4_XS+DFlash2 and
+GSQ-RCO-Q4_K_S+DFlash2. Old 0.1.83 engine remains installed for rollback.
+Full OpenCode details and launch notes: [docs/profiles.md](docs/profiles.md).
+
 Raw: `results/qwen4-2026-12/t14-strata-0.1.89-2026-12-22.json`,
 `results/qwen4-2026-12/t14-summary.json`, 36 `t14-*.json` per-run files,
 `results/qwen4-2026-12/strata-0.1.89/strata-swift/`. Report:
@@ -567,10 +590,14 @@ were tested manually and are documented in those reports and under
 | Codebase, 64K–256K | `.\run-codebase.ps1 -Kb 128 -Run` | llama.cpp b13029 IQ4_XS; b13400 prefill +11–24% on IQ4_XS but decode −4–19% (T1) |
 | llama.cpp daily 128K | `.\run-speed.ps1 -Run` | Unsloth b13029 IQ4_XS + MTP n-max 3; keep b13029 as default (T1) |
 
-Default coding profile on this machine (2026-12-07 baseline):
-`qwen4-q4kxl-262k` = Q4_K_XL, 262K, vision, effort `high`, thinking capped at
-8,192 tokens; chat: `qwen4-iq4xs-262k` with effort `off`. For the current
-engine/follow-up choices, see [Current picks from T1-T6](#current-picks-from-t1-t6).
+OpenCode picks updated 2026-12-22 (Strata 0.2.37 / engine 0.1.89):
+`strata-qwen4/qwen4-swift-iq3s-262k` = daily Swift MTP, default `#high` /
+quick `#off`; `qwen4-iq4xs-262k` = base IQ4_XS + DFlash2 for structured
+JSON/code bursts (`#off`); `qwen4-gsq4ks-262k` = GSQ-RCO-Q4_K_S quality-first
+/ long-context (`#high` or `#off`); `qwen4-q4kxl-262k` = Q4_K_XL legacy only
+(use DFlash2 on 0.1.89). The 2026-12-07 baseline was Q4_K_XL `high` +
+8,192 budget; see [docs/profiles.md](docs/profiles.md) and
+[Latest update 2026-12-22](#latest-update-2026-12-22).
 
 Full configuration guide: **[docs/profiles.md](docs/profiles.md)** (baseline presets)
 

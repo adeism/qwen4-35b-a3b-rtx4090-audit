@@ -270,66 +270,67 @@ the port is already in use.
 
 ## OpenCode
 
-Strata serves an OpenAI-compatible API at `http://127.0.0.1:18099/v1`, so
-OpenCode can use it through a custom provider. Add this to
-`~/.config/opencode/opencode.jsonc`:
+Strata serves an OpenAI-compatible API at `http://127.0.0.1:18099/v1`. The
+live user config is `~/.config/opencode/opencode.jsonc` (provider
+`strata-qwen4`); it was **updated 2026-12-22** after T14 (Strata 0.2.37 /
+engine 0.1.89) and backed up as
+`opencode.jsonc.bak-before-t14-20261222`. The provider still points at
+`http://127.0.0.1:18099/v1`, `apiKey: local`, and keeps the global default
+model unchanged (`opencode-go/deepseek-v4.1-flash`).
+
+### OpenCode picks per use case (updated 2026-12-22)
+
+| Use case | OpenCode model | modelID / variant | Notes |
+|---|---|---|---|
+| Daily multi-agent, coding, chat/prose <=262K | `strata-qwen4/qwen4-swift-iq3s-262k` | `qwen4-35b-a3b-ukisai-gsq-rco-iq3_s`; default `#high`, quick `#off`, deepest `#xhigh` | Preferred daily driver: stable prefix/cache, tool calling and reasoning. T14 0.1.89: prefill 8,579 tok/s @128K, warm TTFT 1.67 s, 7/7 sweep tiers + needles PASS; decode is lower than 0.1.83 (gate 296.9 vs 328.5) |
+| Structured JSON / JSON Schema / code bursts | `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs`; use `#off` for speed | Base IQ4_XS + DFlash2: T14 0.1.89 128K 8,795.5 / 257.0 vs MTP 8,635.6 / 232.1 (+10.7% decode); 256K 7,900 / 230.0 (+4.7%, noise); less VRAM than MTP |
+| Quality-first / long-context <=262K | `strata-qwen4/qwen4-gsq4ks-262k` | `qwen4-35b-a3b-gsq-rco-q4_k_s`; default `#high`, `#off` for throughput | All 10,240 experts resident; T5 six-problem high/xhigh 6/6, needle 4/4; T14 0.1.89 DFlash2 128K 8,284.7 / 240.8, 256K 7,312.4 / 222.4; VRAM 22.5-22.7 GiB post-run |
+| Prefill-heavy legacy / Q4_K_XL | `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl`; `#high`/`#off` | On 0.1.89 DFlash2 beats MTP by +22.8% decode @128K (6,529.7 / 208.3) but GSQ-RCO-Q4_K_S is faster and uses less VRAM; keep only when Q4_K_XL is required |
+| Hard reasoning (thinking ON) | `strata-qwen4/qwen4-swift-iq3s-262k` | default `#high`, `#xhigh` for hardest | Swift measured 6/6, 1,399 reasoning tokens vs 1,732 base in the Swift benchmark; one six-problem suite is not general quality proof |
+| 384K-512K long context / retrieval | `strata-qwen4/qwen4-swift-iq3s-524k` | same Swift modelID, OpenCode limit 524,288; launch server with `-MaxContext 524288` | Feasibility only, outside documented reasoning envelope; engine warns past trained 262,144 without rope scaling |
+| Vision / screenshot QA | `strata-qwen4/qwen4-swift-iq3s-262k` with image attachment | same as daily | T14 eval/sweep ran with vision on; visual QA not repeated on 0.1.89; VRAM peak 20.3 GiB in the 256K sweep |
+| Multi-agent concurrency | one active request (sequential) on Swift | same as daily | Concurrency has not been benchmarked on 0.1.89; do not assume parallel subagents scale until T11 is run |
+| Basalt prefill fallback (optional, :18098) | `basalt-qwen4/qwen4-basalt-coding` / `qwen4-basalt-fast` | `Qwen4-35B-A3B` (RadixArk NVFP4 pack) | Separate engine, whole GPU; v0.3.12 measured in T6 (v0.3.16 not yet tested) |
+
+Launch the matching server on `:18099` (one model at a time; `strict_model:
+true` rejects a mismatched modelID with HTTP 404 `model_not_found`):
+
+- Swift: `.\scripts\swift\start_strata_swift.ps1 -Label swift-mtp-262k -MaxContext 262144 -Run`
+  (or `-MaxContext 524288` while `qwen4-swift-iq3s-524k` is selected).
+- Base IQ4_XS + DFlash2: `.\scripts\swift\start_strata_dflash2.ps1 -Label strata-dflash2-262k -MaxContext 262144 -Run`
+  (config keys in `scripts/config.local.json` now point at Control 0.1.89 and
+  engine 0.1.89; older 0.1.83 base configs remain for rollback).
+- GSQ-RCO-Q4_K_S: launch the GSQ config on `:18099` (modelID
+  `qwen4-35b-a3b-gsq-rco-q4_k_s`, DFlash2, 262K; local derived config
+  `logs/configs/base-gsq4ks-0.1.89.json` is used for the smoke test).
+- Q4_K_XL: launch the Q4_K_XL Strata config on `:18099` (modelID
+  `qwen4-35b-a3b-ud-q4_k_xl`).
+
+### Model entries in `opencode.jsonc`
+
+The live provider now has these entries (names are shortened here; see the
+config for exact text):
 
 ```jsonc
-"providers": {
-  "strata-qwen4": {
-    "name": "Strata | Qwen4-35B-A3B (fixed :18099)",
-    "package": "@opencode/ai/providers/openai-compatible",
-    "settings": { "baseURL": "http://127.0.0.1:18099/v1", "apiKey": "local" },
-    "models": {
-      "qwen4-iq4xs-262k": {
-        "modelID": "qwen4-35b-a3b-ud-iq4_xs",
-        "name": "Qwen4 IQ4_XS | 262K, vision | tercepat (~251 tok/s @128K)",
-        "limit": { "context": 262144, "output": 32768 },
-        "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-        "compatibility": { "reasoningField": "reasoning_content" },
-        "body": { "reasoning_effort": "off" },
-        "variants": [
-          { "id": "off",   "body": { "reasoning_effort": "off" } },
-          { "id": "low",   "body": { "reasoning_effort": "low" } },
-          { "id": "high",  "body": { "reasoning_effort": "high" } },
-          { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
-        ]
-      },
-      "qwen4-q4kxl-262k": {
-        "modelID": "qwen4-35b-a3b-ud-q4_k_xl",
-        "name": "Qwen4 Q4_K_XL | 262K, vision | kualitas (~216 tok/s @128K)",
-        "limit": { "context": 262144, "output": 32768 },
-        "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] },
-        "compatibility": { "reasoningField": "reasoning_content" },
-        "body": { "reasoning_effort": "off" },
-        "variants": [
-          { "id": "off",   "body": { "reasoning_effort": "off" } },
-          { "id": "low",   "body": { "reasoning_effort": "low" } },
-          { "id": "high",  "body": { "reasoning_effort": "high" } },
-          { "id": "xhigh", "body": { "reasoning_effort": "xhigh" } }
-        ]
-      }
-    }
+"strata-qwen4": {
+  "name": "Strata | Qwen4 + Swift (fixed :18099)",
+  "package": "@opencode/ai/providers/openai-compatible",
+  "settings": { "baseURL": "http://127.0.0.1:18099/v1", "apiKey": "local" },
+  "models": {
+    "qwen4-iq4xs-262k":        { "modelID": "qwen4-35b-a3b-ud-iq4_xs", ... },
+    "qwen4-q4kxl-262k":        { "modelID": "qwen4-35b-a3b-ud-q4_k_xl", ... },
+    "qwen4-gsq4ks-262k":       { "modelID": "qwen4-35b-a3b-gsq-rco-q4_k_s", ... },
+    "qwen4-swift-iq3s-262k":   { "modelID": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s", ... },
+    "qwen4-swift-iq3s-524k":   { "modelID": "qwen4-35b-a3b-ukisai-gsq-rco-iq3_s", ... }
   }
 }
 ```
 
-Available models:
-
-| Model | modelID | Quant that must be loaded |
-|---|---|---|
-| `strata-qwen4/qwen4-iq4xs-262k` | `qwen4-35b-a3b-ud-iq4_xs` | `switch-strata.ps1 iq4xs` |
-| `strata-qwen4/qwen4-q4kxl-262k` | `qwen4-35b-a3b-ud-q4_k_xl` | `switch-strata.ps1 q4kxl` |
-
-Default coding setup (since 2026-12-07): **Q4_K_XL, 262K, effort `high`,
-`reasoning_budget_tokens 8192`**. For light chat use IQ4_XS with effort `off`.
-The A/B test at the end shows `high` gives 6/6 on arithmetic problems in ~5 s,
-while `off` gives 4/6 in ~1.5 s and `xhigh` gives 6/6 in 16-32 s.
-
-Both configs now use `strict_model: true`: if the model sent does not match the
-one loaded, the server answers **404 model_not_found** — no more silently
-serving another quant. So the order is always: run `switch-strata.ps1`, then
-pick the matching model in OpenCode/DSH.
+Validation on 2026-12-22: `opencode debug config` exit 0, `opencode models`
+lists `strata-qwen4/qwen4-gsq4ks-262k` (plus the four existing entries),
+`opencode reload` prints `Configuration reloaded`, and live smoke tests
+against engine 0.1.89 returned `OK` for Swift `#off`, IQ4_XS `#off` (DFlash2)
+and GSQ-RCO-Q4_K_S `#off` (DFlash2).
 
 ### Basalt-RTX40 (optional, port 18098)
 
@@ -366,15 +367,15 @@ but not promoted and has no launcher/profile here
 Yes — through `variants`, each sending `reasoning_effort` in the body:
 
 ```
-strata-qwen4/qwen4-balanced#off     -> thinking off (measured ~6.4 s, short answer)
-strata-qwen4/qwen4-balanced#high    -> default
-strata-qwen4/qwen4-balanced#xhigh   -> deepest (~7.4 s)
+strata-qwen4/qwen4-swift-iq3s-262k#off     -> thinking off (quick replies)
+strata-qwen4/qwen4-swift-iq3s-262k#high    -> default
+strata-qwen4/qwen4-swift-iq3s-262k#xhigh   -> deepest reasoning
 ```
 
 Pick it in a session with `/models`, or per run:
 
 ```powershell
-opencode run -m strata-qwen4/qwen4-balanced#xhigh "explain this repo's architecture"
+opencode run --standalone --auto -m strata-qwen4/qwen4-swift-iq3s-262k#xhigh "explain this repo's architecture"
 ```
 
 A variant that does not exist is rejected: `Variant unavailable for ...: nope`.

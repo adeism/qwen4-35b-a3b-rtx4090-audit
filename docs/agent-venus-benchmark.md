@@ -88,6 +88,8 @@ comparison, not a single-variable engine A/B.
 | Venus IQ4_XS llama.cpp b13806 + MTP | stock `xhigh` (2048) | 12/16 | 79.7% | 194.0 | 179.9 | 13,021 | 52.7% | 21,649 |
 | Venus IQ4_XS llama.cpp b13806 + MTP | diag `low` (4096) | 13/16 | 85.9% | 189.2 | 158.2 | 16,031 | 44.3% | 21,650 |
 | Venus IQ4_XS llama.cpp b13806 + MTP | diag `xhigh` (8192) | 14/16 | 92.2% | 197.1 | 121.6 | 23,401 | 46.6% | 21,644 |
+| Venus IQ4_XS Strata custom build + MTP (engine 0.1.94, fork patch) | stock `low` (1024) | 14/16 | 96.4% | 287.4 | 110.7 | 8,504 | 59.8% | 22,083 |
+| Venus IQ4_XS Strata custom build + MTP (engine 0.1.94, fork patch) | stock `xhigh` (2048) | 15/16 | 98.4% | 289.0 | 118.3 | 12,686 | 61.0% | 22,084 |
 | Qwen4 UD-IQ4_XS Strata DFlash2 (indicative) | stock `low` (1024) | 15/16 | 93.8% | 352.4 | 165.7 | 7,864 | 36.9% | 22,853 |
 | Qwen4 UD-IQ4_XS Strata DFlash2 (indicative) | stock `xhigh` (2048) | 15/16 | 93.8% | 350.4 | 162.2 | 16,506 | 59.8% | 22,852 |
 | Qwen4 UD-IQ4_XS Strata DFlash2 (indicative) | diag `low` (4096) | 15/16 | 98.4% | 349.3 | 187.0 | 13,614 | 33.2% | 22,857 |

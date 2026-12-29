@@ -84,6 +84,7 @@ PROFILES = {
     "nemochonk-compact-128k": {"option": 13, "port": 18096, "model": "nemochonk-compact"},
     "nemochonk-compact-256k": {"option": 14, "port": 18096, "model": "nemochonk-compact"},
     "nemochonk-compact-256k-mtp": {"option": 15, "port": 18096, "model": "nemochonk-compact"},
+    "nemochonk-gsq-rco-iq3s-256k": {"option": 23, "port": 18096, "model": "nemochonk-gsq-rco-iq3_s"},
     "nemochonk-nano-95b-a7b-ud-q8_k_xl": {"option": 16, "port": 18096, "model": "nemochonk-nano-95b-a7b-ud-q8_k_xl"},
     "loyal-6gb": {"option": 17, "port": 18096, "model": "loyal-6gb"},
 }

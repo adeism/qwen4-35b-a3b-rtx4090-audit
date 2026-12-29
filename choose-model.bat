@@ -42,6 +42,7 @@ echo   14) NemoChonk Compact 256K (MTP off)  [strata-nemochonk/nemochonk-compact
 echo   15) NemoChonk Compact 256K + DMTP-5   [strata-nemochonk/nemochonk-compact-256k-mtp]
 echo   16) NemoChonk llama.cpp UD-Q8_K_XL 32K [llamacpp-nemochonk/nemochonk-q8kxl-32k]
 echo   17) Loyal 6GB (llama.cpp, 262K)       [llamacpp-loyal/loyal-6gb]
+echo   23) NemoChonk GSQ-RCO IQ3_S 256K + DMTP-5 [strata-nemochonk/nemochonk-gsq-rco-iq3s-256k]
 echo.
 echo  UTILITY
 echo   18) Status (ports, VRAM, serving models)
@@ -52,7 +53,7 @@ echo.
 echo  Logs: logs\model-switch.log  ^|  logs\model-perf-1s-YYYYMMDD.csv (per second)
 echo.
 set "CHOICE="
-set /p "CHOICE=Select option [0-22]: "
+set /p "CHOICE=Select option [0-23]: "
 if not defined CHOICE goto :menu
 set "TARGET=%CHOICE%"
 goto :dispatch
@@ -94,6 +95,7 @@ if "%CHOICE%"=="19" goto :opt19
 if "%CHOICE%"=="20" goto :opt20
 if "%CHOICE%"=="21" goto :opt21
 if "%CHOICE%"=="22" goto :opt22
+if "%CHOICE%"=="23" goto :opt23
 echo Invalid option: %CHOICE%
 set "RC=2"
 goto :after_action
@@ -220,6 +222,13 @@ set "RC=%ERRORLEVEL%"
 if "%RC%"=="0" echo OpenCode model: strata-qwen4/qwen4-fast-128k  (IQ4_XS + DFlash2, 128K ctx, vision)
 goto :after_action
 
+:opt23
+call :StopAll
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Github\mistral-5-nano-nemochonk-95b-rtx4090-audit\nemochonk.ps1" gsq
+set "RC=%ERRORLEVEL%"
+if "%RC%"=="0" echo OpenCode model: strata-nemochonk/nemochonk-gsq-rco-iq3s-256k  (GSQ-RCO-IQ3_S, 256K, MTP on, reserve 4.0)
+goto :after_action
+
 :opt18
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue'; $ports=@(18096,18097,18098,18099); foreach($p in $ports){ $c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | Select-Object -First 1; if($c){ $pr=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $c.OwningProcess); Write-Host ('Port ' + $p + ' : LISTEN pid=' + $c.OwningProcess + ' ' + $pr.Name) } else { Write-Host ('Port ' + $p + ' : free') } }; $v=(nvidia-smi --query-gpu=memory.used,memory.free --format=csv,noheader); Write-Host ('GPU VRAM used,free: ' + $v); foreach($p in $ports){ try { $r=Invoke-RestMethod ('http://127.0.0.1:' + $p + '/v1/models') -Headers @{Authorization='Bearer local'} -TimeoutSec 2; Write-Host ('Port ' + $p + ' model: ' + (($r.data | ForEach-Object { $_.id }) -join ', ')) } catch {} }; exit 0"
 set "RC=%ERRORLEVEL%"
@@ -255,6 +264,7 @@ echo   strata-nemochonk/nemochonk-compact-256k    = option 14
 echo   strata-nemochonk/nemochonk-compact-256k-mtp = option 15
 echo   llamacpp-nemochonk/nemochonk-q8kxl-32k = option 16
 echo   llamacpp-loyal/loyal-6gb              = option 17
+echo   strata-nemochonk/nemochonk-gsq-rco-iq3s-256k = option 23 (GSQ-RCO-IQ3_S, best quality, MTP on reserve 4.0)
 echo.
 set "RC=0"
 goto :after_action

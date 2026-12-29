@@ -207,7 +207,7 @@ current quality-first pick and engine-0.1.89 caveats.
 | `strata-qwen4/qwen4-fast-128k` | `qwen4-fast-128k` -> `qwen4-35b-a3b-ud-iq4_xs` | auto via router option 22: UD-IQ4_XS + DFlash2, `--max-context 131072`, `--kv-resident 65536` (fastest 128K) |
 | `basalt-qwen4/qwen4-basalt-coding` / `qwen4-basalt-fast` | `qwen4-basalt-coding` / `qwen4-basalt-fast` -> `Qwen4-35B-A3B` | auto via router option 6 (Basalt-RTX40 v0.3.12, RadixArk NVFP4, port 18098) |
 | `strata-muse/*` (4 entries) | `muse-q4kxl-32k`, `muse-q4kxl-262k`, `muse-q5kxl-32k`, `muse-q5kxl-131k` -> Muse alias | auto via router options 8/10/9/11 (port 18097) |
-| `strata-nemochonk/*` (3 entries) | `nemochonk-compact-128k`, `-256k`, `-256k-mtp` -> `nemochonk-compact` | auto via router options 13/14/15 (port 18096) |
+| `strata-nemochonk/*` (4 entries) | `nemochonk-compact-128k`, `-256k`, `-256k-mtp` -> `nemochonk-compact`; **`nemochonk-gsq-rco-iq3s-256k` -> `nemochonk-gsq-rco-iq3_s`** | auto via router options 13/14/15 (port 18096) and **option 23 (`nemochonk.ps1 gsq`: Strata 0.2.44 GSQ-RCO-IQ3_S 256K, MTP on, reserve 4.0; added 2026-12-29)** |
 | `llamacpp-nemochonk/nemochonk-q8kxl-32k` | `nemochonk-nano-95b-a7b-ud-q8_k_xl` -> same | auto via router option 16 |
 | `llamacpp-loyal/loyal-6gb` | `loyal-6gb` -> same | auto via router option 17 |
 
@@ -237,8 +237,10 @@ All local providers use `http://127.0.0.1:18095/v1` (the router); manual
     and `strata-qwen4/qwen4-q4kxl-262k` (legacy Q4_K_XL, 262,144).
   - `basalt-qwen4/qwen4-basalt-coding`, `qwen4-basalt-fast`;
     `strata-muse` 4 entries (`muse-q4kxl-32k`, `muse-q4kxl-262k`,
-    `muse-q5kxl-32k`, `muse-q5kxl-131k`); `strata-nemochonk` 3 entries
-    (`nemochonk-compact-128k`, `-256k`, `-256k-mtp`);
+    `muse-q5kxl-32k`, `muse-q5kxl-131k`); `strata-nemochonk` 4 entries
+    (`nemochonk-compact-128k`, `-256k`, `-256k-mtp`, and
+    `nemochonk-gsq-rco-iq3s-256k` added 2026-12-29 via router option 23 /
+    `nemochonk.ps1 gsq`; backup `opencode.jsonc.bak-before-nemochonk-gsq-rco-20261229`);
     `llamacpp-nemochonk/nemochonk-q8kxl-32k`; `llamacpp-loyal/loyal-6gb`.
   - All local providers point `baseURL` at the router
     `http://127.0.0.1:18095/v1` (`scripts/local_model_router.py`);

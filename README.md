@@ -110,11 +110,15 @@ router; 64K decode was not separately benchmarked.
 models/profiles: 7 Strata Qwen4 options (Swift 262K/524K, IQ4_XS+DFlash2,
 GSQ-RCO-Q4_K_S+DFlash2, Q4_K_XL+DFlash2, fastest 64K option 21 and fastest
 128K option 22), Basalt-RTX40 v0.3.12, 6 Muse presets,
-4 NemoChonk profiles and Loyal 6GB. Starting a model stops any running local
+5 NemoChonk profiles (including option 23 `nemochonk.ps1 gsq`: Strata 0.2.44
+GSQ-RCO-IQ3_S 256K, MTP on, reserve 4.0 -> OpenCode
+`strata-nemochonk/nemochonk-gsq-rco-iq3s-256k`, added 2026-12-29) and
+Loyal 6GB. Starting a model stops any running local
 model server first (one GPU); it also has Status, Stop-all and OpenCode mapping
-entries. Double-click it or run `choose-model.bat [1-20]` (e.g.
+entries. Double-click it or run `choose-model.bat [1-23]` (e.g.
 `choose-model.bat 1`). Smoke-tested 2026-12-22 for Swift 262K, GSQ-Q4_K_S,
-Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB.
+Basalt v0.3.12, Muse chat-fast, NemoChonk 256K and Loyal 6GB; option 23 /
+OpenCode GSQ-RCO entry validated 2026-12-29 (`OK`, exit 0, base + `#low`).
 
 The config update was validated on 2026-12-22: `opencode debug config` exit 0,
 `opencode models` lists all local entries including `qwen4-gsq4ks-262k`,

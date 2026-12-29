@@ -40,6 +40,7 @@ echo  MUSE GLIMMER 1.5 30B - Strata 0.2.44 :18097
 echo   24) Strata chat Q4_K_XL 262K CPU vision   [strata-muse/muse-strata-q4kxl-262k]
 echo   25) Strata vision Q4_K_XL 262K GPU vision [strata-muse/muse-strata-q4kxl-vision-262k]
 echo   26) Strata fast Q4_K_XL 64K GPU vision    [strata-muse/muse-strata-q4kxl-64k]
+echo   27) Strata GSQ-RCO IQ3_S 262K GPU vision [strata-muse/muse-strata-gsq-iq3s-262k]
 echo.
 echo  NEMOCHONK / MISTRAL 5 NANO 95B :18096
 echo   13) NemoChonk Compact 128K + DMTP-5   [strata-nemochonk/nemochonk-compact-128k]
@@ -58,7 +59,7 @@ echo.
 echo  Logs: logs\model-switch.log  ^|  logs\model-perf-1s-YYYYMMDD.csv (per second)
 echo.
 set "CHOICE="
-set /p "CHOICE=Select option [0-26]: "
+set /p "CHOICE=Select option [0-27]: "
 if not defined CHOICE goto :menu
 set "TARGET=%CHOICE%"
 goto :dispatch
@@ -104,6 +105,7 @@ if "%CHOICE%"=="23" goto :opt23
 if "%CHOICE%"=="24" goto :opt24
 if "%CHOICE%"=="25" goto :opt25
 if "%CHOICE%"=="26" goto :opt26
+if "%CHOICE%"=="27" goto :opt27
 echo Invalid option: %CHOICE%
 set "RC=2"
 goto :after_action
@@ -258,6 +260,13 @@ set "RC=%ERRORLEVEL%"
 if "%RC%"=="0" echo OpenCode model: strata-muse/muse-strata-q4kxl-64k  (Muse Q4_K_XL Strata 64K, DFlash-2, GPU vision)
 goto :after_action
 
+:opt27
+call :StopAll
+powershell -NoProfile -ExecutionPolicy Bypass -File "D:\Github\muse-glimmer-1.5-30b-rtx4090-audit\scripts\start_muse_strata.ps1" -Preset strata-gsq -Run
+set "RC=%ERRORLEVEL%"
+if "%RC%"=="0" echo OpenCode model: strata-muse/muse-strata-gsq-iq3s-262k  (Muse GSQ-RCO IQ3_S Strata 262K, DFlash-2, GPU vision)
+goto :after_action
+
 :opt18
 powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference='SilentlyContinue'; $ports=@(18096,18097,18098,18099); foreach($p in $ports){ $c=Get-NetTCPConnection -State Listen -LocalPort $p -ErrorAction SilentlyContinue | Select-Object -First 1; if($c){ $pr=Get-CimInstance Win32_Process -Filter ('ProcessId=' + $c.OwningProcess); Write-Host ('Port ' + $p + ' : LISTEN pid=' + $c.OwningProcess + ' ' + $pr.Name) } else { Write-Host ('Port ' + $p + ' : free') } }; $v=(nvidia-smi --query-gpu=memory.used,memory.free --format=csv,noheader); Write-Host ('GPU VRAM used,free: ' + $v); foreach($p in $ports){ try { $r=Invoke-RestMethod ('http://127.0.0.1:' + $p + '/v1/models') -Headers @{Authorization='Bearer local'} -TimeoutSec 2; Write-Host ('Port ' + $p + ' model: ' + (($r.data | ForEach-Object { $_.id }) -join ', ')) } catch {} }; exit 0"
 set "RC=%ERRORLEVEL%"
@@ -291,6 +300,7 @@ echo   strata-muse/muse-q5kxl-131k          = option 11
 echo   strata-muse/muse-strata-q4kxl-262k       = option 24 (Strata 262K CPU vision)
 echo   strata-muse/muse-strata-q4kxl-vision-262k = option 25 (Strata 262K GPU vision)
 echo   strata-muse/muse-strata-q4kxl-64k        = option 26 (Strata 64K GPU vision)
+echo   strata-muse/muse-strata-gsq-iq3s-262k     = option 27 (Strata GSQ-RCO IQ3_S 262K GPU vision)
 echo   strata-nemochonk/nemochonk-compact-128k    = option 13
 echo   strata-nemochonk/nemochonk-compact-256k    = option 14
 echo   strata-nemochonk/nemochonk-compact-256k-mtp = option 15

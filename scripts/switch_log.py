@@ -43,6 +43,7 @@ OPTIONS = {
     24: ("Muse Strata chat Q4_K_XL 262K CPU vision", "strata-muse/muse-strata-q4kxl-262k"),
     25: ("Muse Strata vision Q4_K_XL 262K GPU vision", "strata-muse/muse-strata-q4kxl-vision-262k"),
     26: ("Muse Strata fast Q4_K_XL 64K GPU vision", "strata-muse/muse-strata-q4kxl-64k"),
+    27: ("Muse Strata GSQ-RCO IQ3_S 262K GPU vision", "strata-muse/muse-strata-gsq-iq3s-262k"),
     13: ("NemoChonk Compact 128K + DMTP-5", "strata-nemochonk/nemochonk-compact-128k"),
     14: ("NemoChonk Compact 256K (MTP off)", "strata-nemochonk/nemochonk-compact-256k"),
     15: ("NemoChonk Compact 256K + DMTP-5", "strata-nemochonk/nemochonk-compact-256k-mtp"),

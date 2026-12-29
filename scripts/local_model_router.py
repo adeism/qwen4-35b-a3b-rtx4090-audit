@@ -84,6 +84,7 @@ PROFILES = {
     "muse-strata-q4kxl-262k": {"option": 24, "port": 18097, "model": "glimmer-ud-q4_k_xl"},
     "muse-strata-q4kxl-vision-262k": {"option": 25, "port": 18097, "model": "glimmer-ud-q4_k_xl"},
     "muse-strata-q4kxl-64k": {"option": 26, "port": 18097, "model": "glimmer-ud-q4_k_xl"},
+    "muse-strata-gsq-iq3s-262k": {"option": 27, "port": 18097, "model": "glimmer-gsq-rco-iq3_s"},
     "nemochonk-compact-128k": {"option": 13, "port": 18096, "model": "nemochonk-compact"},
     "nemochonk-compact-256k": {"option": 14, "port": 18096, "model": "nemochonk-compact"},
     "nemochonk-compact-256k-mtp": {"option": 15, "port": 18096, "model": "nemochonk-compact"},

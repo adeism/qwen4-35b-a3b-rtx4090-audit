@@ -355,6 +355,46 @@ reference.
   on Strata are not yet measured here. Base Qwen4/Swift remain safer defaults
   until larger repeats confirm the vendor agentic gains locally.
 
+### Everyday examples for non-technical users
+
+These assume the model is exposed through a simple app/assistant with only
+the needed tools enabled, and that irreversible actions (send, delete, pay,
+book) require explicit confirmation. The model runs locally on the RTX 4090
+class machine above, not on a phone or low-power laptop.
+
+1. **Household paperwork assistant:** rename and sort scans/PDFs, extract
+   due dates and totals from school letters, bills, and receipts, and file
+   them into folders.
+2. **Email and calendar triage:** summarize an inbox, draft replies, and
+   propose calendar entries while asking approval before sending or deleting.
+3. **Bill and shopping comparison:** open public product/utility pages in a
+   browser tool, compare options, extract fees/deadlines, and summarize the
+   trade-offs without completing checkout.
+4. **School or campus administration:** clean a spreadsheet of grades or
+   attendance, summarize announcements into tasks/events, and prepare
+   registration checklists from documents.
+5. **Small-shop customer service:** draft answers to common buyer questions,
+   check stock in a spreadsheet, generate product descriptions, and prepare
+   shipping labels for human review.
+6. **Content creator workflow:** summarize recordings, find key clips or
+   quotes, draft captions/descriptions, and organize media files by topic.
+7. **Trip planning:** collect flight/hotel options from websites, compare
+   prices and schedules, build an itinerary, and save confirmations locally.
+8. **Personal meal and fitness planning:** read a food label photo or recipe
+   image, build a weekly meal plan, track exercise/weight entries from a
+   spreadsheet, and set reminders.
+9. **Non-technical office reporting:** turn an Excel/CSV export into a
+   monthly summary, outline a meeting deck, and extract dates or clauses from
+   contracts for human review.
+10. **Community or club organizer:** manage event schedules and dues lists
+    from spreadsheets, answer repeated member questions, and draft
+    announcements while keeping member files read-only by default.
+
+These are job-fit examples, not validated production deployments. For
+high-stakes medical, legal, financial, or safety decisions, keep a human in
+the loop and use the permission-scope guardrails as a safety layer, not as a
+replacement for professional advice.
+
 ## Artifacts
 
 - Raw per-run JSON/Markdown/HTML:

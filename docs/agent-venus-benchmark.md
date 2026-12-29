@@ -280,6 +280,81 @@ not exercised.
 - No Agent-Venus server is left running; the previously active Muse Glimmer
   Strata server (`:18097`, `glimmer-gsq-rco-iq3_s`) was restored.
 
+## Why choose Agent-Venus over other Qwen models?
+
+### What the local measurements show (n=1 per preset, 16 cases, RTX 4090)
+
+| Stack / model | Passed (low / xhigh) | Overall score (low / xhigh) | Median decode tok/s (low / xhigh) | Peak VRAM |
+| :--- | ---: | ---: | ---: | ---: |
+| Agent-Venus-35BA3B IQ4_XS, Strata custom + MTP, 32K | 14/16 / 15/16 | 96.4% / 98.4% | 287.4 / 289.0 | 22,083-22,084 MiB |
+| Qwen4-35B-A3B UD-IQ4_XS, Strata DFlash2 (baseline) | 15/16 / 15/16 | 93.8% / 93.8% | 352.4 / 350.4 | 22,852-22,853 MiB |
+| Agent-Venus-35BA3B IQ4_XS, llama.cpp b13806 + MTP, 32K | 14/16 / 12/16 | 89.1% / 79.7% | 190.0 / 194.0 | 21,649 MiB |
+
+The local harness is a small, single-run, temperature-1.0 sample and is not a
+general-capability proof. On it, Agent-Venus passed every tool-calling,
+prompt-injection, bilingual JSON, Python fix, and DB guardrail case; its
+remaining failures vs the Qwen4 baseline under Strata are mainly the
+harness's `fmt.Sprintf` quote check and one missing `ip route`/`bridge vlan`
+mention.
+Qwen4 base on Strata DFlash2 is faster in decode (~350-352 vs ~287-289 tok/s),
+so Agent-Venus is a **capability/specialization pick, not a throughput pick**.
+
+### Vendor positioning vs base Qwen4-35B-A3B (source: model card / arXiv:2612.39625)
+
+Agent-Venus-35BA3B is a post-training of `Qwen/Qwen4-35B-A3B`, so it keeps the
+same 35B-A3B MoE backbone, multimodal image/video support, and 256K serving /
+1M max context footprint. Its claimed differentiation is agentic work and
+scope safety, not raw model size:
+
+- **Agent/tool/computer-use gains over Qwen4 base:** SkillsBench 69.9 vs 58.9,
+  Skill-Use 76.3 vs 67.8, AutomationBench 59.8 vs 53.0, MCP-Atlas 85.7 vs 83.0,
+  Toolathlon-Verified 75.3 vs 73.1, SaaS-Bench 76.9 vs 61.6, OSWorld-Verified
+  83.1 vs 61.2, WeaveBench 79.0 vs 55.7, mean across 20 capability benchmarks
+  64.3 vs 57.3.
+- **Permission-scope safety:** trained to stay inside authorized tool scope;
+  our local indirect prompt-injection and DB read-only guardrail cases passed
+  on both engines.
+- **Effort control:** `reasoning_effort` supports `off/low/high/xhigh`; low
+  for routine loops and xhigh for hard tasks. Locally Strata `low` used 8,504
+  completion tokens vs 12,686 for `xhigh` across the 16 suites.
+- **Same-family practicality:** Apache 2.0, same Qwen4 architecture; with the
+  fork patch it runs on Strata at ~22.1 GiB peak VRAM on the RTX 4090.
+
+### When to choose Agent-Venus instead of another Qwen
+
+Use **Agent-Venus-35BA3B** when the job is agentic/tool-heavy and
+permission-scope matters: MCP or multi-step tool calling, workflow automation,
+browser/GUI/computer-use style tasks, workspace/file work, or a local
+assistant that must balance helpfulness with refusing out-of-scope tool
+actions. It also fits when you want one Apache-2.0 Qwen4-family model with
+thinking-effort control and image/video input, without moving to a larger model
+class.
+
+Keep **base Qwen4-35B-A3B (UD-IQ4_XS + DFlash2)** for pure throughput,
+low-latency structured JSON/code bursts, or when you want the lower-risk
+existing stack without a fork patch (~350 tok/s decode in our baseline vs
+~287-289 for Agent-Venus). Keep **Swift-Qwen4** / the existing daily 262K
+coding stack where its tuned long-context coding behavior is already the
+reference.
+
+### Caveats before choosing it
+
+- **Weak terminal/CLI claim:** vendor Terminal-Bench 4.1 is only 12.1% (vs
+  39.4% for DeepSeek-V4.1-Flash-1017), although Terminal-Bench 2.1 is 86.7%.
+  Our simple bash/Python probes passed; do not assume strong real terminal
+  agent reliability.
+- **Over-refusal trade-off:** vendor OR-Bench-AA compliance is 63.9% vs 74.6%
+  for Qwen4 base. The local benign sysadmin check passed, but a broader prompt
+  set should be tested before replacing a general assistant.
+- **Reasoning loops / caps:** at temperature 1.0, the llama.cpp run hit
+  long-reasoning loops on the Proxmox prompt (2,717 and 5,464 reasoning tokens
+  in diagnostic caps); the default `xhigh` is token-hungry (12,686 tokens vs
+  8,504 for `low` on Strata).
+- **Bring-up cost:** public Strata 0.2.46 needs the `agent-venus` fork patch
+  for this single-file GGUF on 24 GB; vision and long-context (>32K) behavior
+  on Strata are not yet measured here. Base Qwen4/Swift remain safer defaults
+  until larger repeats confirm the vendor agentic gains locally.
+
 ## Artifacts
 
 - Raw per-run JSON/Markdown/HTML:

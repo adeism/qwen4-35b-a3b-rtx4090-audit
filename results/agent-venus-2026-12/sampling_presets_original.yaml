@@ -1,0 +1,44 @@
+# Official sampling & reasoning_effort presets for Agent-Venus-35BA3B
+# Reference: https://huggingface.co/inclusionAI/Agent-Venus-35BA3B#recommended-inference-settings
+
+presets:
+  thinking_xhigh:
+    description: "Official default — maximum reasoning depth (Agent-Venus-35BA3B default)"
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 0.0
+    max_tokens: 2048
+    chat_template_kwargs:
+      reasoning_effort: "xhigh"
+
+  thinking_high:
+    description: "Balanced thinking effort for daily agentic & coding tasks"
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 0.0
+    max_tokens: 1536
+    chat_template_kwargs:
+      reasoning_effort: "high"
+
+  thinking_low:
+    description: "Low-latency planner mode — cuts reasoning tokens while keeping tool accuracy"
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 20
+    presence_penalty: 0.0
+    max_tokens: 1024
+    chat_template_kwargs:
+      reasoning_effort: "low"
+
+  non_thinking_off:
+    description: "Direct non-thinking mode (fastest TTFT & lowest token budget)"
+    temperature: 0.7
+    top_p: 0.80
+    top_k: 20
+    presence_penalty: 1.5
+    max_tokens: 1024
+    chat_template_kwargs:
+      reasoning_effort: "off"
+      enable_thinking: false

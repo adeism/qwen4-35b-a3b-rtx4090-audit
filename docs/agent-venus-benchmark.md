@@ -3,8 +3,10 @@
 Ran the user-provided `agent-venus-35ba3b-bench` v0.1.0 harness against
 **Agent-Venus-35BA3B** (`bartowski/Agent-Venus-35BA3B-GGUF:IQ4_XS`) on the
 RTX 4090, plus an indicative baseline of **Qwen4-35B-A3B UD-IQ4_XS** on the
-local Strata DFlash2 server. All numbers below are single-run measurements on
-this machine; the harness sampling presets use temperature 1.0 / top_p 0.95 /
+local Strata DFlash2 server. The same Agent-Venus file was then brought up on
+the **Strata main engine** (public 0.2.46 plus a small fork patch; see the
+Strata section below). All numbers below are single-run measurements on this
+machine; the harness sampling presets use temperature 1.0 / top_p 0.95 /
 top_k 20, so repeated runs are not deterministic.
 
 ## Provenance
@@ -151,6 +153,108 @@ Key observations:
    drafters; treat as indicative only. Both fit 24 GB (Venus peak 21,649 MiB,
    Qwen4 Strata peak 22,857 MiB).
 
+## Strata bring-up (2026-12-30, later the same day)
+
+**Answer: yes, Agent-Venus-35BA3B now runs on the Strata engine.** Public
+Strata 0.2.46 already contained most of the single-file Qwen4 bundle work
+(C3/C4: 912 tensors, embedded PLE, embedded blk.40, direct-native on CUDA),
+but the launcher/plan path did not recognize this file as a custom Qwen4
+bundle, setup would have fetched the standard BF16 MTP instead of using
+Agent-Venus's own blk.40, and the engine's native merged-tensor split rejects
+the 4-D trailing-singleton tensors this community GGUF stores on every copied
+tensor. A fork patch was therefore made in **`adeism/Strata`**, branch
+**`agent-venus`**, commit **`4a1f314fb`**
+(<https://github.com/adeism/Strata/tree/agent-venus>; worktree
+`D:\Github\Strata-venus`, based on upstream `main` `60ae5d102`, one Dockerfile
+commit past `v0.2.46`).
+
+Installed Strata was updated with the official signed feed:
+`strata update --feed https://github.com/Niko1221/Strata/releases/download/v0.2.46/strata-feed.json --yes`
+(Control 0.1.96 -> 0.1.98; Qwen4 q4_lite engine 0.1.94 -> 0.1.97). The
+`q4_lite` engine auto-rolled back to 0.1.94 during the first failed load; the
+full harness run below ran on **engine 0.1.94**, then a smoke test on
+**engine 0.1.97** also loaded and answered `OK` after the same prepared files
+were used (engine state left pinned to 0.1.97).
+
+### Fork patch (branch `agent-venus`, commit `4a1f314fb`)
+
+- `terminal/strata_control/models.py`: `plan_import` recognizes a 912-tensor
+  single-file `qwen4exp` bundle as a custom build of Qwen4-35B-A3B
+  (`UD-Q4_K_XL` settings, `basis=qwen4_single_file_bundle`) so
+  `strata launch --model-path FILE --custom-label NAME` works and reports
+  **nothing to download**.
+- `terminal/strata_control/qwen4_family.py`: `ple_have_own` sees the embedded
+  PLE table; `single_file_bundle_info` helper; header validation reports
+  `trailing_singleton_dims`.
+- `terminal/setup.py`: maps the picked file to both shard roles; builds the
+  MTP runtime from the embedded blk.40 (`mtp-rt-blk40`, via
+  `qwen4_mtp_rt.py --experts native`) instead of downloading Qwen's BF16 MTP;
+  disables direct-native for 4-D bundles and uses the 40-block trunk view
+  (`trunk40.gguf`) plus a table-only PLE GGUF; registers the new prep stamp.
+- `terminal/tools/qwen4_ple_gguf.py` (new): extracts
+  `per_layer_token_embd.weight` into a table-only GGUF with trailing singleton
+  dims trimmed (`general.architecture=strata-ple`, 10.73 GiB) so the engine's
+  `--ple-gguf` reader does not hit its merged-tensor shape check on the 4-D
+  original file.
+- `terminal/strata_cli/launch/modelstate.py`: launch plan no longer reports a
+  false 11.5 GB PLE download when the table is inside the single-file bundle.
+- `tools/packaging/package_terminal.py`: adds `qwen4_ple_gguf` to the bundled
+  preparation tools.
+
+The patched Control files were copied into the installed
+`components\control\0.1.98` (originals backed up in temp) so the local
+`strata` command works now; a Strata reinstall/update overwrites those files
+until the fork branch is merged or rebuilt.
+
+### Strata launch
+
+```powershell
+strata launch --model-path "D:\StrataModels\agent-venus-35ba3b\Agent-Venus-35BA3B-IQ4_XS.gguf" `
+  --custom-label "Agent-Venus-35BA3B-IQ4_XS" --context 32768 --vision off `
+  --mtp on --drafting mtp --effort high --tune skip --access local --port 8080 `
+  --no-tui --yes
+```
+
+Result: `Ready: http://127.0.0.1:8080`, model id
+`qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs`, `Drafting: MTP`, engine log
+confirms `session is up`, `PLE on, table 160003584 rows of ...ple-table.gguf`,
+`every expert is in the GPU cache (10240 of 10240)`, and ~1,980 MiB free VRAM
+after load (nvidia-smi 22,060-22,158 MiB used including desktop). Config and
+logs: `results/agent-venus-2026-12/strata-server/` (installed config was
+written to `components\control\0.1.96\strata-qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs.json`;
+prepared files live under
+`D:\Strata0236\data\models\qwen4-35b-a3b\prepared\UD-Q4_K_XL\qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs\`:
+`trunk40.gguf` 18.83 GB, `ple-table.gguf` 10.73 GB, `mtp-rt-blk40`,
+`expert-profile-40x256.bin`; pack under
+`D:\Strata0236\data\packs\qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs\`).
+Vision was kept off for this bring-up (`--vision off`); the `mmproj` file was
+not exercised.
+
+### Strata harness results (stock presets, 32K ctx, KV int8, MTP, engine 0.1.94)
+
+| Preset (max_tokens) | Passed | Overall score | Median decode tok/s | Median TTFT ms | Total completion tokens | Avg thinking ratio | Peak VRAM MiB |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `thinking_low` (1024) | 14/16 | 96.4% | 287.4 | 110.7 | 8,504 | 59.8% | 22,083 |
+| `thinking_xhigh` (2048) | 15/16 | 98.4% | 289.0 | 118.3 | 12,686 | 61.0% | 22,084 |
+
+- Decode is ~287-289 tok/s vs llama.cpp's 190-197 tok/s on the same 24 GB card
+  (about +47-51%), with lower median TTFT (111-118 ms vs 180-183 ms). This is
+  the same model file on the same machine, but different engine stack,
+  quantization layout (original Q4_0 PLE/experts vs pack), context layout and
+  scheduler; treat as an indicative engine comparison, not a controlled model
+  A/B.
+- `thinking_low` failures: `work_proxmox_vlan_bridge` scored 2/3 (the regex
+  check for `ip route`/`bridge vlan` had no match in its 918-token answer,
+  not a cap) and `work_go_pgx_sqli_and_ctx` scored 3/4 only because the
+  explanation quoted `fmt.Sprintf` (the same evaluator false negative).
+- `thinking_xhigh`: only `work_go_pgx_sqli_and_ctx` (3/4) failed on that same
+  `fmt.Sprintf` quote check; no truncation failures at 2048 tokens.
+- Peak VRAM 22,083-22,084 MiB (harness 0.25 s tracker, including desktop and
+  other processes); engine log reported ~1,944-1,980 MiB free after load.
+  The server was stopped after the smoke test; the Muse Glimmer server on
+  `:18097` was restored with `choose-model.bat 27` (18.7 GiB used, `:8080`
+  clear).
+
 ## Verdict for this test
 
 - Agent-Venus-35BA3B is usable on the RTX 4090 via llama.cpp b13806 +
@@ -163,6 +267,14 @@ Key observations:
   max_tokens=2048 cap is shorter than this model's default reasoning traces.
   If reusing the harness for agent workloads, raise `max_tokens` (4096-8192)
   or set a reasoning budget, and run multiple seeds for stable pass rates.
+- On Strata (fork branch `agent-venus`, commit `4a1f314fb`), the same
+  Agent-Venus IQ4_XS file runs and answers on the RTX 4090 at ~287-289 tok/s
+  decode (median control), with 14/16 (96.4%) on stock `low` and 15/16
+  (98.4%) on stock `xhigh`; the only consistent failure is the harness's
+  `fmt.Sprintf` quote check (plus an extra missing `ip route`/`bridge vlan`
+  mention in the low run). The fork patch is required on public 0.2.46 for
+  launch recognition, in-file MTP selection and 4-D trailing-singleton
+  handling.
 - No Agent-Venus server is left running; the previously active Muse Glimmer
   Strata server (`:18097`, `glimmer-gsq-rco-iq3_s`) was restored.
 
@@ -178,8 +290,12 @@ Key observations:
   - `baseline-qwen4-strata-dflash2-thinking_xhigh/`
   - `diag-baseline-qwen4-strata-dflash2-thinking_low_4k/`
   - `diag-baseline-qwen4-strata-dflash2-thinking_xhigh_8k/`
+  - `strata-custom-agent-venus-thinking_low/`
+  - `strata-custom-agent-venus-thinking_xhigh/`
+- `results/agent-venus-2026-12/strata-server/` - Strata launch config,
+  installed custom run config and engine log (trunk + PLE-only + MTP).
 - `results/agent-venus-2026-12/runs-summary.json` - machine-readable summary of
-  all 8 runs including failed cases.
+  all 10 runs including failed cases.
 - `results/agent-venus-2026-12/compare_low_vs_xhigh.md` - stock Venus low vs
   xhigh comparison from the harness `compare` command.
 - `results/agent-venus-2026-12/server-llamacpp-b13806/` - Venus launch script

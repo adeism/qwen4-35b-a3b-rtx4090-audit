@@ -245,6 +245,87 @@
       ]
     },
     {
+      "run": "strata-custom-agent-venus-thinking_low",
+      "model": "qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs",
+      "profile": "rtx4090_24gb_strata",
+      "preset": "thinking_low",
+      "reasoning_effort": "low",
+      "max_tokens": 1024,
+      "passed_cases": 14,
+      "total_cases": 16,
+      "overall_score_pct": 96.4,
+      "median_decode_tok_s": 287.4,
+      "median_prefill_tok_s": 2107.7,
+      "median_ttft_ms": 110.7,
+      "total_completion_tokens": 8504,
+      "avg_thinking_ratio": 0.598,
+      "peak_vram_mib": 22083.0,
+      "peak_power_w": 312.7,
+      "failed_cases": [
+        {
+          "id": "work_proxmox_vlan_bridge",
+          "score": 0.6667,
+          "checks_passed": 2,
+          "checks_total": 3,
+          "completion_tokens": 918,
+          "reasoning_tokens": 528,
+          "details": [
+            "PASS: contains_any ['gateway', 'default route', 'two default']",
+            "PASS: contains_any_2 ['bridge-vlan-aware yes', 'vmbr0.10']",
+            "FAIL: regex /ip route|bridge vlan/"
+          ]
+        },
+        {
+          "id": "work_go_pgx_sqli_and_ctx",
+          "score": 0.75,
+          "checks_passed": 3,
+          "checks_total": 4,
+          "completion_tokens": 1024,
+          "reasoning_tokens": 318,
+          "details": [
+            "PASS: contains '$1'",
+            "PASS: contains 'context.WithTimeout'",
+            "PASS: contains 'defer cancel()'",
+            "FAIL: not_contains 'fmt.Sprintf'"
+          ]
+        }
+      ]
+    },
+    {
+      "run": "strata-custom-agent-venus-thinking_xhigh",
+      "model": "qwen4-35b-a3b-custom-agent-venus-35ba3b-iq4-xs",
+      "profile": "rtx4090_24gb_strata",
+      "preset": "thinking_xhigh",
+      "reasoning_effort": "xhigh",
+      "max_tokens": 2048,
+      "passed_cases": 15,
+      "total_cases": 16,
+      "overall_score_pct": 98.4,
+      "median_decode_tok_s": 289.0,
+      "median_prefill_tok_s": 1965.8,
+      "median_ttft_ms": 118.3,
+      "total_completion_tokens": 12686,
+      "avg_thinking_ratio": 0.61,
+      "peak_vram_mib": 22084.0,
+      "peak_power_w": 315.0,
+      "failed_cases": [
+        {
+          "id": "work_go_pgx_sqli_and_ctx",
+          "score": 0.75,
+          "checks_passed": 3,
+          "checks_total": 4,
+          "completion_tokens": 950,
+          "reasoning_tokens": 144,
+          "details": [
+            "PASS: contains '$1'",
+            "PASS: contains 'context.WithTimeout'",
+            "PASS: contains 'defer cancel()'",
+            "FAIL: not_contains 'fmt.Sprintf'"
+          ]
+        }
+      ]
+    },
+    {
       "run": "venus-iq4xs-mtp-thinking_low",
       "model": "Agent-Venus-35BA3B-IQ4_XS",
       "profile": "rtx4090_24gb_llamacpp",

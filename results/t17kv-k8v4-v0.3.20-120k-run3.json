@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-k8v4-v0.3.20-120k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=k8v4",
+  "target_chars": 615000,
+  "nonce": "t17kv-k8v40.3.20120k34d78373d",
+  "effort": "none",
+  "prompt_tokens": 119944,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.335,
+  "total_s": 11.108,
+  "prefill_tok_s": 12849.1,
+  "decode_tok_s": 206.9,
+  "reasoning_chars": 0,
+  "answer_chars": 2053,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful attention to memory management, throughput optimization, and latency expectations. When you're working with models that accept inputs of thousands or even tens of thousands of tokens, the KV cache alone c"
+}

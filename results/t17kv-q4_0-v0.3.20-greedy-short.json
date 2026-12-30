@@ -1,0 +1,16 @@
+{
+  "case": "short",
+  "chars": 0,
+  "effort": "none",
+  "model": "Qwen4-35B-A3B RadixArk NVFP4",
+  "prompt_tokens": 78,
+  "completion_tokens": 256,
+  "reasoning_chars": 0,
+  "answer_chars": 879,
+  "answer_sha256": "8a249bfd7e871ed0fbb66a5e4507fd0fec35eea5a71d9807e6edc6e33330d901",
+  "answer": "We are told:\n\n- There are **17 boxes**.\n- Each box originally has **24 pencils**.\n- **9 pencils are removed from every box**.\n- Then, **5 boxes are sold** (meaning those 5 boxes are taken away entirely).\n- We need to find **how many pencils are left**.\n\n---\n\n### Step 1: Calculate pencils remaining per box after removal\n\nEach box starts with 24 pencils.\n\nRemove 9 pencils from each box:\n\n→ 24 - 9 = **15 pencils per box**\n\n---\n\n### Step 2: Calculate total pencils left in all boxes before selling any\n\nThere are 17 boxes, each now has 15 pencils:\n\n→ 17 × 15 = **255 pencils**\n\n---\n\n### Step 3: Subtract the pencils in the 5 boxes that are sold\n\nEach sold box has 15 pencils (since we already removed 9 from each before selling).\n\nSo, pencils removed by selling 5 boxes:\n\n→ 5 × 15 = **75 pencils**\n\n---\n\n### Step 4: Subtract to find pencils left\n\nTotal pencils before selling: 25",
+  "reasoning_head": "",
+  "finish_reason": "length",
+  "t_first_token_s": 0.173,
+  "total_s": 0.919
+}

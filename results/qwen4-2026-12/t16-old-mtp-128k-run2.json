@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-mtp-128k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 old mtp",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.211,
+  "t_first_content_s": 14.939,
+  "total_s": 15.956,
+  "prefill_tok_s": 8438.7,
+  "decode_tok_s": 210.4,
+  "reasoning_chars": 591,
+  "answer_chars": 1156,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in managing the KV cache, because that cache, not compute, is what runs out first. A model that can comfortably serve thirty short requests may only fit four requests whose contexts stretch into the tens of thousands of tokens, and the difference is not a rounding error but a hard cliff where the allocator either fragments or refuses wo"
+}

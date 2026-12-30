@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-nvfp4-v0.3.20-233k-run2",
+  "engine": "basalt-rtx40 0.3.20 kv=nvfp4",
+  "target_chars": 1200000,
+  "nonce": "t17kv-nvfp40.3.20233k2ae27487e",
+  "effort": "none",
+  "prompt_tokens": 233831,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.958,
+  "total_s": 19.884,
+  "prefill_tok_s": 13021.0,
+  "decode_tok_s": 190.5,
+  "reasoning_chars": 0,
+  "answer_chars": 1905,
+  "answer": "Scheduling long prompts on a single GPU demands careful attention to memory bandwidth, batch composition, and the fundamental tension between throughput and latency. When you're working with sequences that stretch into the thousands or tens of thousands of tokens, the KV cache becomes the dominant c"
+}

@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-q4_0-v0.3.20-233k-run1",
+  "engine": "basalt-rtx40 0.3.20 kv=q4_0",
+  "target_chars": 1200000,
+  "nonce": "t17kv-q4_00.3.20233k1a4483474",
+  "effort": "none",
+  "prompt_tokens": 233832,
+  "completion_tokens": 368,
+  "t_first_token_s": 18.225,
+  "total_s": 20.201,
+  "prefill_tok_s": 12830.4,
+  "decode_tok_s": 185.7,
+  "reasoning_chars": 0,
+  "answer_chars": 2129,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When a model must process contexts stretching into tens or hundreds of thousands of tokens, the dominant constraint is no longer raw throughput but the finite c"
+}

@@ -1,0 +1,15 @@
+{
+  "label": "t16-new-mtp-128k-run3",
+  "engine": "strata 0.2.47 engine 0.1.99 new mtp",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.211,
+  "t_first_content_s": 15.072,
+  "total_s": 15.964,
+  "prefill_tok_s": 8438.8,
+  "decode_tok_s": 209.4,
+  "reasoning_chars": 722,
+  "answer_chars": 970,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache whose footprint grows linearly with sequence length and often dwarfs the model weights themselves, so the first question any scheduler must answer is not \"how many requests can I run\" but \"how much cache can I afford"
+}

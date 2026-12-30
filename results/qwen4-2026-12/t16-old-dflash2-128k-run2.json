@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-dflash2-128k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 old dflash2",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.172,
+  "t_first_content_s": 15.16,
+  "total_s": 15.888,
+  "prefill_tok_s": 8462.6,
+  "decode_tok_s": 213.9,
+  "reasoning_chars": 841,
+  "answer_chars": 848,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. Weights are fixed; activations are transient; but the KV cache grows linearly with sequence length and batch size, and once you cross a few thousand tokens per request the cache becomes the dominant consumer of VRAM. That means the real question is not \"how many requests can I run at once\" b"
+}

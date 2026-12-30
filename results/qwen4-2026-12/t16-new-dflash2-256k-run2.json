@@ -1,0 +1,15 @@
+{
+  "label": "t16-new-dflash2-256k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 new dflash2",
+  "prompt_tokens": 233815,
+  "completion_tokens": 368,
+  "t_first_token_s": 29.76,
+  "t_first_content_s": 30.185,
+  "total_s": 31.842,
+  "prefill_tok_s": 7856.8,
+  "decode_tok_s": 176.2,
+  "reasoning_chars": 328,
+  "answer_chars": 1567,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-packing problem disguised as a throughput problem. When you have one device and a queue of requests whose lengths vary by an order of magnitude, the naive approach — process each prompt to completion before starting the next — leaves the hardware idle most of the time, because decoding is memory-bandwidth bound and the compute units"
+}

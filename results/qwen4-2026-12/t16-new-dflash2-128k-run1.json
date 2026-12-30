@@ -1,0 +1,15 @@
+{
+  "label": "t16-new-dflash2-128k-run1",
+  "engine": "strata 0.2.47 engine 0.1.99 new dflash2",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 13.747,
+  "t_first_content_s": 14.369,
+  "total_s": 15.624,
+  "prefill_tok_s": 8723.8,
+  "decode_tok_s": 195.5,
+  "reasoning_chars": 364,
+  "answer_chars": 1376,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem before it is a compute problem. A prompt of tens of thousands of tokens produces a key-value cache that grows linearly with sequence length and with the number of layers and attention heads, and on a single device that cache competes directly with the model weights for the same finite pool of high-bandwidth memory"
+}

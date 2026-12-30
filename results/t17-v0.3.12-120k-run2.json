@@ -1,0 +1,16 @@
+{
+  "label": "t17-v0.3.12-120k-run2",
+  "engine": "basalt-rtx40 0.3.12 kv=int8",
+  "target_chars": 615000,
+  "nonce": "t170.3.12120k248dc18c6",
+  "effort": "none",
+  "prompt_tokens": 119938,
+  "completion_tokens": 368,
+  "t_first_token_s": 10.258,
+  "total_s": 12.069,
+  "prefill_tok_s": 11692.0,
+  "decode_tok_s": 202.7,
+  "reasoning_chars": 0,
+  "answer_chars": 2002,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of engineering challenges that sit at the intersection of memory management, batch scheduling, and latency optimization. When you're working with a single GPU, the fundamental constraint is VRAM capacity, and long-context prompts quickly "
+}

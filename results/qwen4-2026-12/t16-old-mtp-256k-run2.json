@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-mtp-256k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 old mtp",
+  "prompt_tokens": 233816,
+  "completion_tokens": 368,
+  "t_first_token_s": 29.951,
+  "t_first_content_s": 30.533,
+  "total_s": 32.007,
+  "prefill_tok_s": 7806.7,
+  "decode_tok_s": 178.5,
+  "reasoning_chars": 451,
+  "answer_chars": 1376,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is fundamentally a memory-management problem wearing the costume of a scheduling problem. The prompt itself is cheap to think about in terms of compute — a few thousand tokens of prefill is a burst of matrix multiplication the accelerator handles easily — but the cost arrives afterward, in the key-value cache that has to persist for the entire generation. A "
+}

@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-k8v5-v0.3.20-120k-run1",
+  "engine": "basalt-rtx40 0.3.20 kv=k8v5",
+  "target_chars": 615000,
+  "nonce": "t17kv-k8v50.3.20120k12f2f9d50",
+  "effort": "none",
+  "prompt_tokens": 119944,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.594,
+  "total_s": 11.477,
+  "prefill_tok_s": 12502.3,
+  "decode_tok_s": 194.9,
+  "reasoning_chars": 0,
+  "answer_chars": 1961,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration between memory management, batch composition, and throughput optimization. When you're working with large language models that consume significant portions of VRAM just to hold their weights"
+}

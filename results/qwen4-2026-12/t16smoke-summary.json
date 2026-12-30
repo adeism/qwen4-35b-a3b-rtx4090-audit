@@ -1,0 +1,10 @@
+﻿[
+    {
+        "variant":  "old",
+        "cell":  "128k",
+        "arm":  "dflash2",
+        "ctx":  131072,
+        "ok":  false,
+        "error":  "start failed"
+    }
+]

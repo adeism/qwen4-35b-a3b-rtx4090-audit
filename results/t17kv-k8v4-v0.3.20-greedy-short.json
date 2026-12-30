@@ -1,0 +1,16 @@
+{
+  "case": "short",
+  "chars": 0,
+  "effort": "none",
+  "model": "Qwen4-35B-A3B RadixArk NVFP4",
+  "prompt_tokens": 78,
+  "completion_tokens": 155,
+  "reasoning_chars": 0,
+  "answer_chars": 462,
+  "answer_sha256": "916c380f3f2a5808e7fb795a8e89da7c952b74ae564124e9b8f978268597294f",
+  "answer": "## Step-by-Step Solution\n\n**Step 1: Find total pencils initially.**\n17 boxes × 24 pencils per box = 408 pencils\n\n**Step 2: Find pencils remaining in each box after removal.**\n24 - 9 = 15 pencils per box\n\n**Step 3: Find total pencils after removal from all boxes.**\n17 boxes × 15 pencils = 255 pencils\n\n**Step 4: Find pencils in the 5 boxes that are sold.**\n5 boxes × 15 pencils = 75 pencils sold\n\n**Step 5: Find pencils left.**\n255 - 75 = 180 pencils\n\nFINAL: 180",
+  "reasoning_head": "",
+  "finish_reason": "stop",
+  "t_first_token_s": 0.196,
+  "total_s": 0.617
+}

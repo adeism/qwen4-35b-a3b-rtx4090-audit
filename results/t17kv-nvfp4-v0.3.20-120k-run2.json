@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-nvfp4-v0.3.20-120k-run2",
+  "engine": "basalt-rtx40 0.3.20 kv=nvfp4",
+  "target_chars": 615000,
+  "nonce": "t17kv-nvfp40.3.20120k2317d09b7",
+  "effort": "none",
+  "prompt_tokens": 119944,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.336,
+  "total_s": 11.14,
+  "prefill_tok_s": 12846.9,
+  "decode_tok_s": 203.5,
+  "reasoning_chars": 0,
+  "answer_chars": 1947,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency fairness. When you're working with a single GPU, every decision about how to batch, chunk, and prioritize incoming requests has outsized consequences because "
+}

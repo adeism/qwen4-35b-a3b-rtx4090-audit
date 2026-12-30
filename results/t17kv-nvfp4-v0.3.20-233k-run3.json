@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-nvfp4-v0.3.20-233k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=nvfp4",
+  "target_chars": 1200000,
+  "nonce": "t17kv-nvfp40.3.20233k354b4a8d6",
+  "effort": "none",
+  "prompt_tokens": 233832,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.971,
+  "total_s": 19.734,
+  "prefill_tok_s": 13011.5,
+  "decode_tok_s": 208.2,
+  "reasoning_chars": 0,
+  "answer_chars": 1736,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency fairness. When you're working with a single GPU, the constraints are physical and unforgiving: you have a fixed amount of VRAM, a fixed number of CUDA cores, "
+}

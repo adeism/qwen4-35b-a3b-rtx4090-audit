@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-nvfp4-v0.3.20-120k-run1",
+  "engine": "basalt-rtx40 0.3.20 kv=nvfp4",
+  "target_chars": 615000,
+  "nonce": "t17kv-nvfp40.3.20120k162c05ba2",
+  "effort": "none",
+  "prompt_tokens": 119943,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.487,
+  "total_s": 11.281,
+  "prefill_tok_s": 12642.5,
+  "decode_tok_s": 204.6,
+  "reasoning_chars": 0,
+  "answer_chars": 2078,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful orchestration of memory, compute, and time. When a model must process sequences that stretch into thousands or even tens of thousands of tokens, the naive approach of running requests sequentially quickly"
+}

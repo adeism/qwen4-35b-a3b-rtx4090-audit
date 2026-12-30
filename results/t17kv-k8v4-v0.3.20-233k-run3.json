@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-k8v4-v0.3.20-233k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=k8v4",
+  "target_chars": 1200000,
+  "nonce": "t17kv-k8v40.3.20233k358d06423",
+  "effort": "none",
+  "prompt_tokens": 233832,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.998,
+  "total_s": 19.917,
+  "prefill_tok_s": 12992.3,
+  "decode_tok_s": 191.2,
+  "reasoning_chars": 0,
+  "answer_chars": 2014,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that differ substantially from serving short, latency-sensitive requests. When a single prompt consumes thousands of tokens of context, the memory footprint of the key-value cache alone can dominate available VRAM, forcing e"
+}

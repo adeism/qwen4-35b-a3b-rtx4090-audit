@@ -1,0 +1,38 @@
+[
+  {
+    "label": "none",
+    "effort": "none",
+    "wall_s": 3.58,
+    "completion_tokens": 905,
+    "decode_tok_s": 319.7,
+    "reasoning_chars": 0,
+    "correct": 2,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 5,
+      "C": 259,
+      "D": 14,
+      "E": 118,
+      "F": 89
+    }
+  },
+  {
+    "label": "high",
+    "effort": "high",
+    "wall_s": 12.32,
+    "completion_tokens": 5127,
+    "decode_tok_s": 423.9,
+    "reasoning_chars": 8055,
+    "correct": 6,
+    "of": 6,
+    "answer": {
+      "A": 401,
+      "B": 4,
+      "C": 269,
+      "D": 385,
+      "E": 115,
+      "F": 89
+    }
+  }
+]

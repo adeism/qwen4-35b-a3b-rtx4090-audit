@@ -193,6 +193,64 @@ The snapshot above was captured before T1–T6 completed (see `README.md` and
   greedy parity re-check on 0.1.89, Swift decode follow-up, Basalt v0.3.16
   retest, llama.cpp b13586 test.
 
+## 2026-12-31 addendum — T16 done (Strata 0.2.47 / engine 0.1.99, Unsloth Dynamic v3.5) and T17 done (Basalt v0.3.20)
+
+- **Strata update:** local 0.2.46 / Control 0.1.98 / Qwen4 engine 0.1.97 ->
+  **0.2.47 / Control 0.1.99 / Qwen4 engine 0.1.99** via explicit
+  `--feed https://github.com/Niko1221/Strata/releases/download/v0.2.47/strata-feed.json`
+  (sequence 173; default feed sequence 172 offered 0.2.46/0.1.97, already
+  installed). Engine 0.1.97 retained; Control 0.1.99 is stock upstream (the
+  agent-venus fork patch in Control 0.1.98 is not carried over; 0.1.98 folder
+  retained). Logs `logs/strata-update-20261231-*`; backup
+  `logs/configs/backup-strata-0.2.46-20261231/` (47 files).
+- **T16 — Unsloth Dynamic v3.5 `UD-Q4_K_XL` vs old revision on engine
+  0.1.99 (DONE):** old `3260a77d`/snapshot `85a51187` vs v3.5 `e1bd2361`
+  (shard 1 25,096,552,544 B, +377 MB; `token_embd` IQ4_NL->Q8_0, `output`
+  Q6_K->Q8_0; `blk.40` MTP bytes byte-identical; `UD-IQ4_XS` unchanged by
+  v3.5). 24 runs: 128K/256K x DFlash2/MTP x n=3. **Speed neutral within
+  noise:** DFlash2 prefill +6.4% @128K (marginal; without old run1 outlier
+  +0.1%), +3.6% @256K; MTP +0.2%/-0.9%; decode +1.8..+2.6% (all <5%);
+  acceptance DFlash2 +1.6/+1.4 pp, MTP -2.6/-5.3 pp; VRAM ~17.1 GiB both.
+  Quality: needle 4/4 both cells; six-problem high old 6/6,6/6 vs v3.5
+  5/6,6/6, xhigh 6/6 both, off noisy (4,4 vs 5,3); reasoning tokens in the
+  n=2 high/xhigh samples trend lower on v3.5 (high ~1,241 vs ~2,368 est;
+  xhigh ~640 vs ~1,312) but variance too large to confirm the 10-20% claim;
+  strict JSON old 1/2 valid vs v3.5 0/2 (both v3.5 replies wrapped in a
+  markdown fence); greedy long 233K identical (`565339bc...`), short both
+  `FINAL: 180` but text differs. **Engine 0.1.99 caveat:** Q4_K_XL opened
+  only 5,019/10,240 expert slots (49%) leaving ~8.4-8.6 GiB VRAM free; same
+  for both variants, so absolute numbers are not comparable to T14 (0.1.89,
+  ~23.6 GiB). Report: [`engines/strata-q4kxl-v35.md`](engines/strata-q4kxl-v35.md);
+  raw `results/qwen4-2026-12/t16-strata-0.1.99-2026-12-31.json`,
+  `t16-*-run*.json`, `t16q-*`, `logs/t16-*.engine.log`.
+- **T17 — Basalt-RTX40 v0.3.12 -> v0.3.20 on RadixArk NVFP4 (DONE):**
+  v0.3.20 zip SHA-256 `7e06b403...f8e577`, extracted to
+  `D:\basalt-rtx40\v0.3.20\...`, own `.venv` via `uv sync` (pillow 13.0.0;
+  old shared venv pillow 12.3.0 refused). Same-day re-run of both versions,
+  12 runs: **prefill +8.8% @120K (12,376.1 vs 11,373.7)** and **+8.1% @233K
+  (12,424.0 vs 11,488.5)**; decode +1.6%/-1.5% (noise); **load to ready
+  32.4/34.5 s vs 47.7/48.7 s (-32%/-29%)**; VRAM slightly lower; needle 4/4
+  both, six-problem high 6/6 all samples (none noisy both), greedy long
+  identical, short same `FINAL: 180` different wording. KV sweep on v0.3.20:
+  `k8v4`, `q4_0`, `nvfp4`, experimental `k8v5` all load/run (KV VRAM at 256K:
+  int8 3.2 GiB, k8v4 2.6, q4_0 2.0, nvfp4 2.0, k8v5 2.9); prefill +2-5%
+  vs int8 (noise-level), nvfp4 233K decode 196.2 vs 185.5 (+5.8% indicative),
+  greedy long identical all formats. Report:
+  [`engines/basalt-v0.3.20.md`](engines/basalt-v0.3.20.md); raw
+  `results/t17-basalt-2026-12-31.json`, `t17-*`, `t17kv-*`.
+- **Upstream check 2026-12-31:** Strata latest **v0.2.47** (engine 0.1.99,
+  local now on it); Basalt-RTX40 latest **v0.3.20** (local staged as
+  v0.3.20 alongside v0.3.12/v0.3.3); Unsloth Qwen4 GGUF latest
+  **e1bd2361 / Dynamic v3.5** (Dec 28-29); llama.cpp/PolyStrata not re-checked
+  this day (last known b13586 / v0.2.20-poly-16 untested locally).
+- **Still open:** T7 (`ngram-mod`+MTP), T8 Strata KV sweep (`fp8/k8v4/q4_0`
+  on 0.1.99; Basalt KV sweep now done on v0.3.20), T9 (MTP head variants),
+  T10 (reasoning A/B + `--ple q8`), T11 (concurrency), T12 (512K feasibility),
+  llama.cpp b13586, PolyStrata Phase 2-3, engine-0.1.99 re-check of
+  IQ4_XS/GSQ/Swift + greedy parity (T16 covered only Q4_K_XL), v3.5
+  `UD-Q3_K_XL`/`UD-IQ3_S`/`UD-IQ3_XXS` candidates, Basalt KV quality/greedy
+  identity deeper than the short/long greedy check.
+
 ## Sources
 
 - This repo: commit `12621ad` (2026-12-09); original backlog in `docs/comparisons.md` §4.

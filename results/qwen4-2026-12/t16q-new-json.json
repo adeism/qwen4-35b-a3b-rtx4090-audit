@@ -1,0 +1,28 @@
+[
+  {
+    "label": "json-1",
+    "rep": 1,
+    "valid": false,
+    "why": "markdown_fence",
+    "wall_s": 2.56,
+    "t_first_s": 0.36,
+    "completion_tokens": 675,
+    "reasoning_chars": 0,
+    "answer_chars": 2223,
+    "finish_reason": "stop",
+    "answer_head": "```json\n[\n  {\"service\":\"svc-1\",\"region\":\"us-east\",\"replicas\":3,\"enabled\":true,\"tags\":[\"frontend\",\"production\"]},\n  {\"service\":\"svc-2\",\"region\":\"us-west\",\"replicas\":5,\"enabled\":true,\"tags\":[\"backend\",\""
+  },
+  {
+    "label": "json-2",
+    "rep": 2,
+    "valid": false,
+    "why": "markdown_fence",
+    "wall_s": 2.06,
+    "t_first_s": 0.04,
+    "completion_tokens": 681,
+    "reasoning_chars": 0,
+    "answer_chars": 2256,
+    "finish_reason": "stop",
+    "answer_head": "```json\n[\n  {\"service\":\"svc-1\",\"region\":\"us-east\",\"replicas\":3,\"enabled\":true,\"tags\":[\"frontend\",\"production\"]},\n  {\"service\":\"svc-2\",\"region\":\"us-west\",\"replicas\":5,\"enabled\":true,\"tags\":[\"backend\",\""
+  }
+]

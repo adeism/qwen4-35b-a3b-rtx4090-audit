@@ -1,0 +1,15 @@
+{
+  "label": "t16-new-dflash2-128k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 new dflash2",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.287,
+  "t_first_content_s": 14.597,
+  "total_s": 16.044,
+  "prefill_tok_s": 8394.4,
+  "decode_tok_s": 208.8,
+  "reasoning_chars": 269,
+  "answer_chars": 1603,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in managing the KV cache, because that cache — not compute — is what runs out first. A prompt of thirty-two thousand tokens reserves a contiguous block of activation memory that scales linearly with length and with the number of layers and heads, so a single very long request can occupy a larger share of the device than dozens of short "
+}

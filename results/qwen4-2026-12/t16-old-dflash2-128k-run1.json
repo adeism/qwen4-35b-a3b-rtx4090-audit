@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-dflash2-128k-run1",
+  "engine": "strata 0.2.47 engine 0.1.99 old dflash2",
+  "prompt_tokens": 119928,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.194,
+  "t_first_content_s": 17.752,
+  "total_s": 19.153,
+  "prefill_tok_s": 6974.9,
+  "decode_tok_s": 187.4,
+  "reasoning_chars": 406,
+  "answer_chars": 1431,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in managing the key-value cache, because that cache — not compute — is what decides how much work you can hold in flight at once. A prompt of thirty-two thousand tokens on a mid-sized model can occupy more memory than the weights themselves, which means the practical concurrency limit is often one or two sequences, and everything else h"
+}

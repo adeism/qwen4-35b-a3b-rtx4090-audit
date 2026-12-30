@@ -1,0 +1,16 @@
+{
+  "label": "t17-v0.3.12-233k-run3",
+  "engine": "basalt-rtx40 0.3.12 kv=int8",
+  "target_chars": 1200000,
+  "nonce": "t170.3.12233k303512292",
+  "effort": "none",
+  "prompt_tokens": 233827,
+  "completion_tokens": 368,
+  "t_first_token_s": 20.218,
+  "total_s": 22.128,
+  "prefill_tok_s": 11565.2,
+  "decode_tok_s": 192.2,
+  "reasoning_chars": 0,
+  "answer_chars": 2000,
+  "answer": "Scheduling long prompts on a single GPU presents a set of interrelated challenges that demand careful attention to memory management, throughput optimization, and latency guarantees. When a model must process sequences that stretch into the tens or hundreds of thousands of tokens, the dominant const"
+}

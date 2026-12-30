@@ -1,0 +1,16 @@
+{
+  "case": "long-1200000",
+  "chars": 1200000,
+  "effort": "none",
+  "model": "Qwen4-35B-A3B RadixArk NVFP4",
+  "prompt_tokens": 233777,
+  "completion_tokens": 2,
+  "reasoning_chars": 0,
+  "answer_chars": 2,
+  "answer_sha256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+  "answer": "OK",
+  "reasoning_head": "",
+  "finish_reason": "stop",
+  "t_first_token_s": 20.19,
+  "total_s": 20.206
+}

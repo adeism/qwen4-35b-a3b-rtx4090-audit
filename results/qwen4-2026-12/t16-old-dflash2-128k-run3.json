@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-dflash2-128k-run3",
+  "engine": "strata 0.2.47 engine 0.1.99 old dflash2",
+  "prompt_tokens": 119926,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.117,
+  "t_first_content_s": 14.996,
+  "total_s": 15.913,
+  "prefill_tok_s": 8495.0,
+  "decode_tok_s": 204.4,
+  "reasoning_chars": 739,
+  "answer_chars": 1014,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. The compute is rarely the binding constraint until you get into very long contexts; what actually limits you is the key-value cache, which grows linearly with sequence length and batch size simultaneously. A single 128k-token request can occupy more cache than dozens of short requests combin"
+}

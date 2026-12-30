@@ -1,0 +1,16 @@
+{
+  "label": "t17-v0.3.12-233k-run2",
+  "engine": "basalt-rtx40 0.3.12 kv=int8",
+  "target_chars": 1200000,
+  "nonce": "t170.3.12233k2c00ac513",
+  "effort": "none",
+  "prompt_tokens": 233826,
+  "completion_tokens": 368,
+  "t_first_token_s": 20.142,
+  "total_s": 22.049,
+  "prefill_tok_s": 11609.0,
+  "decode_tok_s": 192.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1989,
+  "answer": "Scheduling long prompts on a single GPU demands careful orchestration of memory, compute, and time, because the fundamental constraint is that a single device can only hold a finite number of token representations in its VRAM at any given moment. When you're working with sequences that stretch into "
+}

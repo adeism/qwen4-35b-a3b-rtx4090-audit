@@ -1,0 +1,15 @@
+{
+  "label": "t16smoke2-old-dflash2-128k-run1",
+  "engine": "strata 0.2.47 engine 0.1.99 old dflash2",
+  "prompt_tokens": 119929,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.805,
+  "t_first_content_s": 18.325,
+  "total_s": 19.637,
+  "prefill_tok_s": 6735.5,
+  "decode_tok_s": 200.4,
+  "reasoning_chars": 423,
+  "answer_chars": 1367,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in managing the KV cache, because that cache — not compute — is what runs out first. A model with a 32k context window can hold only a handful of such sequences resident at once, and the moment you exceed the cache budget you either evict, recompute, or spill to host memory, each with a different latency signature. The practical consequ"
+}

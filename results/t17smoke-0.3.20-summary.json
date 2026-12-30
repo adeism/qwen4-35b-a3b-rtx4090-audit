@@ -1,0 +1,9 @@
+﻿[
+    {
+        "version":  "0.3.20",
+        "cell":  "120k",
+        "kv":  "int8",
+        "ok":  false,
+        "error":  "start failed after 1 s"
+    }
+]

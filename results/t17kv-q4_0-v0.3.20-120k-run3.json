@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-q4_0-v0.3.20-120k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=q4_0",
+  "target_chars": 615000,
+  "nonce": "t17kv-q4_00.3.20120k368ae9efa",
+  "effort": "none",
+  "prompt_tokens": 119941,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.406,
+  "total_s": 11.178,
+  "prefill_tok_s": 12751.9,
+  "decode_tok_s": 207.1,
+  "reasoning_chars": 0,
+  "answer_chars": 1931,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful resource management and architectural awareness. When inference requests carry context windows of tens of thousands of tokens, the KV cache alone can consume gigabytes of VRAM, leaving little room for bat"
+}

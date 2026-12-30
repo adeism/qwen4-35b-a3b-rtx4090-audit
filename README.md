@@ -1,6 +1,8 @@
 # Qwen4-35B-A3B on one RTX 4090 — measured audit and tuned configs
 
-> **Latest update — 2026-12-22:** **T14** re-baselined Strata **0.2.37 /
+> **Latest update — 2026-12-31:** **T16** updated Strata to **0.2.47 / Control 0.1.99 / Qwen4 engine 0.1.99** (v0.2.47 feed, sequence 173) and compared Unsloth Dynamic v3.5 `UD-Q4_K_XL` vs old: speed neutral within noise (DFlash2 prefill +6.4% @128K marginal / +3.6% @256K, MTP ~0; decode <5%), quality mostly equal (needle 4/4, high 6/6; reasoning tokens trend lower in n=2 samples; strict JSON worse due to markdown fences), `UD-IQ4_XS` unchanged by v3.5, and engine 0.1.99 leaves ~8.5 GiB VRAM free on Q4_K_XL. **T17** Basalt-RTX40 **v0.3.20** vs v0.3.12: prefill **+8.8% @120K / +8.1% @233K**, load-to-ready **-32% / -29%**, decode noise, quality on par; KV sweep `k8v4/q4_0/nvfp4/k8v5` all run. See [T16](docs/engines/strata-q4kxl-v35.md) and [T17](docs/engines/basalt-v0.3.20.md).
+>
+> **Previous update — 2026-12-22:** **T14** re-baselined Strata **0.2.37 /
 > Qwen4 engine 0.1.89** (updated from 0.2.33 / 0.1.83 via the explicit v0.2.37
 > feed, sequence 163). Prefill rises **+5–11%** on the matrix vs 0.1.83
 > (IQ4_XS MTP 128K 8,635.6 tok/s, Q4_K_XL DFlash2 128K 6,529.7 tok/s,
@@ -22,7 +24,7 @@ An audit of Qwen4-35B-A3B (hybrid SSM + sparse-attention MoE, 41 blocks,
 **llama.cpp b12966/b13029** against **Strata q4-lite 0.1.74**; the 2026-12-17/19
 follow-up (T1–T6) extends it to **llama.cpp v1.2.0 (b13400)**, **Strata 0.2.33**
 (main engine 0.1.83, GSQ-RCO quants, DFlash2), and **Basalt-RTX40 v0.3.12**;
-T14 (2026-12-22) adds **Strata 0.2.37 / engine 0.1.89**. Every number here was
+T14 (2026-12-22) adds **Strata 0.2.37 / engine 0.1.89**. T16/T17 (2026-12-31) add **Strata 0.2.47 / engine 0.1.99** with Unsloth Dynamic v3.5 Q4_K_XL and **Basalt-RTX40 v0.3.20**. Every number here was
 measured on the machine below. Where something could not
 be proven, it is marked as such.
 
@@ -35,7 +37,7 @@ the Intel UHD 770 iGPU**, so the RTX carries no desktop.
 from `252c8a4e…`, 2026-12-09) — `UD-IQ4_XS` 29.84 GiB, `UD-Q4_K_XL` 33.75 GiB.
 Follow-up adds GSQ-RCO GGUF builds (T5) and the RadixArk NVFP4 Basalt pack (T6).
 
-**Jump to:** [Latest update 2026-12-22](#latest-update-2026-12-22) ·
+**Jump to:** [Latest update 2026-12-31](#latest-update-2026-12-31) | [Latest update 2026-12-22](#latest-update-2026-12-22) ·
 [Latest update 2026-12-19](#latest-update-2026-12-19) ·
 [Current picks](#current-picks-from-t1-t6) · [Use it](#use-it) ·
 [Baseline results](#baseline-results) · [Cross-engine matrix](docs/engines/comparison-matrix.md) ·
@@ -43,6 +45,44 @@ Follow-up adds GSQ-RCO GGUF builds (T5) and the RadixArk NVFP4 Basalt pack (T6).
 [Not proven](#not-proven) · [Repo layout](#repo-layout)
 
 ---
+
+## Latest update (2026-12-31)
+
+**T16 - Strata 0.2.47 / engine 0.1.99, Unsloth Dynamic v3.5 `UD-Q4_K_XL`.**
+Strata updated 0.2.46 / Control 0.1.98 / engine 0.1.97 -> **0.2.47 / Control
+0.1.99 / Qwen4 engine 0.1.99** via the explicit v0.2.47 feed (sequence 173;
+default feed sequence 172 still offered 0.2.46 / 0.1.97). `UD-Q4_K_XL` old
+revision (`3260a77d` / snapshot `85a51187`) vs **Dynamic v3.5**
+(`e1bd2361`, 2026-12-28; shard-1 25,096,552,544 B, +377 MB; `token_embd`
+IQ4_NL -> Q8_0, `output` Q6_K -> Q8_0; `blk.40` MTP bytes identical;
+`UD-IQ4_XS` unchanged by v3.5). 24 runs (128K/256K x DFlash2/MTP x n=3):
+**speed neutral within the 5% noise rule** - DFlash2 prefill +6.4% @128K
+(marginal; -0.1% without the old cold run-1 outlier) and +3.6% @256K; MTP
++0.2% / -0.9%; decode +1.8..+2.6% (noise); acceptance DFlash2 +1.6/+1.4 pp,
+MTP -2.6/-5.3 pp; VRAM ~17.1 GiB both. Quality: needle 4/4 at 120K/233K both;
+six-problem high old 6/6,6/6 vs v3.5 5/6,6/6; xhigh 6/6 both; off noisy;
+reasoning tokens trend lower on v3.5 in the n=2 high/xhigh samples (high
+~1,241 vs ~2,368 estimated) but variance is too large to confirm the 10-20%
+upstream claim; strict JSON old 1/2 valid vs v3.5 0/2 (both replies wrapped
+in a markdown fence); greedy long 233K identical, short both `FINAL: 180`
+with different wording. Caveat: engine 0.1.99 opens only 5,019/10,240 expert
+slots (49%) for Q4_K_XL and leaves ~8.4-8.6 GiB VRAM free (same both
+variants) so absolute numbers are not comparable to T14. Report:
+[T16](docs/engines/strata-q4kxl-v35.md); raw
+`results/qwen4-2026-12/t16-strata-0.1.99-2026-12-31.json`.
+
+**T17 - Basalt-RTX40 v0.3.12 -> v0.3.20 on RadixArk NVFP4 (same-day re-run).**
+Prefill **+8.8% @120K (12,376.1 vs 11,373.7)** and **+8.1% @233K
+(12,424.0 vs 11,488.5)**; decode +1.6% / -1.5% (noise); load-to-ready
+**32.4/34.5 s vs 47.7/48.7 s (-32% / -29%)**; VRAM post slightly lower
+(17.7/18.2 vs 17.9/18.5 GiB); needle 4/4 both cells, six-problem high 6/6
+all samples (none noisy both), greedy long 233K identical, short same
+`FINAL: 180`. KV sweep on v0.3.20: `k8v4`, `q4_0`, `nvfp4`, experimental
+`k8v5` all load and run (KV at 256K: 2.6 / 2.0 / 2.0 / 2.9 GiB vs `int8`
+3.2 GiB); prefill +2-5% over int8 (noise-level), nvfp4 233K decode 196.2 vs
+185.5 (+5.8% indicative, n=3). Report:
+[T17](docs/engines/basalt-v0.3.20.md); raw
+`results/t17-basalt-2026-12-31.json`.
 
 ## Latest update (2026-12-22)
 

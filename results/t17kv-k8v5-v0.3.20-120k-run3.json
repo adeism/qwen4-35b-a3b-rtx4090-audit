@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-k8v5-v0.3.20-120k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=k8v5",
+  "target_chars": 615000,
+  "nonce": "t17kv-k8v50.3.20120k31bf23164",
+  "effort": "none",
+  "prompt_tokens": 119943,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.512,
+  "total_s": 11.142,
+  "prefill_tok_s": 12610.3,
+  "decode_tok_s": 225.1,
+  "reasoning_chars": 0,
+  "answer_chars": 2055,
+  "answer": "Scheduling long prompts on a single GPU presents a unique set of challenges that demand careful resource management and an understanding of the underlying hardware constraints. When you are working with large language models, the primary bottleneck is rarely compute throughput; instead, it is almost"
+}

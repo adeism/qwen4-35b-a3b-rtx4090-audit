@@ -1,0 +1,16 @@
+{
+  "case": "short",
+  "chars": 0,
+  "effort": "off",
+  "model": "qwen4-35b-a3b-ud-q4_k_xl-v35",
+  "prompt_tokens": 78,
+  "completion_tokens": 107,
+  "reasoning_chars": 0,
+  "answer_chars": 333,
+  "answer_sha256": "7dc336ffb3bee1a4ba3102f6eb95532dea35ac1a00bed5ca14b1e83f86e0429d",
+  "answer": "**Step 1:** Calculate pencils per box after removal.\nEach box starts with 24 pencils, and 9 are removed: 24 − 9 = 15 pencils per box.\n\n**Step 2:** Calculate remaining boxes after selling.\n17 boxes − 5 boxes sold = 12 boxes remaining.\n\n**Step 3:** Calculate total pencils left.\n12 boxes × 15 pencils per box = 180 pencils.\n\nFINAL: 180",
+  "reasoning_head": "",
+  "finish_reason": "stop",
+  "t_first_token_s": 0.3,
+  "total_s": 0.877
+}

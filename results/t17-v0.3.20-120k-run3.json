@@ -1,0 +1,16 @@
+{
+  "label": "t17-v0.3.20-120k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=int8",
+  "target_chars": 615000,
+  "nonce": "t170.3.20120k3ecac10c8",
+  "effort": "none",
+  "prompt_tokens": 119937,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.665,
+  "total_s": 11.337,
+  "prefill_tok_s": 12409.6,
+  "decode_tok_s": 219.4,
+  "reasoning_chars": 0,
+  "answer_chars": 1995,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency guarantees. When you're working with a single device, every constraint is amplified because there's no opportunity to distribute the workload across multiple "
+}

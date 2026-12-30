@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-k8v4-v0.3.20-233k-run2",
+  "engine": "basalt-rtx40 0.3.20 kv=k8v4",
+  "target_chars": 1200000,
+  "nonce": "t17kv-k8v40.3.20233k2ed678767",
+  "effort": "none",
+  "prompt_tokens": 233831,
+  "completion_tokens": 368,
+  "t_first_token_s": 17.944,
+  "total_s": 19.896,
+  "prefill_tok_s": 13031.0,
+  "decode_tok_s": 188.0,
+  "reasoning_chars": 0,
+  "answer_chars": 2062,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency trade-offs. When you're working with models that accept context windows stretching into tens or even hundreds of thousands of tokens, the fundamental constrai"
+}

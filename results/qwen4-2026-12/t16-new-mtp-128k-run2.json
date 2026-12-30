@@ -1,0 +1,15 @@
+{
+  "label": "t16-new-mtp-128k-run2",
+  "engine": "strata 0.2.47 engine 0.1.99 new mtp",
+  "prompt_tokens": 119927,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.27,
+  "t_first_content_s": 15.072,
+  "total_s": 16.142,
+  "prefill_tok_s": 8403.9,
+  "decode_tok_s": 196.0,
+  "reasoning_chars": 624,
+  "answer_chars": 1132,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly a memory-management problem wearing a scheduling costume. A prompt of thirty thousand tokens does not merely take longer to process; it reserves a KV cache footprint that can dwarf the weights themselves, and on a single device there is no second card to offload onto. The first consequence is that admission control matters more than queue ordering."
+}

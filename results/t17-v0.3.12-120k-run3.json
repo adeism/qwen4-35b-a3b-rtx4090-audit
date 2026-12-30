@@ -1,0 +1,16 @@
+{
+  "label": "t17-v0.3.12-120k-run3",
+  "engine": "basalt-rtx40 0.3.12 kv=int8",
+  "target_chars": 615000,
+  "nonce": "t170.3.12120k360866c8a",
+  "effort": "none",
+  "prompt_tokens": 119939,
+  "completion_tokens": 368,
+  "t_first_token_s": 10.349,
+  "total_s": 12.129,
+  "prefill_tok_s": 11589.4,
+  "decode_tok_s": 206.2,
+  "reasoning_chars": 0,
+  "answer_chars": 1976,
+  "answer": "Scheduling long prompts on a single GPU presents a set of practical constraints that every engineer working with large language model inference will eventually encounter. When you're serving models that handle context windows of eight thousand, thirty-two thousand, or even over a hundred thousand to"
+}

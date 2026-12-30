@@ -1,0 +1,15 @@
+{
+  "label": "t16-old-mtp-128k-run3",
+  "engine": "strata 0.2.47 engine 0.1.99 old mtp",
+  "prompt_tokens": 119928,
+  "completion_tokens": 368,
+  "t_first_token_s": 14.19,
+  "t_first_content_s": 14.941,
+  "total_s": 16.04,
+  "prefill_tok_s": 8451.7,
+  "decode_tok_s": 198.4,
+  "reasoning_chars": 573,
+  "answer_chars": 1077,
+  "needle_ok": false,
+  "answer": "Scheduling long prompts on a single GPU is mostly an exercise in memory arithmetic. The binding constraint is rarely compute; it is the key-value cache, which grows linearly with sequence length and must stay resident for as long as a request is in flight. A model with sixty-four layers, eight key-value heads, and head dimension 128 spends roughly 256 kilobytes per token per sequence, so a single "
+}

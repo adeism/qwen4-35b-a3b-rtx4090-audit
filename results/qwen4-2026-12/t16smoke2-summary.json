@@ -1,0 +1,22 @@
+﻿[
+    {
+        "variant":  "old",
+        "cell":  "128k",
+        "arm":  "dflash2",
+        "ctx":  131072,
+        "run":  1,
+        "ok":  true,
+        "prompt_tokens":  119929,
+        "completion_tokens":  368,
+        "prefill":  6735.5,
+        "decode":  200.4,
+        "vram_mib":  17117,
+        "vram_load_mib":  15923,
+        "accepted":  203,
+        "offered":  318,
+        "reused":  0,
+        "draft_line":  "[strata] drafting: DFlash2 alone (--draft dflash2, --spec 6, --draft-conf 0.35) | [strata] drafting: draft vocabulary: draft_vocab_latin.bin (by this computer\u0027s language: id)",
+        "engine_summary":  "strata serve: prompt 119929 tokens = 0 reused + 119929 read in 17657 ms (6792.2 tok/s), 368 generated in 1837 ms (200.3 tok/s), drafts accepted 203 of 318, 4 checkpoints",
+        "file":  "D:\\Github\\qwen4-35b-a3b-rtx4090-audit\\results\\qwen4-2026-12\\t16smoke2-old-dflash2-128k-run1.json"
+    }
+]

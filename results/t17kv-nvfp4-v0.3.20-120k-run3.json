@@ -1,0 +1,16 @@
+{
+  "label": "t17kv-nvfp4-v0.3.20-120k-run3",
+  "engine": "basalt-rtx40 0.3.20 kv=nvfp4",
+  "target_chars": 615000,
+  "nonce": "t17kv-nvfp40.3.20120k3814d71f1",
+  "effort": "none",
+  "prompt_tokens": 119944,
+  "completion_tokens": 368,
+  "t_first_token_s": 9.358,
+  "total_s": 11.124,
+  "prefill_tok_s": 12817.4,
+  "decode_tok_s": 207.8,
+  "reasoning_chars": 0,
+  "answer_chars": 1954,
+  "answer": "Scheduling long prompts on a single GPU is a problem that sits at the intersection of memory management, throughput optimization, and latency trade-offs. When you're working with a single device—say, an A100 with 80 GB of HBM—you quickly discover that the constraint isn't raw compute but rather the "
+}
